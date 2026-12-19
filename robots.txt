@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jaumegv11.github.io/RocJocs/sitemap.xml
+Sitemap: https://rocjocs.github.io/RocJocs/sitemap.xml
