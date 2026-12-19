@@ -680,17 +680,28 @@ function stopTrack(){
  try{S.g.gain.setTargetAtTime(0,AU.ctx.currentTime,.06);setTimeout(()=>{try{S.g.disconnect();}catch(e){}},500);}catch(e){}
 }
 const fileKey=n=>window.MUSIC_FILES?(MUSIC_FILES[n]?n:(n==='menu'&&MUSIC_FILES.title?'title':null)):null;
+function loadFile(fk,c){
+ if(!AU.fileEls)AU.fileEls={};
+ let F=AU.fileEls[fk];
+ if(!F){F=AU.fileEls[fk]={buf:null,p:null,node:null};F.el={pause(){try{if(F.node)F.node.stop();}catch(e){}F.node=null;}};}
+ if(!F.p&&!F.buf){F.p=new Promise((res,rej)=>{try{const b64=MUSIC_FILES[fk].split(',')[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);c.decodeAudioData(u.buffer,res,rej);}catch(e){rej(e);}}).then(b=>{F.buf=b;}).catch(()=>{F.p=null;});}
+ return F;
+}
 function startTrack(name){
  const c=actx();if(!c)return;stopTrack();
  const fk=fileKey(name);
  if(fk){
   if(!AU.fileEls)AU.fileEls={};
   let F=AU.fileEls[fk];
-  if(!F){const el=new Audio(MUSIC_FILES[fk]);el.loop=true;el.preload='auto';const src=c.createMediaElementSource(el);F=AU.fileEls[fk]={el,src};}
-  const g=c.createGain();g.gain.value=1;F.src.disconnect();F.src.connect(g);g.connect(AU.musG);musVol();
-  try{F.el.currentTime=0;}catch(e){}
-  const pr=F.el.play();if(pr&&pr.catch)pr.catch(()=>{});
-  AU.cur={name,file:F,g,fk};return;
+  if(!F)F=loadFile(fk,c);
+  const g=c.createGain();g.gain.value=1;g.connect(AU.musG);musVol();
+  const cur={name,file:F,g,fk};AU.cur=cur;
+  const go=()=>{if(AU.cur!==cur||!F.buf)return;F.el.pause();try{const s=c.createBufferSource();s.buffer=F.buf;s.loop=true;s.connect(g);s.start(0);F.node=s;}catch(e){}};
+  if(F.buf)go();else{
+   if(!F.p)loadFile(fk,c);
+   F.p.then(go);
+  }
+  return;
  }
  const B=buildTrack(name),g=c.createGain();g.connect(AU.musG);musVol();
  AU.cur={name,B,g,t0:c.currentTime+.1,v:B.voices.map(()=>({i:0,loop:0})),pstep:0};
@@ -725,7 +736,9 @@ function setMusic(name){
 }
 function musicSync(){if(soundOn)setMusic(AU.want);else stopTrack();musVol();}
 const SCENE_MUSIC={title:'title',mainmenu:'menu',load:'run',lab:'lab',end:'title'};
-['keydown','pointerdown','touchstart'].forEach(ev=>addEventListener(ev,()=>{const c=actx();if(c&&AU.want&&soundOn&&!AU.cur)startTrack(AU.want);},{passive:true}));
+['keydown','pointerdown','touchstart','touchend','click'].forEach(ev=>addEventListener(ev,()=>{const c=actx();if(c&&AU.want&&soundOn&&!AU.cur)startTrack(AU.want);},{passive:true}));
+/* carrega i descodifica la música abans del primer toc, perquè soni a l'instant al mòbil */
+try{if(window.MUSIC_FILES){const c0=actx();if(c0)Object.keys(MUSIC_FILES).forEach(k=>loadFile(k,c0));}}catch(e){}
 $('#mute').addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;e.target.textContent='SO: '+(soundOn?'SÍ':'NO');musicSync();sfx('ok');});
 
 /* ---------- Estat ---------- */
