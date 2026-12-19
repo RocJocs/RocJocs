@@ -1,0 +1,8 @@
+RocJocs - carpeta per pujar a GitHub
+===================================
+Contingut:
+  index.html            Pàgina RocJocs
+  lletramon/index.html  El joc Lletramon
+  robots.txt, sitemap.xml, .nojekyll   (ajuden a Google i a GitHub Pages)
+
+Adreça final: https://jaumegv11.github.io/RocJocs/
