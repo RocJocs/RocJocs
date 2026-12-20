@@ -91,6 +91,26 @@ main{width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;justif
 .hint{font-size:13px;color:#0f4553}
 .soon{align-self:center;background:#f3f6f5;padding:7px 22px;border-radius:999px;text-align:center;font-size:19px;color:#7a7f8e}
 </style>
+<style>
+.how{background:#f3f6f5;border:2px solid #e1e5ec;border-radius:20px;padding:24px 26px;color:#16161d}
+.how h2{margin:0 0 14px;font-size:20px;text-align:center}
+.how ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.how li{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.45}
+.how li>span{flex:none;min-width:190px;text-align:center}
+.how kbd{display:inline-block;font:700 12px/1 system-ui,sans-serif;background:#fff;border:1px solid #b9c0cc;border-bottom-width:3px;border-radius:6px;padding:5px 7px;margin:1px}
+.how p{margin:14px 0 0;font-size:14px;color:#5d6272;text-align:center}
+.how .pads{display:flex;align-items:center;justify-content:center;gap:8px}
+.how .pads em{font-style:normal;font-size:13px;color:#5d6272}
+.how .pad{display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px;gap:2px}
+.how .pad kbd{margin:0;padding:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px}
+.how .pad .u{grid-column:2;grid-row:1}.how .pad .l{grid-column:1;grid-row:2}.how .pad .d{grid-column:2;grid-row:2}.how .pad .r{grid-column:3;grid-row:2}
+body.dark .how .pads em{color:#9aa5a5}
+@media(max-width:520px){.how .pads{justify-content:flex-start}}
+body.dark .how{background:#1a2020;border-color:#2a3333;color:#e8ecec}
+body.dark .how kbd{background:#0e1111;border-color:#4a5555;color:#e8ecec}
+body.dark .how p{color:#9aa5a5}
+@media(max-width:520px){.how li{flex-direction:column;align-items:flex-start;gap:4px}.how li>span{text-align:left}}
+</style>
 <main>
   <article class="card">
     <svg class="logo" viewBox="0 0 100 30" role="img" aria-label="Lletramon">
@@ -104,6 +124,16 @@ main{width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;justif
     <a class="play" href="lletramon/">JUGAR</a>
     <div class="hint">Teclat (Enter i fletxes) o tàctil</div>
   </article>
+  <section class="how" aria-labelledby="how-t">
+  <h2 id="how-t">Com es juga?</h2>
+  <ul>
+    <li><span class="pads"><span class="pad"><kbd class="u">&uarr;</kbd><kbd class="l">&larr;</kbd><kbd class="d">&darr;</kbd><kbd class="r">&rarr;</kbd></span><em>o</em><span class="pad"><kbd class="u">W</kbd><kbd class="l">A</kbd><kbd class="d">S</kbd><kbd class="r">D</kbd></span></span>Moure's i triar opcions als menús.</li>
+    <li><span><kbd>Enter</kbd> <kbd>Z</kbd></span>Acceptar, interactuar i passar els diàlegs.</li>
+    <li><span><kbd>Esc</kbd></span>Tornar enrere i tancar menús.</li>
+    <li><span><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true" style="vertical-align:middle"><rect x="1.5" y="1.5" width="19" height="27" rx="9.5" fill="#fff" stroke="#8d95a3" stroke-width="2"/><path d="M11 1.5v11M1.5 12.5h19" stroke="#8d95a3" stroke-width="1.6" fill="none"/><path d="M11 2h-.5A9 9 0 0 0 2 11v1.5h9z" fill="#ffcb05" stroke="#8d95a3" stroke-width="1.6"/></svg></span>Clic amb el botó esquerre del ratolí: seleccionar opcions i botons.</li>
+  </ul>
+  <p>Des del mòbil o la tauleta també es pot jugar tocant la pantalla.</p>
+</section>
   <div class="soon">Pròximament més jocs!</div>
 </main>
 
