@@ -1871,7 +1871,8 @@ function enterWorld(back){
  folReset();show('world');W.on=true;
  wBanner(WM.title);setMusic('town');
  wStart();
- if(!back&&!state.got.mare){setTimeout(()=>{if(WM.id==='hab'&&!WD.open)wOpen('',['Ja és de dia!','Hauria de baixar i parlar amb la mare.']);},1800);}
+ W.intro=false;
+ if(!back&&!state.got.mare){W.intro=true;setTimeout(()=>{wOpen('',['Ja és de dia!','Hauria de baixar i parlar amb la mare.'],()=>{W.intro=false;});},1500);}
 }
 const heldDir=()=>W.held.length?W.held[W.held.length-1]:-1;
 function pUpdate(){
@@ -1882,7 +1883,7 @@ function pUpdate(){
   else return;
  }
  P.idle++;
- if(WD.open||W.lock||busy)return;
+ if(WD.open||W.lock||W.intro||busy)return;
  if(W.cool>0)W.cool--;
  const d=heldDir();
  if(d<0){P.turn=0;return;}
@@ -1921,7 +1922,7 @@ function nUpdate(n){
  if(Math.abs(nx-n.homeX)<=n.wander&&Math.abs(ny-n.homeY)<=n.wander&&free(nx,ny,n)&&!SOLID.has(WM.T[ny][nx])&&WM.T[ny][nx]!=='p'){n.ntx=nx;n.nty=ny;n.moving=true;n.prog=0;}
 }
 function interact(){
- const P=W.p;if(P.moving||WD.open||W.lock||busy)return;
+ const P=W.p;if(P.moving||WD.open||W.lock||W.intro||busy)return;
  if(W.boating&&WM.id==='llac'){const wp=whalePos(),ox=P.tx*16+8-(wp.x-5*wp.dir),oy=P.ty*16+8-wp.y;if(Math.abs(ox)<34&&Math.abs(oy)<13){sfx('ok');W.held=[];wOpen('',['...','Hi ha qualque cosa gegant davall la barca!']);return;}}
  const fx=P.tx+DX[P.dir],fy=P.ty+DY[P.dir];
  if(folVis()&&FOL.was&&!FOL.moving&&FOL.tx===fx&&FOL.ty===fy){const t0=teamOf()[0];sfx('cry_'+t0.id);W.held=[];wOpen('',[LM[t0.id].n+' te mira content.']);return;}
@@ -2139,7 +2140,7 @@ function carnetBack(bk){
 function carnetFlip(){if(!W.carnet)return;const cd=$('#carnet .c_cd');if(cd.classList.contains('fl1'))return;sfx('ok');cd.classList.add('fl1');setTimeout(()=>{CARN_BACK=!CARN_BACK;cd.classList.toggle('back',CARN_BACK);cd.classList.remove('fl1');},170);}
 function carnetClose(){if(!W.carnet)return;const fm=W.fromMenu;W.fromMenu=false;if(fm)setTimeout(()=>smenuOpen(true),0);W.carnet=false;W.lock=0;$('#carnet').classList.add('hidden');$('#world').classList.remove('dlg');sfx('close');}
 $('#carnet').addEventListener('click',e=>{e.stopPropagation();carnetFlip();});
-function smenuOpen(quiet){if(W.smenu||W.carnet||W.party||W.bag||W.pick||W.confirm||busy||WD.open||W.p.moving)return;W.smenu=true;W.lock=1;W.held=[];if(!quiet)smSel=0;smenuRender();$('#smenu').classList.remove('hidden');$('#world').classList.add('dlg');if(!quiet)sfx('open');}
+function smenuOpen(quiet){if(W.intro||W.smenu||W.carnet||W.party||W.bag||W.pick||W.confirm||busy||WD.open||W.p.moving)return;W.smenu=true;W.lock=1;W.held=[];if(!quiet)smSel=0;smenuRender();$('#smenu').classList.remove('hidden');$('#world').classList.add('dlg');if(!quiet)sfx('open');}
 function smenuClose(quiet){if(!W.smenu)return;W.smenu=false;W.lock=0;$('#smenu').classList.add('hidden');$('#world').classList.remove('dlg');if(!quiet)sfx('close');}
 function smenuChoose(){
  const k=smSel;sfx('ok');
