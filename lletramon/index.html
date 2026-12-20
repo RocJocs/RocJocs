@@ -2744,10 +2744,10 @@ function wToMenu(){
  wSay("Estàs segur que vols tornar a la pantalla d'inici?");
  $('#wyn').classList.remove('hidden');paintWyn();sfx('open');
 }
-function wAsk(text,f){
+function wAsk(text,f,who){
  if(busy||W.confirm||WD.open||W.p.moving)return;
  bagClose();W.held=[];W.confirm=true;W.ask=f;WD.open=true;wyi=1;
- const w=$('#wwho');w.textContent='';w.style.display='none';
+ const w=$('#wwho');w.textContent=who||'';w.style.display=who?'':'none';
  $('#wdlg').classList.remove('hidden');$('#world').classList.add('dlg','conf');
  wSay(text);
  $('#wyn').classList.remove('hidden');paintWyn();sfx('open');
@@ -3185,16 +3185,15 @@ function exFeedback(v,t){
  m.push(v.e);
  return m;
 }
-function teachExercise(n){
- const g=state.got;if(!g.taught)g.taught={};if(g.taught[n.id])return;
- const f=QUAD.find(x=>!qHas(x.id));if(!f)return;
- const arr=QEX[f.id];let i=0,ok=0;const need=4;
+function fitxaOf(n){
+ const g=state.got,v=(g.taught||{})[n.id];
+ const f=QUAD.find(x=>x.id===v);if(f)return f;
+ const k=Object.keys(g.taught||{}).indexOf(n.id);return QUAD[Math.max(0,k)]||QUAD[0];
+}
+function runExercise(n,f,onDone){
+ const arr=QEX[f.id];let i=0,ok=0;
  const next=()=>{
-  if(i>=arr.length){
-   if(ok>=need)wOpen(n.name,['Has encertat '+ok+' de '+arr.length+'. Molt bé, '+state.name+'! Ho has entès!'],()=>{g.taught[n.id]=1;putSave();learnFitxa(f.id);});
-   else{sfx('no');wOpen(n.name,['Has encertat '+ok+' de '+arr.length+'. En necessites '+need+'.','Torna a parlar amb mi i ho repassem!']);}
-   return;
-  }
+  if(i>=arr.length){onDone(ok,arr.length);return;}
   const v=arr[i];
   wExercise(n.name,'('+(i+1)+'/'+arr.length+') '+v.q,txt=>{
    const good=v.w.includes(txt.trim());i++;
@@ -3202,7 +3201,30 @@ function teachExercise(n){
    else{sfx('no');wOpen(n.name,exFeedback(v,txt.trim()),next);}
   });
  };
- wOpen(n.name,['Ara cinc exercicis, a veure si ho has entès!'],next);
+ next();
+}
+function teachExercise(n){
+ const g=state.got;if(!g.taught)g.taught={};
+ if(g.taught[n.id]){
+  const f=fitxaOf(n);
+  wAsk("Vols que t'ho torni a explicar?",yes=>{
+   if(!yes)return;
+   wOpen(n.name,f.says.concat(['Ara cinc exercicis per repassar!']),()=>{
+    runExercise(n,f,(ok,tot)=>{
+     if(ok>=4)wOpen(n.name,['Has encertat '+ok+' de '+tot+'. Molt bé, '+state.name+'! Ho tens ben après!']);
+     else{sfx('no');wOpen(n.name,['Has encertat '+ok+' de '+tot+'. Repassa el teu QUADERN i torna-ho a provar!']);}
+    });
+   });
+  },n.name);
+  return;
+ }
+ const f=QUAD.find(x=>!qHas(x.id));if(!f)return;const need=4;
+ wOpen(n.name,['Ara cinc exercicis, a veure si ho has entès!'],()=>{
+  runExercise(n,f,(ok,tot)=>{
+   if(ok>=need)wOpen(n.name,['Has encertat '+ok+' de '+tot+'. Molt bé, '+state.name+'! Ho has entès!'],()=>{g.taught[n.id]=f.id;putSave();learnFitxa(f.id);});
+   else{sfx('no');wOpen(n.name,['Has encertat '+ok+' de '+tot+'. En necessites '+need+'.','Torna a parlar amb mi i ho repassem!']);}
+  });
+ });
 }
 function wExercise(who,question,onSubmit){
  W.ex=true;W.lock=1;W.held=[];
