@@ -208,6 +208,10 @@ canvas,svg,#jaume img,#bigspr img,#pv img,#endsprite img,#mmspr img,.opt img{dis
 #quad .qd_tx{font-size:1.5cqw;line-height:1.95;color:#12254a}
 #quad .qd_ex{margin-top:2.8cqw}
 #quad .qd_ex div{display:inline-block;margin:0 1cqw 1cqw 0;padding:.7cqw 1.4cqw;font-size:1.45cqw;background:#fff3a8;border:.3cqw solid #b89a20;border-radius:.8cqw;color:#3a2f00}
+#quad #qdix{position:absolute;left:2cqw;top:9.2cqw;width:94cqw;height:50cqw;box-sizing:border-box;padding:1.6cqw 1.4cqw}
+#quad #qdix .qd_t{margin-bottom:2.2cqw}
+#quad #qdix .qd_ro{width:60cqw;height:6.4cqw;font-size:1.9cqw}
+#quad #qdix .qd_ro small{margin-left:auto;font-size:1.4cqw;color:#3a5fa8}
 #quad .qd_x{position:absolute;left:2cqw;top:60.4cqw;font:inherit;font-size:1.5cqw;padding:.8cqw 1.6cqw;background:#fff;border:.35cqw solid #3a5fa8;border-radius:1cqw;color:var(--ink);cursor:pointer}
 #ldx .lx_x{position:absolute;left:27cqw;top:2.4cqw;font:inherit;font-size:1.5cqw;padding:.8cqw 1.6cqw;background:#fff;border:.35cqw solid #52607e;border-radius:1cqw;color:var(--ink);cursor:pointer}
 #tmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -3211,8 +3215,21 @@ const qHas=id=>!!(((state.got||{}).quad||{})[id]);
 const qCount=()=>QUAD.filter(f=>qHas(f.id)).length;
 const qFull=()=>qCount()>=QUAD.length;
 const qLines=(id,lines)=>()=>qHas(id)?['Ja t\'ho he explicat, '+state.name+'. Repassa-ho al teu QUADERN!']:lines;
-let qdSel=0;
+let qdSel=0,qdView='index';
+const QINDEX=[{t:"L'adjectiu"}];
+function quadIndexPaint(){
+ const c=$('#quad');let ix=c.querySelector('#qdix');
+ if(!ix){ix=document.createElement('div');ix.id='qdix';c.appendChild(ix);}
+ ix.innerHTML='<div class="qd_t">ÍNDEX</div>';
+ QINDEX.forEach((q,k)=>{const d=document.createElement('div');d.className='qd_ro sel';d.innerHTML='<i>▶</i><span>'+(k+1)+'. '+q.t+'</span><small>'+qCount()+'/'+QUAD.length+'</small>';d.addEventListener('click',e=>{e.stopPropagation();quadEnter();});ix.appendChild(d);});
+}
+function quadEnter(){qdView='fitxes';sfx('open');quadPaint();}
 function quadPaint(){
+ const idx=qdView==='index';
+ const c0=$('#quad');c0.querySelector('.qd_ls').style.display=idx?'none':'';c0.querySelector('.qd_pg').style.display=idx?'none':'';
+ const xb=c0.querySelector('.qd_x');if(xb)xb.textContent=idx?'TORNAR (ESC)':'ÍNDEX (ESC)';
+ if(idx){quadIndexPaint();c0.querySelector('#qdix').style.display='';$('#quad .qd_ct').textContent='FITXES '+qCount()+'/'+QUAD.length;return;}
+ const ixe=c0.querySelector('#qdix');if(ixe)ixe.style.display='none';
  const n=QUAD.length,f=QUAD[qdSel],has=qHas(f.id);
  $('#quad .qd_ct').textContent='FITXES '+qCount()+'/'+n;
  const ls=$('#quad .qd_ls');ls.innerHTML='';
@@ -3223,21 +3240,27 @@ function quadPaint(){
  if(has)f.ex.forEach(t=>{const d=document.createElement('div');d.textContent=t;ex.appendChild(d);});
 }
 function quadOpen(){if(W.quad||W.ldx||W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open||W.p.moving)return;
- const c=$('#quad');if(!c.querySelector('.qd_x')){const b=document.createElement('button');b.type='button';b.className='qd_x';b.textContent='TORNAR (ESC)';b.addEventListener('click',e=>{e.stopPropagation();quadClose();});c.appendChild(b);}
- qdSel=Math.max(0,QUAD.findIndex(f=>qHas(f.id)));W.quad=true;W.lock=1;W.held=[];c.classList.remove('hidden');$('#world').classList.add('dlg');quadPaint();sfx('open');}
+ const c=$('#quad');if(!c.querySelector('.qd_x')){const b=document.createElement('button');b.type='button';b.className='qd_x';b.textContent='TORNAR (ESC)';b.addEventListener('click',e=>{e.stopPropagation();quadBack();});c.appendChild(b);}
+ qdSel=Math.max(0,QUAD.findIndex(f=>qHas(f.id)));qdView='index';W.quad=true;W.lock=1;W.held=[];c.classList.remove('hidden');$('#world').classList.add('dlg');quadPaint();sfx('open');}
 function quadClose(){if(!W.quad)return;const fm=W.fromMenu;W.fromMenu=false;if(fm)setTimeout(()=>smenuOpen(true),0);W.quad=false;W.lock=0;$('#quad').classList.add('hidden');$('#world').classList.remove('dlg');sfx('close');}
+function quadBack(){if(qdView==='fitxes'){qdView='index';sfx('close');quadPaint();}else quadClose();}
 function quadKey(k){
  const n=QUAD.length;
+ if(qdView==='index'){
+  if(k==='Enter'||k===' '||k==='z'||k==='Z')quadEnter();
+  else if(k==='Escape'||k==='x'||k==='X'||k==='b'||k==='B'||k==='Backspace')quadClose();
+  return;
+ }
  if(k==='ArrowDown'||k==='s'||k==='S'||k==='ArrowRight'||k==='d'||k==='D'){qdSel=(qdSel+1)%n;sfx('move');quadPaint();}
  else if(k==='ArrowUp'||k==='w'||k==='W'||k==='ArrowLeft'||k==='a'||k==='A'){qdSel=(qdSel+n-1)%n;sfx('move');quadPaint();}
- else if(k==='Escape'||k==='x'||k==='X'||k==='b'||k==='B'||k==='Backspace')quadClose();
+ else if(k==='Escape'||k==='x'||k==='X'||k==='b'||k==='B'||k==='Backspace')quadBack();
 }
 function learnFitxa(id){
  const f=QUAD.find(x=>x.id===id);if(!f||qHas(id))return false;
  const g=state.got;if(!g.quad)g.quad={};g.quad[id]=1;const first=!g.quadern;g.quadern=1;
  const lines=[];if(first)lines.push('Has rebut: {r}QUADERN{/r}!','Hi apuntaràs la teoria que aprenguis dels habitants.');
  lines.push('Has après: {r}'+f.t+'{/r}!');
- if(qFull()){g.quadFull=1;lines.push('Has completat el QUADERN!','Ja pots desafiar el líder del gimnàs!');}else lines.push("S'ha afegit al QUADERN. ("+qCount()+'/'+QUAD.length+')');
+ if(qFull()){g.quadFull=1;lines.push('Has completat el QUADERN!','He après molt, crec que aniré a veure si ja han obert el gimnàs.');}else lines.push("S'ha afegit al QUADERN. ("+qCount()+'/'+QUAD.length+')');
  putSave();sfx('item');wOpen('',lines);return true;
 }
 const tLines=(id,intro)=>()=>{const g=state.got;if((g.taught||{})[id])return ['Ja t\'he explicat el que sabia, '+state.name+'. Repassa-ho al teu QUADERN!'];const f=QUAD.find(x=>!qHas(x.id));return f?[intro,'Deixa\'m que t\'expliqui una cosa sobre l\'adjectiu.'].concat(f.says):[intro];};
@@ -3294,7 +3317,7 @@ const IC_CARD='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="2.
 const IC_SAVE='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="#3a5fa8" stroke="#1d2f5a"/><rect x="7.5" y="3.5" width="9" height="6" fill="#d9dce6" stroke="#1d2f5a"/><rect x="13" y="4.5" width="2" height="4" fill="#3a5fa8"/><rect x="6.5" y="12.5" width="11" height="8" fill="#f7f5ee" stroke="#1d2f5a"/><path d="M8.5 15h7M8.5 17.5h5" stroke="#8a8ea0"/></svg>';
 const IC_EXIT='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="2.5" width="11" height="19" fill="#a8723a" stroke="#4a3418"/><rect x="5.5" y="4.5" width="7" height="6" fill="#c48a50"/><rect x="5.5" y="12.5" width="7" height="7" fill="#c48a50"/><rect x="11" y="11" width="2" height="2" fill="#ffd54a"/><path d="M15 12h6.5M19 9.5L21.5 12L19 14.5" fill="none" stroke="#e5484d" stroke-width="2"/></svg>';
 function smIcon(id){return id==='bag'?BAGSVG:id==='team'?'<img alt="" src="'+lmUrl((teamOf()[0]||{}).id||'llibret')+'">':id==='map'?IC_MAP:id==='card'?IC_CARD:id==='save'?IC_SAVE:id==='dex'?IC_DEX:id==='quad'?IC_QUAD:IC_EXIT;}
-function objText(){const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?(g.quadFull?'Desafia el líder del gimnàs.':(g.gymTried||g.quadern)?'Aprèn tot el que puguis sobre l\'adjectiu! ('+qCount()+'/'+QUAD.length+')':'Ves al gimnàs de la Vila Adjectiu.'):'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
+function objText(){const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?(g.quadFull?'Torna al gimnàs.':(g.gymTried||g.quadern)?'Aprèn tot el que puguis sobre l\'adjectiu! ('+qCount()+'/'+QUAD.length+')':'Ves al gimnàs de la Vila Adjectiu.'):'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
 function smenuRender(){const ob=$('#smobj');ob.innerHTML='<small>OBJECTIU</small>'+objText();ob.classList.remove('hidden');const m=$('#smenu');m.innerHTML='';const its=smItems();if(smSel>=its.length)smSel=0;its.forEach((it,k)=>{const d=document.createElement('div');const c=it.c;d.innerHTML='<i>'+smIcon(it.id)+'</i><span>'+it.t+'</span>';if(k===smSel)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(smSel===k)smenuChoose();else{smSel=k;sfx('move');smenuRender();}});m.appendChild(d);});}
 function carnetOpen(){if(W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open||W.p.moving)return;
  const c=$('#carnet');c.innerHTML='<div class="c_cd"><div class="c_hd">CARNET LLETRAMON</div><div class="c_ph"></div><div class="c_fl"><div><small>NOM</small><b></b></div><div><small>CURS</small><b></b></div><div><small>LOCALITAT</small><b>Poble Tinta</b></div></div><div class="c_st">EDICIÓ LLENGUA CATALANA</div><div class="c_bk"></div></div><div class="c_bar"><button type="button" data-a="flip">GIRAR (ENTER)</button><button type="button" data-a="close">TORNAR (ESC)</button></div>';
