@@ -954,7 +954,7 @@ function buildMenu(){
  const sv=getSave();menuItems=[];
  if(sv)menuItems.push({k:'cont',t:'CONTINUAR',d:'Continua la teva aventura on la vas deixar.'});
  menuItems.push({k:'new',t:'NOVA PARTIDA',d:'Comença una nova aventura al món de LLETRAMON.'});
- if(sv)menuItems.push({k:'del',t:'ESBORRAR PARTIDA',d:'Esborra la partida desada. Aquesta acció no es pot desfer.'});
+ if(sv)menuItems.push({k:'del',t:'ESBORRAR PARTIDA',d:'Esborra la partida desada. Aquesta acció no se pot desfer.'});
  confirmDel=false;$('#mmyn').classList.add('hidden');
  const m=$('#mmlist');m.innerHTML='';
  menuItems.forEach((it,n)=>{
@@ -2057,7 +2057,7 @@ function buildWorld(){
  sg(3,10,['<-- LLAC DE TINTA']);
  const npcs=[
   {id:'poli',name:'POLICIA',tx:24,ty:10,dir:0,pal:'cop',lines:()=>state.got.starter?['Bon dia, '+state.name+'. Ja tens un lletramon!','El Camí de la Tinta, a l\'est, duu a la Vila Adjectiu. Vés alerta pel camí!']:[
-   'Bon dia, '+state.name+'. Sóc l\'agent de Poble Tinta.',
+   'Bon dia, '+state.name+'. Som l\'agent de Poble Tinta.',
    'Vigil que ningú surti del poble sense estar preparat.',
    'El camí de l\'est és només per a entrenadors amb lletramon.']},
   {id:'nena',give:{flag:'nena',item:'llibre'},name:'VEÏNA',tx:8,ty:13,dir:0,pal:'vil',lines:()=>[
@@ -2069,7 +2069,7 @@ function buildWorld(){
    'Ara me conform mirant les flors.','Pren aquest diccionari: a jo ja no me fa falta.']},
   {id:'nen',name:'NEN',tx:12,ty:16,dir:0,pal:'kid',wander:3,lines:()=>[
    'Corre, corre! Vull ser el primer a arribar a la Lliga!',
-   'Me pens que he oblidat com es conjuga el verb córrer...']}
+   'Me pens que he oblidat com se conjuga el verb córrer...']}
  ];
  for(const[bx,by]of[[15,16],[22,16]])sg0(bx,by,['Un banc de fusta per seure a descansar.']);
  for(let fy=15;fy<18;fy++)for(let fx=18;fx<20;fx++)sg0(fx,fy,['Una petita font amb un llibre de pedra al capdamunt.','Diuen que, si escoltes bé, l\'aigua llegeix en veu baixa.']);
@@ -2099,7 +2099,7 @@ function gymMap(id){
    if(g.t_gymL)return ['Felicitats, '+nm()+'! Has aconseguit la {r}MEDALLA ADJECTIU{/r}.','Ets un gran estudiant!'];
    if(g.t_gym3)return ['Ja has superat les tres proves!','Puja amb l\'ascensor fins al terrat: t\'espera la líder.'];
    if(!first)return ['Recorda: has de superar les {r}tres proves{/r} dels pisos i després venceràs la líder al terrat.','Puja per l\'ascensor de la dreta.'];
-   return ['Benvingut al Gimnàs de la Vila Adjectiu!','Jo sóc la recepcionista. T\'explicaré com funciona.','Aquest gimnàs té {r}tres pisos{/r} i, a dalt de tot, un {r}terrat{/r}.','A cada pis hi ha un estudiant que et farà una {r}prova de repàs{/r} de l\'adjectiu, en mode combat.','Quan en superis una, l\'ascensor del pis et portarà al següent.','Quan hagis superat les tres proves, podràs pujar al terrat.','{r}Compte:{/r} a les proves no et pots equivocar en cap resposta!','Allà t\'espera la {r}líder{/r}. Si l\'aconsegueixes guanyar, aconseguiràs la {r}MEDALLA ADJECTIU{/r}!','Puja per l\'ascensor de la dreta. Molta sort, '+nm()+'!'];}});
+   return ['Benvingut al Gimnàs de la Vila Adjectiu!','Jo som la recepcionista. T\'explicaré com funciona.','Aquest gimnàs té {r}tres pisos{/r} i, a dalt de tot, un {r}terrat{/r}.','A cada pis hi ha un estudiant que te farà una {r}prova de repàs{/r} de l\'adjectiu, en mode combat.','Quan en superis una, l\'ascensor del pis te portarà al següent.','Quan hagis superat les tres proves, podràs pujar al terrat.','{r}Compte:{/r} a les proves no te pots equivocar en cap resposta!','Allà t\'espera la {r}líder{/r}. Si l\'aconsegueixes guanyar, aconseguiràs la {r}MEDALLA ADJECTIU{/r}!','Puja per l\'ascensor de la dreta. Molta sort, '+nm()+'!'];}});
  }else{
   const n=+id.slice(3),below=n===1?['gymR',11,3]:['gym'+(n-1),9,3],above=n===3?['gymT',1,4]:['gym'+(n+1),1,3];
   elev(1,below[0],below[1],below[2]);
@@ -2110,8 +2110,8 @@ function gymMap(id){
   rug(3,4,2,2);rug(8,4,2,2);
   const base={id:'gym'+n,trainer:1,sight:3,tx:6,ty:5,dir:1,dir0:1};
   if(n===1)npcs.push(trn(Object.assign(base,{photo:'om',need:8,strict:1,name:'ESTUDIANT',art:"L'",lm:{id:'granot',lv:8},pal:'kid',
-   pre:()=>['Alto! Aquest és el {r}1r pis{/r} del gimnàs.','Aquí es posa a prova què és un adjectiu.','Respon bé les preguntes i podràs pujar!','{r}Atenció:{/r} en aquesta prova no et pots equivocar!'],
-   win:()=>['Molt bé, '+nm()+'! Ja saps reconèixer els adjectius.','L\'ascensor de la dreta ja et pot portar al 2n pis.'],
+   pre:()=>['Alto! Aquest és el {r}1r pis{/r} del gimnàs.','Aquí se posa a prova què és un adjectiu.','Respon bé les preguntes i podràs pujar!','{r}Atenció:{/r} en aquesta prova no te pots equivocar!'],
+   win:()=>['Molt bé, '+nm()+'! Ja saps reconèixer els adjectius.','L\'ascensor de la dreta ja te pot portar al 2n pis.'],
    done:()=>['Puja al 2n pis amb l\'ascensor de la dreta.'],retry:['Vols tornar-ho a provar? Som-hi!'],
    qs:[{q:'Quin és l\'adjectiu de la frase «Tinc un gos petit»?',o:['petit','gos','tinc'],a:0},
        {q:'Què fa l\'adjectiu?',o:['Diu com és el nom','Diu què fa el nom','Substitueix el nom'],a:0},
@@ -2122,7 +2122,7 @@ function gymMap(id){
        {q:'Quin és l\'adjectiu de «Hem vist un paisatge preciós»?',o:['preciós','paisatge','vist'],a:0},
        {q:'Quin d\'aquests adjectius és relacional?',o:['musical','alegre','alt'],a:0}]})));
   if(n===2)npcs.push(trn(Object.assign(base,{photo:'of',need:8,strict:1,name:'ESTUDIANT',art:"L'",lm:{id:'dualet',lv:9},pal:'kidg',
-   pre:()=>['Ei, espera! Estàs al {r}2n pis{/r}.','Et diré unes frases i tu només m\'has de dir si són {r}vertaderes{/r} o {r}falses{/r}.','{r}Atenció:{/r} en aquesta prova no et pots equivocar!'],
+   pre:()=>['Ei, espera! Estàs al {r}2n pis{/r}.','Te diré unes frases i tu només m\'has de dir si són {r}vertaderes{/r} o {r}falses{/r}.','{r}Atenció:{/r} en aquesta prova no te pots equivocar!'],
    win:()=>['Increïble, '+nm()+'! Ho tens molt ben après!','Ja pots pujar al 3r pis amb l\'ascensor de la dreta.'],
    done:()=>['Puja al 3r pis amb l\'ascensor de la dreta.'],retry:['Vols tornar-ho a provar? Som-hi!'],
    qs:[{q:'El femení de «bonic» és «bonica».',o:['Vertader','Fals'],a:0,tf:1},
@@ -2134,9 +2134,9 @@ function gymMap(id){
        {q:'El plural de «bonica» és «bonics».',o:['Vertader','Fals'],a:1,tf:1},
        {q:'L\'adjectiu «feliç» té la mateixa forma en masculí i en femení.',o:['Vertader','Fals'],a:0,tf:1}]})));
   if(n===3)npcs.push(trn(Object.assign(base,{photo:'ol',need:8,strict:1,name:'PROFESSOR',art:'EL ',lm:{id:'oposet',lv:10},pal:'lmania',
-   pre:()=>['Ja has arribat al {r}3r pis{/r}!','Aquí no hi ha opcions: hauràs d\'{r}escriure{/r} les respostes.','Vigila els accents!','{r}Atenció:{/r} en aquesta prova no et pots equivocar!'],
+   pre:()=>['Ja has arribat al {r}3r pis{/r}!','Aquí no hi ha opcions: hauràs d\'{r}escriure{/r} les respostes.','Vigila els accents!','{r}Atenció:{/r} en aquesta prova no te pots equivocar!'],
    win:()=>['Excel·lent, '+nm()+'! Quin nivell!','Ja pots pujar al terrat: allà t\'espera la líder.'],
-   done:()=>['Puja al terrat amb l\'ascensor de la dreta.'],retry:['Vols tornar-ho a provar? Aquí t\'espero!'],
+   done:()=>['Puja al terrat amb l\'ascensor de la dreta.'],retry:['Vols tornar-ho a provar? Aquí t\'esper!'],
    qs:[{q:'El superlatiu de «bonic» és ______.',w:['boniquíssim'],ea:'Duu accent a la í del sufix -íssim: boniquíssim.',e:'Bonic fa boniquíssim: la c canvia a qu davant la í.'},
        {q:'El femení de «content» és ______.',w:['contenta'],e:'Content fa contenta en femení.'},
        {q:'El plural femení de «blava» és ______.',w:['blaves'],e:'La -a final canvia a -es: blava, blaves.'},
@@ -2156,7 +2156,7 @@ function buildRoof(){
  for(let i=0;i<2;i++){T[3][1+i]='Z';warps[(1+i)+',3']={to:'gym3',x:9+i,y:3,dir:0,bk:[0,1,0]};}
  [[12,1],[12,7],[2,7],[12,4]].forEach(([x,y])=>obj(x,y,1,1,'plant',true,['Una planta ben cuidada.']));
  const L={id:'gymL',trainer:1,sight:5,tx:7,ty:3,dir:0,dir0:0,photo:'lider',need:10,strict:1,name:'MESTRA GRAN',art:'LA ',lm:{id:'coloret',lv:13},pal:'v_lider',
-  pre:()=>['Ho has aconseguit: has arribat al terrat!','Sóc la {r}Mestra Gran{/r}, la líder d\'aquest gimnàs.','Veiem si saps de veritat tot el que has après de l\'adjectiu.','Posa\'t a prova! No t\'ho posaré fàcil!','{r}Atenció:{/r} no et pots equivocar en cap resposta!'],
+  pre:()=>['Ho has aconseguit: has arribat al terrat!','Som la {r}Mestra Gran{/r}, la líder d\'aquest gimnàs.','Veiem si saps de veritat tot el que has après de l\'adjectiu.','Posa\'t a prova! No t\'ho posaré fàcil!','{r}Atenció:{/r} no te pots equivocar en cap resposta!'],
   win:()=>['Increïble, '+state.name+'! Domines l\'adjectiu!','Has demostrat que ets un gran estudiant.','Per això te don la {r}MEDALLA ADJECTIU{/r}!',()=>{sfx('item');medalFx(true);return 'Has rebut la {r}MEDALLA ADJECTIU{/r}!';},()=>{medalFx(false);return 'Però això només és el principi: encara queda molt món per recórrer!';},'Continua l\'aventura, '+state.name+'!'],
   onWin:()=>{if(!state.medals)state.medals=[];state.medals[0]=1;},
   done:()=>['Has demostrat que domines l\'adjectiu, '+state.name+'.','Porta la medalla amb orgull!','Recorda: encara queda molt món per recórrer.'],retry:['Encara no domines l\'adjectiu... Vols tornar-ho a provar?'],
@@ -2221,7 +2221,7 @@ function buildInterior(id){
   obj(1,3,2,1,'sofa',true,['Un sofà per als dies de molta feina.']);
   obj(8,2,1,1,'plant',true,['Una planta ben regada.']);
   rug(3,5,4,2);
-  npcs.push({id:'jaume',starter:1,name:'PROF. JAUME',tx:6,ty:3,dir:0,pal:'jaume',lines:()=>state.got.starter?['Cuida bé el teu lletramon, '+state.name+'!','El primer gimnàs és a la Vila Adjectiu.','Per arribar-hi has de passar pel Camí de la Tinta, a l\'est del poble.']:['Hola, '+state.name+'! Benvingut al meu despatx.','La teva mare ja m\'havia avisat que vindries. Avui comença la teva aventura!','Els LLETRAMONS són criatures nascudes de llibres, tinta i paraules. Viuen arreu del nostre món.','Els entrenadors viatgen amb ells, aprenen junts i es fan més forts a cada repte.','Per això ha arribat l\'hora de tenir el teu primer company!','Sobre la meva taula hi ha tres criatures nascudes de llibres, tinta i paraules.','Tria\'n una!']});
+  npcs.push({id:'jaume',starter:1,name:'PROF. JAUME',tx:6,ty:3,dir:0,pal:'jaume',lines:()=>state.got.starter?['Cuida bé el teu lletramon, '+state.name+'!','El primer gimnàs és a la Vila Adjectiu.','Per arribar-hi has de passar pel Camí de la Tinta, a l\'est del poble.']:['Hola, '+state.name+'! Benvingut al meu despatx.','La teva mare ja m\'havia avisat que vindries. Avui comença la teva aventura!','Els LLETRAMONS són criatures nascudes de llibres, tinta i paraules. Viuen arreu del nostre món.','Els entrenadors viatgen amb ells, aprenen junts i se fan més forts a cada repte.','Per això ha arribat l\'hora de tenir el teu primer company!','Sobre la meva taula hi ha tres criatures nascudes de llibres, tinta i paraules.','Tria\'n una!']});
  }else if(id==='adjG'){
   mat(5,'adj',24,9);mat(6,'adj',24,9);
   obj(2,0,1,2,'win');obj(9,0,1,2,'win');obj(5,0,1,2,'shelf');obj(6,0,1,2,'shelf');wallMsg(5,1,['Una prestatgeria plena de llibres.']);wallMsg(6,1,['Una prestatgeria plena de llibres.']);
@@ -2504,7 +2504,7 @@ function pickChoose(){
   teamOf().push({id,lv:5});state.got.starter=1;putSave();{const dm=MAPS.desp;if(dm){const o=dm.O.find(q=>q.img==='deskB');if(o)o.img='deskB_'+id;for(const k of['4,3','5,3'])dm.signs[k]=['Dues LLETRABALLS esperant el seu entrenador. L\'altra ja té company!'];}}
   $('#pick').classList.add('hidden');W.pick=false;W.lock=0;sfx('item');
   wOpen('',['Has rebut: {r}'+nm+'{/r}!','Mira LLETRAMONS per veure\'l.'],()=>{
-   wOpen('PROF. JAUME',['Cuida\'l molt bé, '+state.name+'!','Pels camins trobaràs {r}ENTRENADORS{/r} que te retaran a {r}COMBATS{/r}.','Els combats seran {r}EXERCICIS{/r} de llengua. Si els superes, els teus lletramons guanyaran {r}EXPERIÈNCIA{/r}.','Amb prou experiència, pujaran de {r}NIVELL{/r} i es faran més forts!','El primer {r}GIMNÀS{/r} és a la {r}VILA ADJECTIU{/r}.','Per arribar-hi has de passar pel {r}CAMÍ DE LA TINTA{/r}, a l\'est del poble.','Ara ja pots recórrer el món amb un company. Molta sort, '+state.name+'!']);
+   wOpen('PROF. JAUME',['Cuida\'l molt bé, '+state.name+'!','Pels camins trobaràs {r}ENTRENADORS{/r} que te retaran a {r}COMBATS{/r}.','Els combats seran {r}EXERCICIS{/r} de llengua. Si els superes, els teus lletramons guanyaran {r}EXPERIÈNCIA{/r}.','Amb prou experiència, pujaran de {r}NIVELL{/r} i se faran més forts!','El primer {r}GIMNÀS{/r} és a la {r}VILA ADJECTIU{/r}.','Per arribar-hi has de passar pel {r}CAMÍ DE LA TINTA{/r}, a l\'est del poble.','Ara ja pots recórrer el món amb un company. Molta sort, '+state.name+'!']);
   });
  });},600);
 }
@@ -2548,24 +2548,24 @@ const est={id:'est1',photo:'om',trainer:1,sight:3,need:2,name:'ESTUDIANT',art:"L
   win:()=>['Molt bé, '+state.name+'! Ho saps tot!','Continua endavant pel camí.'],
   lines:()=>state.got.t_est1?['Quin repte més bo! Continua endavant, '+state.name+'.']:est.failed?['Vols tornar-ho a provar? Som-hi!']:['Ei, tu! Espera!','Supòs que has prestat atenció a tot el que has fet fins ara! Ara ho veurem...'],
   qs:[{q:'Quin és el nom del teu poble?',o:['Poble Tinta','Poble Paper','Poble Llapis'],a:0},
-      {q:'Com es diu el professor que et dóna el primer lletramon?',o:['Prof. Jaume','Prof. Pere','Prof. Joan'],a:0},
-      {q:'Com es diu el llac que hi ha al costat del poble?',o:['Llac de Tinta','Llac de Paper','Llac de Lletres'],a:0}]};const est2={id:'est2',photo:'of',trainer:1,sight:3,need:3,name:'ESTUDIANT',art:"L'",lm:{id:'cometa',lv:6},tx:17,ty:4,dir:0,dir0:0,pal:'kidg',
-  pre:()=>['Ei, espera un moment!','{r}No et deixaré creuar el pont{/r} si no superes el repte!','Et diré unes frases i tu només m\'has de dir si són {r}vertaderes{/r} o {r}falses{/r}.'],
+      {q:'Com se diu el professor que te dóna el primer lletramon?',o:['Prof. Jaume','Prof. Pere','Prof. Joan'],a:0},
+      {q:'Com se diu el llac que hi ha al costat del poble?',o:['Llac de Tinta','Llac de Paper','Llac de Lletres'],a:0}]};const est2={id:'est2',photo:'of',trainer:1,sight:3,need:3,name:'ESTUDIANT',art:"L'",lm:{id:'cometa',lv:6},tx:17,ty:4,dir:0,dir0:0,pal:'kidg',
+  pre:()=>['Ei, espera un moment!','{r}No te deixaré creuar el pont{/r} si no superes el repte!','Te diré unes frases i tu només m\'has de dir si són {r}vertaderes{/r} o {r}falses{/r}.'],
   win:()=>['Increïble, '+state.name+'! Ho tens molt ben après!','Ja pots creuar el pont. Segueix pel camí!'],
-  lines:()=>state.got.t_est2?['Molt bé! Que tinguis sort més endavant, '+state.name+'.']:est2.failed?['Encara no has superat el repte, així que no et deixo creuar el pont.','Vols tornar-ho a provar? Som-hi!']:est2.pre(),
-  qs:[{q:'El teu poble es diu Poble Tinta.',o:['Vertader','Fals'],a:0,tf:1},
+  lines:()=>state.got.t_est2?['Molt bé! Que tinguis sort més endavant, '+state.name+'.']:est2.failed?['Encara no has superat el repte, així que no te deix creuar el pont.','Vols tornar-ho a provar? Som-hi!']:est2.pre(),
+  qs:[{q:'El teu poble se diu Poble Tinta.',o:['Vertader','Fals'],a:0,tf:1},
       {q:'A Poble Tinta hi ha una font d\'un llibre.',o:['Vertader','Fals'],a:0,tf:1},
-      {q:'El Professor Jaume et dóna dues opcions a l\'hora d\'escollir el primer Lletramon.',o:['Vertader','Fals'],a:1,tf:1},
+      {q:'El Professor Jaume te dóna dues opcions a l\'hora d\'escollir el primer Lletramon.',o:['Vertader','Fals'],a:1,tf:1},
       {q:'Aquest camí és al sud de Poble Tinta.',o:['Vertader','Fals'],a:1,tf:1}]};
  const fi=(id,x,y,pal,lines)=>({id,name:'PESCADOR',fish:1,tx:x,ty:y,dir:2,dir0:2,pal,lines:()=>lines});
  const est3={id:'est3',photo:'ol',trainer:1,sight:3,need:3,name:'LLETRAMANÍAC',art:'EL ',lm:{id:'majuscle',lv:7},tx:37,ty:10,dir:0,dir0:0,pal:'lmania',
-  pre:()=>['Un moment! Una cara nova!','Sóc un lletramaníac: recoll paraules per tot arreu.','Veurem si has après bé la història! Completa les frases.'],
+  pre:()=>['Un moment! Una cara nova!','Som un lletramaníac: recoll paraules per tot arreu.','Veurem si has après bé la història! Completa les frases.'],
   win:()=>['Impressionant, '+state.name+'! Ho recordes tot!','Ja pots continuar cap a la Vila Adjectiu!'],
-  lines:()=>state.got.t_est3?['Segur que arribaràs lluny, '+state.name+'.']:est3.failed?['Vols tornar-ho a provar? Aquí t\'espero!']:est3.pre(),
-  qs:[{q:'El Prof. ______ et dóna el primer lletramon.',w:['Jaume'],ec:'Els noms de persona duen majúscula inicial: «Jaume».'},
-      {q:'El teu poble es diu Poble ______.',w:['Tinta'],ec:'«Poble Tinta» és un nom propi de lloc, i els noms propis duen majúscula: «Tinta».'},
-      {q:'El pont del camí es diu Pont de les ______.',w:['Paraules'],ec:'«Pont de les Paraules» és un nom propi, per això «Paraules» duu majúscula.'},
-      {q:'La professora que t\'explica els camins es diu ______.',w:['Nora'],ec:'Els noms de persona duen majúscula inicial: «Nora».'},
+  lines:()=>state.got.t_est3?['Segur que arribaràs lluny, '+state.name+'.']:est3.failed?['Vols tornar-ho a provar? Aquí t\'esper!']:est3.pre(),
+  qs:[{q:'El Prof. ______ te dóna el primer lletramon.',w:['Jaume'],ec:'Els noms de persona duen majúscula inicial: «Jaume».'},
+      {q:'El teu poble se diu Poble ______.',w:['Tinta'],ec:'«Poble Tinta» és un nom propi de lloc, i els noms propis duen majúscula: «Tinta».'},
+      {q:'El pont del camí se diu Pont de les ______.',w:['Paraules'],ec:'«Pont de les Paraules» és un nom propi, per això «Paraules» duu majúscula.'},
+      {q:'La professora que t\'explica els camins se diu ______.',w:['Nora'],ec:'Els noms de persona duen majúscula inicial: «Nora».'},
       {q:'______ de la Tinta és el primer camí del joc.',w:['Camí'],ec:'Va al principi de la frase, així que duu majúscula: «Camí».',ea:'«Camí» és una paraula aguda acabada en vocal, i per això duu accent a la í.'}]};
  const npcs=[est,est2,est3,fi('pesc1',20,9,'fish1',['Shh! Estic pescant.']),fi('pesc2',20,13,'fish2',['Aquest riu va ple de peixos.','Avui no n\'agaf cap!'])];
  put(9,7,'.');put(17,4,'.');put(20,9,'.');put(20,13,'.');put(37,10,'.');fixNpcs(npcs);
@@ -2621,8 +2621,8 @@ function buildAdj(){
  sg(32,11,['CAMÍ EN OBRES','Més endavant hi haurà un altre poble. Torna aviat!']);
  [[4,4,2,4],[19,20,16,23-14],[26,18,2,4],[20,17,1,4],[26,17,1,4],[27,14,5,2]].forEach(([x,y,w,h])=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(T[y+j]&&T[y+j][x+i]==='.'&&rn()<.28)put(x+i,y+j,'f');});
  const nm=(id,name,x,y,pal,tag,wander,intro)=>({id,name,tx:x,ty:y,dir:0,dir0:0,pal,tag,wander,teach:1,lines:tLines(id,intro)});
- [nm('v1','NEN',11,13,'v_kidb','RÀPID',3,'Sóc ràpid! Més ràpid que tu!'),
-  nm('v2','NENA',28,11,'v_nena3','SUAU',0,'Sóc suau com una ploma.'),
+ [nm('v1','NEN',11,13,'v_kidb','RÀPID',3,'Som ràpid! Més ràpid que tu!'),
+  nm('v2','NENA',28,11,'v_nena3','SUAU',0,'Som suau com una ploma.'),
   nm('v3','VEÏNA',30,16,'vil','BRILLANT',0,'Mira les estrelles, que brillants!'),
   nm('v4','AGRICULTOR',9,18,'v_farm',null,0,'Al meu camp tot és de colors!'),
   nm('v5','VEÏ',22,10,'v_big',null,0,'Un gran veí, diuen! Ja, ja!')].forEach(n=>{put(n.tx,n.ty,'.');npcs.push(n);});
@@ -2687,7 +2687,7 @@ function pUpdate(){
  if(d!==P.dir){P.dir=d;if(P.idle>6){P.turn=6;return;}}
  if(P.turn>0){P.turn--;return;}
  const nx=P.tx+DX[d],ny=P.ty+DY[d];
- if(WM.id==='ruta'&&P.tx<18&&nx>=18&&!state.got.t_est2&&W.cool===0){W.held=[];W.cool=40;wOpen('ESTUDIANT',['No et deixo creuar el pont si no superes el repte!'],()=>{});return;}
+ if(WM.id==='ruta'&&P.tx<18&&nx>=18&&!state.got.t_est2&&W.cool===0){W.held=[];W.cool=40;wOpen('ESTUDIANT',['No te deix creuar el pont si no superes el repte!'],()=>{});return;}
  if(WM.id==='out'&&nx>=25&&(ny===11||ny===12)&&!state.got.starter&&W.cool===0){exitEvent();return;}
  const inb=nx>=0&&ny>=0&&nx<WM.w&&ny<WM.h;
  if(W.boating&&inb&&WM.T[ny][nx]==='k'&&W.cool===0){W.held=[];askLeave(nx,ny);return;}
@@ -2723,8 +2723,8 @@ function guideIntro(){
     '...',
     ()=>'Sembles una mica '+(state.char===1?'perduda':'perdut')+', així que t\'explicaré com funcionen els diferents camins que has de recórrer!',
     'Pel camí trobaràs {r}estudiants{/r} i altres {r}lletramaníacs{/r}.',
-    'Quan et vegin passar, t\'aturaran i et miraran fixament!',
-    'No et volen fer mal: volen comprovar els teus {r}coneixements{/r}.',
+    'Quan te vegin passar, t\'aturaran i te miraran fixament!',
+    'No te volen fer mal: volen comprovar els teus {r}coneixements{/r}.',
     'Cada resposta correcta farà que el teu Lletramon ataqui!',
     'Hi haurà proves tipus {r}test{/r}, d\'{r}escriure textos breus{/r} i moltes més!',
     'Per poder avançar, hauràs de {r}superar les proves{/r}.',
@@ -3081,7 +3081,7 @@ async function battleRun(n){
  $('#bt').classList.remove('hidden');
  await sleep(80);await btUncover();
  $('#bto_tr').classList.add('in');$('#btp_tr').classList.add('in');await sleep(900);
- await btSay(art+'{r}'+n.name+'{/r} et repta a un combat!');
+ await btSay(art+'{r}'+n.name+'{/r} te desafia a un combat!');
  $('#bto_tr').classList.add('out');await sleep(450);
  $('#bto_lm').classList.add('on');$('#bto_box').classList.add('on');sfx('cry_'+opp.id);
  const p1=btSay(art+'{r}'+n.name+'{/r} treu {r}'+theirs.n+'{/r}!');await p1;
@@ -3106,7 +3106,7 @@ async function battleRun(n){
  $('#btq').classList.add('hidden');
  const pass=ok>=n.need;
  if(pass){btHP('bto_box',0);await sleep(500);$('#bto_lm').classList.add('faint');sfx('item');await btSay('Has encertat {r}'+ok+' de '+nq+'{/r}! '+theirs.n+' ja no pot més. {r}Has guanyat!{/r}');}
- else{btHP('btp_box',0);await sleep(500);$('#btp_lm').classList.add('faint');sfx('back');if(n.strict)await btSay('En aquesta prova no es pot fallar cap resposta!');await btSay('Només has encertat {r}'+ok+' de '+nq+'{/r}... '+mine.n+' ja no pot més.');}
+ else{btHP('btp_box',0);await sleep(500);$('#btp_lm').classList.add('faint');sfx('back');if(n.strict)await btSay('En aquesta prova no se pot fallar cap resposta!');await btSay('Només has encertat {r}'+ok+' de '+nq+'{/r}... '+mine.n+' ja no pot més.');}
  if(pass){
   const a=awardXp(n);
   if(a&&a.gain>0){
