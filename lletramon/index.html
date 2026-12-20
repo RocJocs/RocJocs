@@ -213,7 +213,7 @@ linear-gradient(180deg,#bfe0ee 0%,#e3f3f3 20%,#eef8ee 24%,#bfe59c 24.4%,#a8d983 
 #btt .red{color:#d03a3f}
 #btmore{position:absolute;right:3.4cqw;bottom:1.4cqw;font-size:2cqw;animation:blink 1s steps(2) infinite;visibility:hidden}
 #bta{display:none;flex-direction:row;gap:1.6cqw;align-items:stretch;height:100%}
-#bta .mi{flex:1;min-width:0;font-size:1.9cqw;line-height:1.35;padding:.8cqw 1cqw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqw;background:#fffdf2;border:.45cqw solid #8d8aa8;border-radius:1cqw;cursor:pointer;font-family:inherit;color:var(--ink)}#bta .mi b{font-size:1.5cqw;color:#d03a3f}#bta .mi::before{display:none!important}#bta .mi.sel{border-color:#d03a3f;background:#fff1b8;box-shadow:0 0 0 .35cqw #d03a3f}
+#bta .mi{flex:1;min-width:0;font-size:1.9cqw;line-height:1.35;padding:.8cqw 1cqw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqw;background:#fffdf2;border:.45cqw solid #8d8aa8;border-radius:1cqw;cursor:pointer;font-family:inherit;color:var(--ink)}#bta .mi b{font-size:1.5cqw;color:#d03a3f}#bta .mi::before{display:none!important}#bta .mi.tf{font-size:2.8cqw}#bta .mi.sel{border-color:#d03a3f;background:#fff1b8;box-shadow:0 0 0 .35cqw #d03a3f}
 #btfx{position:absolute;inset:0;z-index:10;pointer-events:none}
 #btfx i{position:absolute;left:0;width:100%;height:12.6%;background:#14142a;transition:transform .35s ease-in}
 #btfx i.on{transform:translateX(0)!important}
@@ -730,6 +730,7 @@ function sfx(name){
   case 'door':noiseHit(t,.18,.05,D,0,1800);seq('triangle',['G4','C5'],.09,.06,.14);break;
   case 'cry_llibret':{tone('triangle',260,t,.16,.12,D,520);tone('square',300,t,.16,.04,D,600);noiseHit(t,.1,.07,D,5000);tone('triangle',520,t+.18,.12,.1,D,330);tone('triangle',690,t+.3,.2,.1,D,880);noiseHit(t+.3,.08,.05,D,6000);break;}
   case 'cry_tintet':{tone('sine',500,t,.12,.2,D,1000);tone('sine',1000,t+.14,.1,.16,D,420);tone('sine',420,t+.28,.22,.2,D,160);tone('triangle',840,t+.14,.08,.05,D);noiseHit(t+.3,.08,.04,D,3000);break;}
+  case 'cry_cometa':{tone('triangle',520,t,.12,.09,D,820);tone('square',820,t+.13,.14,.06,D,600);tone('sine',1200,t+.3,.14,.08,D,1500);noiseHit(t+.3,.05,.03,D,5000);break;}
   case 'cry_accentet':{tone('square',700,t,.1,.07,D,1000);tone('triangle',1000,t+.12,.2,.1,D,1500);tone('sine',1500,t+.3,.12,.08,D,900);noiseHit(t+.32,.06,.04,D,6000);break;}
   case 'cry_plomet':{[0,.1,.2].forEach((o,i)=>{tone('square',1500+i*150,t+o,.08,.06,D,2600+i*150);tone('triangle',3000+i*200,t+o,.06,.04,D);});tone('square',2200,t+.34,.18,.06,D,3200);tone('triangle',2200,t+.34,.18,.07,D,3200);break;}
   case 'item':seq('square',['C5','E5','G5','C6'],.08,.035,.1);seq('triangle',['C5','E5','G5','C6'],.08,.07,.1);tone('square',nf('E6'),t+.34,.3,.04,D);tone('triangle',nf('C6'),t+.34,.3,.07,D);break;
@@ -1139,6 +1140,19 @@ function mkLM(id){
   R(g,5,20,3,4,'#2f5fd0');R(g,25,20,3,4,'#1f3f95');
   /* taca de tinta */
   R(g,24,8,2,2,'#2f5fd0');R(g,26,11,1,1,'#2f5fd0');
+ }else if(id==='cometa'){
+  R(g,10,27,5,3,'#1f7f88');R(g,18,27,5,3,'#1f7f88');R(g,10,29,5,1,'#155f68');R(g,18,29,5,1,'#155f68');
+  disc(g,16,19,10.5,9,'#46c0b8');
+  disc(g,16,22,7.5,5.5,'#d2f6f1');
+  R(g,13,13,2,3,'#7fdcd4');
+  eye(g,10,15,1);eye(g,18,15,1);
+  R(g,14,21,4,1,'#155f68');R(g,13,20,1,1,'#155f68');R(g,18,20,1,1,'#155f68');
+  R(g,7,20,2,2,'#ff9fc0');R(g,23,20,2,2,'#ff9fc0');
+  R(g,4,19,3,5,'#46c0b8');R(g,26,19,3,5,'#2f9f98');
+  /* coma al cap */
+  R(g,14,4,5,5,'#1d5f9a');R(g,13,5,1,3,'#1d5f9a');R(g,19,5,1,3,'#1d5f9a');
+  R(g,14,9,4,2,'#1d5f9a');R(g,13,11,3,2,'#1d5f9a');R(g,12,13,2,1,'#1d5f9a');
+  R(g,15,5,2,2,'#7fb8ee');
  }else if(id==='accentet'){
   R(g,10,27,5,3,'#6a3fa0');R(g,18,27,5,3,'#6a3fa0');R(g,10,29,5,1,'#4a2a7a');R(g,18,29,5,1,'#4a2a7a');
   disc(g,16,19,10.5,9,'#b074e0');
@@ -1787,12 +1801,14 @@ const PALS={
  vil:{skin:'#f6d2b0',hair:'#eab308',top:'#ec6f9b',skirt:'#fff1f6',pants:'#fff',shoes:'#ec6f9b',pony:true,lash:true},
  old:{skin:'#f1c9a5',hair:'#d8d8e0',top:'#8a6a3a',pants:'#5a4a3a',shoes:'#3a2a1a',old:true,glasses:true,stache:true,zip:false},
  cop:{skin:'#e8b88f',hair:'#2b2118',cap:'#1f3a6b',capD:'#162b52',trim:'#f2c230',top:'#2c4a8a',pants:'#1e2f5a',shoes:'#1c1c24'},
+ kidg:{skin:'#f6d2b0',hair:'#8a5230',top:'#f2c21b',skirt:'#2e3f6e',skirtD:'#1f2c52',pants:'#fff',shoes:'#7a4a2a',pony:true,lash:true},
  kid:{skin:'#e8b88f',hair:'#2b2b33',top:'#ffcb3c',pants:'#3b82f6',shoes:'#e5484d',spiky:true}
 };
 const LM={
  llibret:{n:'LLIBRET',t:'FULLA',d:'Un lletramon nascut d\'un llibre vell. Li encanta que el llegeixin i li creix un brot entre les pàgines.'},
  tintet:{n:'TINTET',t:'TINTA',d:'Una gota de tinta amb molt de caràcter. Allà on passa, hi deixa escrita alguna paraula.'},
  plomet:{n:'PLOMET',t:'PLOMA',d:'Un pollet amb plomes d\'escriure. Quan s\'emociona, deixa frases voladores pel cel.'},
+ cometa:{n:'COMETA',t:'PUNTUACIÓ',d:'Un lletramon rodó amb una coma enorme damunt el cap. On ell fa una pausa, la frase respira.'},
  accentet:{n:'ACCENTET',t:'ACCENT',d:'Un lletramon petit amb un accent daurat flotant damunt el cap. Si te\'l perds, canvia el sentit de tota la frase.'}
 };
 const LMU={};const lmUrl=id=>LMU[id]||(LMU[id]=mkLM(id).toDataURL());
@@ -1878,7 +1894,7 @@ function bagRender(){
  $('#bagpic').innerHTML=BAGSVG;
  $('#bagicon').innerHTML=(!r.close&&!r.dim&&ITEMS[r.k].ic)?ITEMS[r.k].ic:'&#8617;';$('#bagd').textContent=r.close?(n?'Tanca la motxilla.':'La motxilla és buida. Parla amb la gent: alguns te donaran objectes.'):ITEMS[r.k].d;
 }
-const LMB={llibret:{ps:45,at:49,de:55,ve:40},tintet:{ps:44,at:52,de:43,ve:60},plomet:{ps:40,at:60,de:40,ve:55},accentet:{ps:42,at:50,de:48,ve:52}};
+const LMB={llibret:{ps:45,at:49,de:55,ve:40},tintet:{ps:44,at:52,de:43,ve:60},plomet:{ps:40,at:60,de:40,ve:55},accentet:{ps:42,at:50,de:48,ve:52},cometa:{ps:46,at:46,de:50,ve:48}};
 const lmStats=t=>{const b=LMB[t.id],lv=t.lv;return{ps:Math.floor(b.ps*lv/12)+lv+10,at:Math.floor(b.at*lv/12)+5,de:Math.floor(b.de*lv/12)+5,ve:Math.floor(b.ve*lv/12)+5};};
 let pPos=0;
 const pNav=()=>{const a=teamOf().map((_,i)=>i);a.push('q');return a;};
@@ -1993,8 +2009,16 @@ const est={id:'est1',photo:'om',trainer:1,sight:3,need:2,name:'ESTUDIANT',art:"L
   lines:()=>state.got.t_est1?['Quin repte més bo! Continua endavant, '+state.name+'.']:est.failed?['Vols tornar-ho a provar? Som-hi!']:['Ei, tu! Espera!','Supòs que has prestat atenció a tot el que has fet fins ara! Ara ho veurem...'],
   qs:[{q:'Quin és el nom del teu poble?',o:['Poble Tinta','Poble Paper','Poble Llapis'],a:0},
       {q:'Com es diu el professor que et dóna el primer lletramon?',o:['Prof. Jaume','Prof. Pere','Prof. Joan'],a:0},
-      {q:'Com es diu el llac que hi ha al costat del poble?',o:['Llac de Tinta','Llac de Paper','Llac de Lletres'],a:0}]};const npcs=[est];
- put(9,7,'.');fixNpcs(npcs);
+      {q:'Com es diu el llac que hi ha al costat del poble?',o:['Llac de Tinta','Llac de Paper','Llac de Lletres'],a:0}]};const est2={id:'est2',photo:'of',trainer:1,sight:3,need:3,name:'ESTUDIANT',art:"L'",lm:{id:'cometa',lv:6},tx:17,ty:4,dir:0,dir0:0,pal:'kidg',
+  pre:()=>['Ei, espera un moment!','{r}No et deixaré creuar el pont{/r} si no superes el repte!','Et diré unes frases i tu només m\'has de dir si són {r}vertaderes{/r} o {r}falses{/r}.'],
+  win:()=>['Increïble, '+state.name+'! Ho tens molt ben après!','Ja pots creuar el pont. Segueix pel camí!'],
+  lines:()=>state.got.t_est2?['Molt bé! Que tinguis sort més endavant, '+state.name+'.']:est2.failed?['Encara no has superat el repte, així que no et deixo creuar el pont.','Vols tornar-ho a provar? Som-hi!']:est2.pre(),
+  qs:[{q:'El teu poble es diu Poble Tinta.',o:['Vertader','Fals'],a:0,tf:1},
+      {q:'A Poble Tinta hi ha una font d\'un llibre.',o:['Vertader','Fals'],a:0,tf:1},
+      {q:'El Professor Jaume et dóna dues opcions a l\'hora d\'escollir el primer Lletramon.',o:['Vertader','Fals'],a:1,tf:1},
+      {q:'Aquest camí és al sud de Poble Tinta.',o:['Vertader','Fals'],a:1,tf:1}]};
+ const npcs=[est,est2];
+ put(9,7,'.');put(17,4,'.');fixNpcs(npcs);
  const warps={'0,8':{to:'out',x:26,y:11,dir:2,walk:1},'0,9':{to:'out',x:26,y:12,dir:2,walk:1}};
  return {id:'ruta',title:'CAMÍ DE LA TINTA',inside:false,w:RW,h:RH,T,B:[],O:[],signs,npcs,warps};
 }
@@ -2054,6 +2078,7 @@ function pUpdate(){
  if(d!==P.dir){P.dir=d;if(P.idle>6){P.turn=6;return;}}
  if(P.turn>0){P.turn--;return;}
  const nx=P.tx+DX[d],ny=P.ty+DY[d];
+ if(WM.id==='ruta'&&P.tx<18&&nx>=18&&!state.got.t_est2&&W.cool===0){W.held=[];W.cool=40;wOpen('ESTUDIANT',['No et deixo creuar el pont si no superes el repte!'],()=>{});return;}
  if(WM.id==='out'&&nx>=25&&(ny===11||ny===12)&&!state.got.starter&&W.cool===0){exitEvent();return;}
  const inb=nx>=0&&ny>=0&&nx<WM.w&&ny<WM.h;
  if(W.boating&&inb&&WM.T[ny][nx]==='k'&&W.cool===0){W.held=[];askLeave(nx,ny);return;}
@@ -2371,7 +2396,7 @@ function btAsk(opts){return new Promise(res=>{
  BT.opts=opts;BT.sel=0;BT.mode='ask';BT.res=res;
  $('#btt').style.display='none';$('#btmore').style.visibility='hidden';
  const a=$('#bta');a.innerHTML='';a.style.display='flex';
- opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='mi';b.innerHTML='<b>Opció '+'ABC'[k]+':</b><span></span>';b.lastChild.textContent=o.t;b.addEventListener('click',e=>{e.stopPropagation();if(BT.mode!=='ask')return;BT.sel=k;btPaint();btPick();});a.appendChild(b);});
+ opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='mi';b.innerHTML=(o.tf?'':'<b>Opció '+'ABC'[k]+':</b>')+'<span></span>';if(o.tf)b.classList.add('tf');b.lastChild.textContent=o.t;b.addEventListener('click',e=>{e.stopPropagation();if(BT.mode!=='ask')return;BT.sel=k;btPaint();btPick();});a.appendChild(b);});
  btPaint();sfx('open');
 });}
 function btPick(){if(BT.mode!=='ask')return;BT.mode='none';const r=BT.res;BT.res=null;$('#bta').style.display='none';$('#btt').style.display='';r(BT.sel);}
@@ -2415,7 +2440,7 @@ async function battleRun(n){
  $('#btp_lm').classList.add('on');$('#btp_box').classList.add('on');sfx('cry_'+mine0.id);
  await btSay('Endavant, {r}'+mine.n+'{/r}!');
  for(const q of qs){
-  const o=btShuf(q.o.map((t,k)=>({t,c:k===q.a})));
+  const o0=q.o.map((t,k)=>({t,c:k===q.a,tf:!!q.tf})),o=q.tf?o0:btShuf(o0);
   const qe=$('#btq');qe.textContent=q.q;qe.classList.remove('hidden');
   const idx=await btAsk(o),right=o.find(x=>x.c);
   if(o[idx].c){
