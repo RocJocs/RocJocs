@@ -194,6 +194,21 @@ canvas,svg,#jaume img,#bigspr img,#pv img,#endsprite img,#mmspr img,.opt img{dis
 #ldx .lx_sb div{display:flex;align-items:center;gap:1cqw;height:2.4cqw}
 #ldx .lx_sb span{display:block;width:7cqw}
 #ldx .lx_sb em{display:block;height:1.1cqw;border-radius:.6cqw;background:#e5484d}
+#quad{position:absolute;inset:0;z-index:7;background:repeating-linear-gradient(180deg,#fbf6e6 0 3.1cqw,#bcd6ee 3.1cqw 3.3cqw);color:var(--ink)}
+#quad:before{content:"";position:absolute;left:36.4cqw;top:0;bottom:0;width:.35cqw;background:#e5848a}
+#quad .qd_hd{position:absolute;left:2cqw;top:1.6cqw;padding:.7cqw 2.4cqw;font-size:2.3cqw;color:#fff;background:#3a5fa8;border:.35cqw solid #fff;border-radius:1cqw;letter-spacing:.15cqw}
+#quad .qd_ct{position:absolute;right:2.4cqw;top:2.2cqw;font-size:1.8cqw;color:#1d2f5a;background:#fff;border:.3cqw solid #3a5fa8;border-radius:1cqw;padding:.6cqw 1.6cqw}
+#quad .qd_ls{position:absolute;left:2cqw;top:9.2cqw;width:32.6cqw}
+#quad .qd_ro{height:5.4cqw;display:flex;align-items:center;padding:0 1.2cqw 0 3.6cqw;font-size:1.5cqw;background:#fff;border:.3cqw solid #8fa6c8;border-radius:1cqw;margin-bottom:.7cqw;cursor:pointer;position:relative;white-space:nowrap;overflow:hidden}
+#quad .qd_ro.sel{background:#fff7b0;border-color:#3a5fa8}
+#quad .qd_ro.un{color:#8a93a8;background:#eef1f6}
+#quad .qd_ro i{position:absolute;left:1cqw;font-style:normal;color:#3a5fa8}
+#quad .qd_pg{position:absolute;left:39cqw;top:9.2cqw;width:58.6cqw;height:50cqw;box-sizing:border-box;padding:1.6cqw 1.4cqw}
+#quad .qd_t{font-size:2.2cqw;color:#c0392b;margin-bottom:2.6cqw;line-height:1.4}
+#quad .qd_tx{font-size:1.5cqw;line-height:1.95;color:#12254a}
+#quad .qd_ex{margin-top:2.8cqw}
+#quad .qd_ex div{display:inline-block;margin:0 1cqw 1cqw 0;padding:.7cqw 1.4cqw;font-size:1.45cqw;background:#fff3a8;border:.3cqw solid #b89a20;border-radius:.8cqw;color:#3a2f00}
+#quad .qd_x{position:absolute;left:2cqw;top:60.4cqw;font:inherit;font-size:1.5cqw;padding:.8cqw 1.6cqw;background:#fff;border:.35cqw solid #3a5fa8;border-radius:1cqw;color:var(--ink);cursor:pointer}
 #ldx .lx_x{position:absolute;left:27cqw;top:2.4cqw;font:inherit;font-size:1.5cqw;padding:.8cqw 1.6cqw;background:#fff;border:.35cqw solid #52607e;border-radius:1cqw;color:var(--ink);cursor:pointer}
 #tmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tm_hd{position:absolute;left:2cqw;top:2cqw;background:#fffdf2;border:.5cqw solid var(--ink);border-radius:1cqw;padding:1cqw 1.8cqw;font-size:1.9cqw;color:var(--ink)}
@@ -399,9 +414,15 @@ linear-gradient(180deg,#bfe0ee 0%,#e3f3f3 20%,#eef8ee 24%,#bfe59c 24.4%,#a8d983 
 .brow .btn{margin-left:auto}
 #coursebox{right:3cqw;bottom:21.5cqw;width:30cqw;padding:1.6cqw 2cqw;display:flex;flex-direction:column}
 #yesno,#wyn{right:3cqw;bottom:21.5cqw;width:22cqw;padding:1.6cqw 2cqw;display:flex;flex-direction:column}
-#dlg,#wdlg{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;height:17.5cqw;padding:2.6cqw 3.2cqw;cursor:pointer}
-#who,#wwho{position:absolute;top:-2.4cqw;left:3cqw;background:var(--ink);color:var(--paper);font-size:1.5cqw;padding:.8cqw 1.6cqw;border-radius:.5cqw}
-#dtext,#wtext{font-size:2.3cqw;line-height:1.75}
+#dlg,#wdlg,#wex{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;height:17.5cqw;padding:2.6cqw 3.2cqw;cursor:pointer}
+#who,#wwho,#wexwho{position:absolute;top:-2.4cqw;left:3cqw;background:var(--ink);color:var(--paper);font-size:1.5cqw;padding:.8cqw 1.6cqw;border-radius:.5cqw}
+#dtext,#wtext,#wextxt{font-size:2.3cqw;line-height:1.75}
+#wex{z-index:6}
+#wextxt{font-size:2cqw;line-height:1.5;padding-right:1cqw}
+#wex{height:auto;min-height:17.5cqw;padding-bottom:2.2cqw}
+#wexrow{position:static;margin-top:1.4cqw;display:flex;gap:1.4cqw}
+#wexin{flex:1;min-width:0;font:inherit;font-size:2cqw;padding:.7cqw 1.4cqw;border:.4cqw solid #8d8aa8;border-radius:1cqw;background:#fffdf2;color:var(--ink)}
+#wexok{font:inherit;font-size:2cqw;padding:.7cqw 2.4cqw;background:#fff;border:.4cqw solid var(--ink);border-radius:1cqw;cursor:pointer;color:var(--ink)}
 #wtext .red{color:#e0262d}
 #more,#wmore{position:absolute;right:3cqw;bottom:2cqw;border-left:1.1cqw solid transparent;border-right:1.1cqw solid transparent;border-top:1.5cqw solid var(--ink);animation:blink .8s steps(2) infinite;visibility:hidden}
 #mute{position:absolute;top:1.2cqw;right:1.4cqw;z-index:5;font:inherit;font-size:1.4cqw;padding:.9cqw 1.3cqw;background:var(--paper);color:var(--ink);border:.4cqw solid var(--ink);border-radius:.6cqw;cursor:pointer;opacity:.85}
@@ -523,6 +544,7 @@ linear-gradient(180deg,#bfe0ee 0%,#e3f3f3 20%,#eef8ee 24%,#bfe59c 24.4%,#a8d983 
   <div id="party" class="hidden"><div id="pmain" class="ps"></div><div id="plist"></div><div id="pmsg">Tria un lletramon.</div><div id="pquit">SORTIR</div><div id="psum" class="hidden"></div></div>
   <div id="carnet" class="hidden"></div>
   <div id="tmap" class="hidden"></div>
+  <div id="quad" class="hidden"><div class="qd_hd">QUADERN</div><div class="qd_ct"></div><div class="qd_ls"></div><div class="qd_pg"><div class="qd_t"></div><div class="qd_tx"></div><div class="qd_ex"></div></div></div>
   <div id="ldx" class="hidden"><div class="lx_hd">LLETRADEX</div><div class="lx_ct"></div><div class="lx_cd"><div class="lx_q">?</div><img class="lx_im" alt=""><div class="lx_nm"></div><div class="lx_tp"></div></div><div class="lx_ls"></div><div class="lx_bx"><div class="lx_ds"></div><div class="lx_sb"></div></div></div>
   <div id="smenu" class="box hidden"></div>
   <div id="smobj" class="box hidden"></div>
@@ -537,6 +559,7 @@ linear-gradient(180deg,#bfe0ee 0%,#e3f3f3 20%,#eef8ee 24%,#bfe59c 24.4%,#a8d983 
    <div id="btb" class="box"><div id="btt"></div><span id="btmore">&#9660;</span><div id="bta"></div></div>
   </div>
   <div id="btfx"></div><div id="btfl"></div>
+  <div id="wex" class="box hidden"><div id="wexwho"></div><div id="wextxt"></div><div id="wexrow"><input id="wexin" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="Escriu la resposta..."><button type="button" id="wexok">OK</button></div></div>
   <div id="wdlg" class="box hidden"><div id="wwho">PROF. JAUME</div><div id="wtext"></div><div id="wmore"></div></div>
   <div id="dpad"><button type="button" data-d="1" aria-label="Amunt">&#9650;</button><button type="button" data-d="0" aria-label="Avall">&#9660;</button><button type="button" data-d="2" aria-label="Esquerra">&#9664;</button><button type="button" data-d="3" aria-label="Dreta">&#9654;</button></div>
   <button id="abtn" type="button" aria-label="Acció">A</button>
@@ -771,7 +794,7 @@ const FI={Dm:'A2',G:'D3',Em:'B2',C:'G2',D:'A2',Am:'E3',F:'C3',Bm:'F#3',A:'E3',E:
 const arp8=c=>{const n=CH[c];return[n[0],n[1],n[2],n[1],n[0],n[1],n[2],n[1]].map(x=>x+':.5').join(' ');};
 const bassQ=c=>`${RT[c]}:1 ${FI[c]}:1 ${RT[c]}:1 ${FI[c]}:1`;
 const bassH=c=>`${RT[c]}:2 ${FI[c]}:2`;
-const mapTrack=()=>(typeof WM!=='undefined'&&WM&&WM.id==='adj')?'vila':(typeof WM!=='undefined'&&WM===MAPS.ruta)?'route':'town';
+const mapTrack=()=>(typeof WM!=='undefined'&&WM&&/^adj/.test(WM.id))?'vila':(typeof WM!=='undefined'&&WM===MAPS.ruta)?'route':'town';
 const TRACKS={
  town:{bpm:90,perc:'epic',ltype:'brass',lg:.97,pad:.017,prog:['D','A','Bm','G','D','A','G','A','Bm','G','D','A','Bm','G','A','A'],
   lead:['F#5:1.5 A5:.5 D6:2','C#6:1.5 B5:.5 A5:2','B5:1.5 A5:.5 F#5:2','G5:1 B5:1 D6:2','D6:1.5 C#6:.5 A5:1 F#5:1','E5:1 A5:1 C#6:1 E6:1','D6:1.5 B5:.5 G5:2','E6:2 C#6:1 A5:1',
@@ -1955,13 +1978,13 @@ function buildWorld(){
  return {id:'out',title:'POBLE TINTA',inside:false,w:MW,h:MH,T,B,O,signs,npcs,warps};
 }
 function buildInterior(id){
- const cfg={casa:{w:10,h:8,title:'CA MEVA'},accent:{w:10,h:8,title:'CASA ACCENT'},hab:{w:10,h:8,title:'LA TEVA HABITACIÓ'},inst:{w:12,h:9,title:'INSTITUT DE LES LLETRES'},desp:{w:10,h:8,title:'DESPATX DEL PROF. JAUME'}}[id];
+ const cfg={casa:{w:10,h:8,title:'CA MEVA'},accent:{w:10,h:8,title:'CASA ACCENT'},hab:{w:10,h:8,title:'LA TEVA HABITACIÓ'},inst:{w:12,h:9,title:'INSTITUT DE LES LLETRES'},desp:{w:10,h:8,title:'DESPATX DEL PROF. JAUME'},adjG:{w:12,h:9,title:'CASA GRAN'},adjP:{w:8,h:7,title:'CASA PETITA'},adjF:{w:10,h:8,title:'FLORISTERIA'},adjB:{w:10,h:8,title:'GRANER'}}[id];
  const w=cfg.w,h=cfg.h,T=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>y<2?'W':(y===h-1||x===0||x===w-1)?'X':'.'));
  const O=[],signs={},npcs=[],warps={};
  const obj=(x,y,ww,hh,img,solid,msg)=>{O.push({x,y,w:ww,h:hh,img});if(solid)for(let j=0;j<hh;j++)for(let i=0;i<ww;i++)T[y+j][x+i]='B';if(msg)for(let j=0;j<hh;j++)for(let i=0;i<ww;i++)signs[(x+i)+','+(y+j)]=msg;};
  const wallMsg=(x,y,ww,msg)=>{for(let i=0;i<ww;i++)signs[(x+i)+','+y]=msg;};
  const rug=(x,y,ww,hh)=>{for(let j=0;j<hh;j++)for(let i=0;i<ww;i++)T[y+j][x+i]='R';};
- const mat=(x,to,ox,oy)=>{T[h-1][x]='M';warps[x+','+(h-1)]={to:'out',x:ox,y:oy,dir:0};};
+ const mat=(x,to,ox,oy)=>{T[h-1][x]='M';warps[x+','+(h-1)]={to:to,x:ox,y:oy,dir:0};};
  if(id==='casa'){
   mat(4,'out',5,8);
   obj(2,0,1,2,'win');obj(7,0,1,2,'win');obj(5,0,1,2,'shelf');wallMsg(5,1,['Una prestatgeria plena de llibres.']);
@@ -2000,6 +2023,35 @@ function buildInterior(id){
   obj(8,2,1,1,'plant',true,['Una planta ben regada.']);
   rug(3,5,4,2);
   npcs.push({id:'jaume',starter:1,name:'PROF. JAUME',tx:6,ty:3,dir:0,pal:'jaume',lines:()=>state.got.starter?['Cuida bé el teu lletramon, '+state.name+'!','El primer gimnàs és a la Vila Adjectiu.','Per arribar-hi has de passar pel Camí de la Tinta, a l\'est del poble.']:['Hola, '+state.name+'! Benvingut al meu despatx.','La teva mare ja m\'havia avisat que vindries. Avui comença la teva aventura!','Els LLETRAMONS són criatures nascudes de llibres, tinta i paraules. Viuen arreu del nostre món.','Els entrenadors viatgen amb ells, aprenen junts i es fan més forts a cada repte.','Per això ha arribat l\'hora de tenir el teu primer company!','Sobre la meva taula hi ha tres criatures nascudes de llibres, tinta i paraules.','Tria\'n una!']});
+ }else if(id==='adjG'){
+  mat(5,'adj',24,9);mat(6,'adj',24,9);
+  obj(2,0,1,2,'win');obj(9,0,1,2,'win');obj(5,0,1,2,'shelf');obj(6,0,1,2,'shelf');wallMsg(5,1,['Una prestatgeria plena de llibres.']);wallMsg(6,1,['Una prestatgeria plena de llibres.']);
+  obj(1,3,2,1,'sofa',true,['Un sofà molt GRAN i còmode.']);
+  obj(10,2,1,1,'plant',true,['Una planta ben alta.']);
+  obj(5,4,2,1,'dining',true,['Una taula molt GRAN, amb lloc per a tothom.']);
+  rug(4,5,4,2);
+  npcs.push({id:'g1',name:'VEÏ',tx:8,ty:3,dir:2,pal:'v_man2',teach:1,lines:tLines('g1','Benvingut a la casa gran!')});
+ }else if(id==='adjP'){
+  mat(3,'adj',30,9);
+  obj(1,0,1,2,'win');obj(5,0,1,2,'win');obj(3,0,1,2,'shelf');wallMsg(3,1,['Una prestatgeria petita amb llibres petits.']);
+  obj(5,2,2,1,'tdesk',true,['Una taula ben PETITA.']);
+  obj(6,3,1,1,'chair',true,['Una cadira petitona.']);
+  obj(1,4,1,1,'plant',true,['Una planta petita.']);
+  rug(3,3,2,2);
+  npcs.push({id:'p1',name:'NEN',tx:2,ty:3,dir:3,pal:'v_blue',teach:1,lines:tLines('p1','Aquesta casa és petita, però m\'agrada.')});
+ }else if(id==='adjF'){
+  mat(4,'adj',23,21);
+  obj(2,0,1,2,'win');obj(7,0,1,2,'win');
+  [[1,2],[2,2],[3,2],[6,2],[7,2],[8,2],[1,4],[8,4],[1,5],[8,5]].forEach(([x,y])=>obj(x,y,1,1,'plant',true,['Una flor ben BONICA!']));
+  obj(6,3,2,1,'tdesk',true,['El taulell de la floristeria.']);
+  rug(3,5,4,2);
+  npcs.push({id:'f1',name:'FLORISTA',tx:5,ty:3,dir:0,pal:'v_flor',teach:1,lines:tLines('f1','Les meves flors són boniques!')});
+ }else if(id==='adjB'){
+  mat(4,'adj',5,20);
+  obj(2,0,1,2,'win');obj(7,0,1,2,'win');
+  obj(1,2,1,1,'hay',true,['Una bala de palla.']);obj(2,2,1,1,'hay',true,['Una bala de palla.']);obj(8,2,1,1,'hay',true,['Una bala de palla.']);
+  obj(7,4,1,1,'cow',true,['Mu! Aquesta vaca dorm dempeus.']);obj(2,5,1,1,'pig',true,['Oink, oink!']);obj(6,6,1,1,'chick',true,['Clo, clo!']);
+  npcs.push({id:'b1',name:'AVI',tx:4,ty:3,dir:0,pal:'v_senior',lines:()=>qFull()?['Has completat el Quadern! Ja pots anar al gimnàs.']:['Parla amb tots els veïns de la vila.','I apunta-ho tot al Quadern!']});
  }else{
   mat(5,'out',13,8);mat(6,'out',14,8);
   T[1][2]='N';warps['2,1']={to:'desp',x:4,y:6,dir:1};obj(2,0,1,2,'door');
@@ -2029,6 +2081,14 @@ const PALS={
  fish1:{skin:'#e8b88f',hair:'#5a4a3a',top:'#2f8a9c',pants:'#6a5a3a',shoes:'#3a2a1a',cap:'#e8c566',capD:'#c9a24a',trim:'#b8892f'},
  fish2:{skin:'#f1c9a5',hair:'#d4d4dc',top:'#c0723a',pants:'#4a5a7a',shoes:'#2f2a24',cap:'#4f7fd9',capD:'#3a5fa8',trim:'#2f4f8a'},
  kidg:{skin:'#f6d2b0',hair:'#8a5230',top:'#f2c21b',skirt:'#2e3f6e',skirtD:'#1f2c52',pants:'#fff',shoes:'#7a4a2a',pony:true,lash:true},
+ v_kidb:{skin:'#c98e63',hair:'#1d1d2b',top:'#e5484d',pants:'#2f5fa8',shoes:'#ffffff',spiky:true},
+ v_nena3:{skin:'#c98e63',hair:'#5a3a22',top:'#8a5ad0',skirt:'#e8c230',skirtD:'#c9a210',pants:'#fff',shoes:'#e86fa5',pony:true,lash:true,trim:'#e86fa5'},
+ v_farm:{skin:'#e8b88f',hair:'#8a5a2b',top:'#4f7fd9',pants:'#2e4a8a',shoes:'#5a3a22',cap:'#e6c25a',capD:'#c99a2e',trim:'#a8832c'},
+ v_big:{skin:'#f1c9a5',hair:'#b8541a',top:'#e8c230',pants:'#3a3a4a',shoes:'#2b2b33',spiky:true},
+ v_man2:{skin:'#c98e63',hair:'#2b1a10',top:'#2f7d4c',pants:'#5a4a3a',shoes:'#3a2a1a',glasses:true,spiky:true},
+ v_blue:{skin:'#f6d2b0',hair:'#2b2b33',top:'#3fa7d6',pants:'#2b2b33',shoes:'#e5484d',cap:'#d94a4a',capD:'#a83a38',trim:'#ffffff'},
+ v_flor:{skin:'#f6d2b0',hair:'#c0392b',top:'#f7a0c0',skirt:'#fff6d8',skirtD:'#e8d8b0',pants:'#fff',shoes:'#8ac26a',pony:true,lash:true,trim:'#8ac26a'},
+ v_senior:{skin:'#e8b88f',hair:'#f4f4f8',top:'#4f9a8a',pants:'#6a5a4a',shoes:'#3a2a1a',old:true,glasses:true,zip:false},
  kid:{skin:'#e8b88f',hair:'#2b2b33',top:'#ffcb3c',pants:'#3b82f6',shoes:'#e5484d',spiky:true}
 };
 const LM={
@@ -2065,11 +2125,42 @@ function wSay(t){
   if(WD.pos>=WD.full.length){clearInterval(WD.typing);WD.typing=null;wmore.style.visibility='visible';}
  },28);
 }
+function wSplit(s,max){
+ max=max||92;const vis=x=>x.replace(/\{\/?r\}/g,'').length;
+ if(vis(s)<=max)return [s];
+ const tok=[];let depth=0,cur='';
+ for(let i=0;i<s.length;i++){
+  if(s.startsWith('{r}',i)){depth++;cur+='{r}';i+=2;continue;}
+  if(s.startsWith('{/r}',i)){depth--;cur+='{/r}';i+=3;continue;}
+  cur+=s[i];
+  if(s[i]===' '&&depth===0){tok.push(cur);cur='';}
+ }
+ if(cur)tok.push(cur);
+ const out=[];let line='',sentEnd=-1;
+ for(const t of tok){
+  if(line&&vis(line+t)>max){out.push(line.trim());line='';}
+  line+=t;
+ }
+ if(line)out.push(line.trim());
+ // prefer breaking after sentence ends: repack by sentences when possible
+ const sents=s.split(/(?<=[.!?:])\s+(?![^{]*\{\/r\})/);
+ if(sents.length>1&&sents.every(x=>vis(x)<=max)){
+  const o2=[];let l2='';
+  for(const x of sents){if(l2&&vis(l2+' '+x)>max){o2.push(l2);l2='';}l2=l2?l2+' '+x:x;}
+  if(l2)o2.push(l2);return o2;
+ }
+ return out;
+}
+function wGet(i){
+ const t=WD.lines[i];let v=typeof t==='function'?t():t;
+ if(typeof v==='string'){const p=wSplit(v);if(p.length>1){WD.lines.splice(i,1,...p);v=p[0];}else WD.lines[i]=v;}
+ return v;
+}
 function wOpen(who,lines,cb){
- WD.open=true;WD.lines=lines;WD.li=0;WD.cb=cb||null;
+ WD.open=true;WD.lines=lines.slice();WD.li=0;WD.cb=cb||null;
  const w=$('#wwho');w.textContent=who||'';w.style.display=who?'':'none';
  $('#wdlg').classList.remove('hidden');$('#world').classList.add('dlg');
- const t=lines[0];wSay(typeof t==='function'?t():t);
+ wSay(wGet(0));
 }
 function wClose(){
  WD.open=false;clearInterval(WD.typing);WD.typing=null;
@@ -2080,7 +2171,7 @@ function wAdvance(){
  if(!WD.open||W.confirm||W.quiz)return;
  if(WD.typing){clearInterval(WD.typing);WD.typing=null;wRender(WD.full.length);wmore.style.visibility='visible';return;}
  sfx('next');
- if(WD.li<WD.lines.length-1){WD.li++;const t=WD.lines[WD.li];wSay(typeof t==='function'?t():t);}
+ if(WD.li<WD.lines.length-1){WD.li++;wSay(wGet(WD.li));}
  else wClose();
 }
 const npcAt=(x,y,ex)=>WM.npcs.find(n=>n!==ex&&((n.tx===x&&n.ty===y)||(n.moving&&n.ntx===x&&n.nty===y)));
@@ -2285,14 +2376,14 @@ function buildAdj(){
  const signs={},B=[],O=[],npcs=[];
  const sg=(x,y,l)=>{put(x,y,'S');signs[x+','+y]=l;};
  const sg0=(x,y,l)=>{signs[x+','+y]=l;};
- const obj=(x,y,w,h,img,msg,ox,oy,solid)=>{O.push({x,y,w,h,img,ox:ox||0,oy:oy||0});if(solid!==false)rect(x,y,w,h,'B');if(msg)for(let j=0;j<h;j++)for(let i=0;i<w;i++)sg0((x+i)+','+(y+j),msg);};
- const bld=(x,y,w,h,img,msg)=>{B.push({x,y,w,h,img});rect(x,y,w,h,'B');for(let i=0;i<w;i++)sg0((x+i)+','+(y+h-1),msg);};
+ const obj=(x,y,w,h,img,msg,ox,oy,solid)=>{O.push({x,y,w,h,img,ox:ox||0,oy:oy||0});if(solid!==false)rect(x,y,w,h,'B');if(msg)for(let j=0;j<h;j++)for(let i=0;i<w;i++)signs[(x+i)+','+(y+j)]=msg;};
+ const bld=(x,y,w,h,img,msg)=>{B.push({x,y,w,h,img});rect(x,y,w,h,'B');for(let i=0;i<w;i++)signs[(x+i)+','+(y+h-1)]=msg;};
  for(let x=0;x<AW;x++)for(const y of[0,1,AH-2,AH-1])put(x,y,'P');
  for(let y=0;y<AH;y++)for(const x of[0,1,AW-2,AW-1])put(x,y,'P');
  rect(0,12,33,2,'p');rect(17,14,2,9,'p');
  rect(3,2,30,1,'L');rect(3,2,1,8,'L');rect(32,2,1,8,'L');
  rect(24,9,1,3,'p');rect(30,9,1,3,'p');rect(19,21,6,2,'p');
- bld(7,3,8,6,'adjGym',["GIMNÀS LLETRAMON",'Està en construcció. Torna aviat!']);
+ bld(7,3,8,6,'adjGym',['Tancat.',()=>qFull()?'Has completat el QUADERN! Però el líder encara s\'està preparant.':'Un cartell diu: «Només hi entren els qui coneixen bé l\'adjectiu».',()=>{state.got.gymTried=1;putSave();return qFull()?'Torna aviat per desafiar-lo!':'Potser els habitants de la vila te\'n poden explicar coses.';}]);
  rect(10,9,2,3,'c');
  rect(5,4,1,7,'F');rect(15,4,1,7,'F');rect(5,10,5,1,'F');rect(12,10,3,1,'F');
  obj(6,9,3,1,'plLLET',['ADJECTIUS']);
@@ -2308,7 +2399,7 @@ function buildAdj(){
  rect(2,15,14,1,'F');rect(2,22,14,1,'F');rect(2,15,1,8,'F');rect(15,15,1,8,'F');
  rect(8,15,2,7,'p');rect(5,20,3,2,'p');
  bld(3,16,5,4,'adjBarn',['Un graner ben gran. Està en construcció.']);
- rect(11,16,4,4,'v');for(let j=16;j<20;j++)for(let i=11;i<15;i++)sg0(i+','+j,['Un camp de verdures ben cuidat.']);
+ rect(11,16,4,4,'v');for(let j=16;j<20;j++)for(let i=11;i<15;i++)signs[i+','+j]=['Un camp de verdures ben cuidat.'];
  obj(5,14,2,1,'plGRANJA',['GRANJA']);
  obj(3,20,1,1,'cow',['Mu! Una vaca tranquil·la.']);obj(4,21,1,1,'cow',['Mu! Aquesta vaca no fa cas de ningú.']);
  obj(11,21,1,1,'pig',['Oink, oink!']);obj(13,20,1,1,'chick',['Clo, clo, clo!']);obj(14,21,1,1,'chick',['Clo, clo!']);
@@ -2323,10 +2414,15 @@ function buildAdj(){
  sg(3,11,['VILA ADJECTIU','Aquí els adjectius van de dos en dos: gran i petit, alt i baix...']);
  sg(32,11,['CAMÍ EN OBRES','Més endavant hi haurà un altre poble. Torna aviat!']);
  [[4,4,2,4],[19,20,16,23-14],[26,18,2,4],[20,17,1,4],[26,17,1,4],[27,14,5,2]].forEach(([x,y,w,h])=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(T[y+j]&&T[y+j][x+i]==='.'&&rn()<.28)put(x+i,y+j,'f');});
- const nm=(id,name,x,y,pal,tag,wander)=>({id,name,tx:x,ty:y,dir:0,dir0:0,pal,tag,wander,lines:()=>['Aquest diàleg encara està en construcció.']});
- [nm('v1','NEN',11,13,'kid','RÀPID',3),nm('v2','NENA',28,11,'kidg','SUAU'),nm('v3','VEÏNA',30,16,'vil','BRILLANT'),nm('v4','AVI',9,18,'old'),nm('v5','VEÏ',22,10,'man')].forEach(n=>{put(n.tx,n.ty,'.');npcs.push(n);});
+ const nm=(id,name,x,y,pal,tag,wander,intro)=>({id,name,tx:x,ty:y,dir:0,dir0:0,pal,tag,wander,teach:1,lines:tLines(id,intro)});
+ [nm('v1','NEN',11,13,'v_kidb','RÀPID',3,'Sóc ràpid! Més ràpid que tu!'),
+  nm('v2','NENA',28,11,'v_nena3','SUAU',0,'Sóc suau com una ploma.'),
+  nm('v3','VEÏNA',30,16,'vil','BRILLANT',0,'Mira les estrelles, que brillants!'),
+  nm('v4','AGRICULTOR',9,18,'v_farm',null,0,'Al meu camp tot és de colors!'),
+  nm('v5','VEÏ',22,10,'v_big',null,0,'Un gran veí, diuen! Ja, ja!')].forEach(n=>{put(n.tx,n.ty,'.');npcs.push(n);});
  fixNpcs(npcs);
- const warps={'0,12':{to:'ruta',x:44,y:11,dir:2,walk:1},'0,13':{to:'ruta',x:44,y:12,dir:2,walk:1}};
+ [[24,8],[30,8],[23,20],[5,19]].forEach(([x,y])=>put(x,y,'D'));
+ const warps={'0,12':{to:'ruta',x:44,y:11,dir:2,walk:1},'0,13':{to:'ruta',x:44,y:12,dir:2,walk:1},'24,8':{to:'adjG',x:5,y:7,dir:1},'30,8':{to:'adjP',x:3,y:5,dir:1},'23,20':{to:'adjF',x:4,y:6,dir:1},'5,19':{to:'adjB',x:4,y:6,dir:1}};
  return {id:'adj',title:'VILA ADJECTIU',inside:false,w:AW,h:AH,T,B,O,signs,npcs,warps};
 }
 function buildLake(){
@@ -2352,7 +2448,7 @@ function loadMap(id,x,y,dir){
 }
 function enterWorld(back){
  const sv=getSave();
- MAPS={out:buildWorld(),casa:buildInterior('casa'),accent:buildInterior('accent'),hab:buildInterior('hab'),inst:buildInterior('inst'),desp:buildInterior('desp'),llac:buildLake(),ruta:buildRoute1(),adj:buildAdj()};
+ MAPS={out:buildWorld(),casa:buildInterior('casa'),accent:buildInterior('accent'),hab:buildInterior('hab'),inst:buildInterior('inst'),desp:buildInterior('desp'),llac:buildLake(),ruta:buildRoute1(),adj:buildAdj(),adjG:buildInterior('adjG'),adjP:buildInterior('adjP'),adjF:buildInterior('adjF'),adjB:buildInterior('adjB')};
  let id='out',tx=5,ty=8,dir=0;if(!back){id='hab';tx=4;ty=4;dir=0;}
  if(back&&sv&&Number.isInteger(sv.x)&&Number.isInteger(sv.y)){
   const m=MAPS[sv.map]?sv.map:'out',M=MAPS[m];
@@ -2360,7 +2456,7 @@ function enterWorld(back){
  }
  WM=MAPS[id];
  W.p={tx,ty,ntx:tx,nty:ty,dir,prog:0,moving:false,flip:0,idle:99,turn:0};
- W.held=[];W.lock=0;W.boating=false;W.board=false;W.ask=null;W.bag=false;W.party=false;W.carnet=false;$('#carnet').classList.add('hidden');W.map=false;$('#tmap').classList.add('hidden');W.ldx=false;$('#ldx').classList.add('hidden');$('#party').classList.add('hidden');W.pick=false;W.quiz=false;W.bt=false;$('#bt').classList.add('hidden');$('#wq').classList.add('hidden');W.smenu=false;$('#smobj').classList.add('hidden');W.fromMenu=false;$('#smenu').classList.add('hidden');$('#pick').classList.add('hidden');$('#bag').classList.add('hidden');W.cool=0;W.tick=0;WD.open=false;
+ W.held=[];W.lock=0;W.boating=false;W.board=false;W.ask=null;W.bag=false;W.party=false;W.carnet=false;$('#carnet').classList.add('hidden');W.map=false;$('#tmap').classList.add('hidden');W.ldx=false;$('#ldx').classList.add('hidden');W.quad=false;$('#quad').classList.add('hidden');$('#party').classList.add('hidden');W.pick=false;W.quiz=false;W.bt=false;$('#bt').classList.add('hidden');$('#wq').classList.add('hidden');W.smenu=false;$('#smobj').classList.add('hidden');W.fromMenu=false;$('#smenu').classList.add('hidden');$('#pick').classList.add('hidden');$('#bag').classList.add('hidden');W.cool=0;W.tick=0;WD.open=false;
  $('#wdlg').classList.add('hidden');$('#world').classList.remove('dlg');
  state.x=tx;state.y=ty;state.map=id;putSave();
  folReset();show('world');W.on=true;
@@ -2462,7 +2558,7 @@ function interact(){
  if(folVis()&&FOL.was&&!FOL.moving&&FOL.tx===fx&&FOL.ty===fy){const t0=teamOf()[0];sfx('cry_'+t0.id);W.held=[];wOpen('',[LM[t0.id].n+' te mira content.']);return;}
  const n=npcAt(fx,fy);
  if(WM.boat&&!W.boating&&fx===WM.boat.x&&fy===WM.boat.y){sfx('ok');W.held=[];wAsk('Vols pujar a la barca?',yes=>{if(yes){W.board=true;stepTo(fx,fy);}});return;}
- if(n){n.dir=OPP[P.dir];n.talking=true;sfx('ok');wOpen(n.name,n.lines(),()=>{n.talking=false;if(n.fish)n.dir=n.dir0;if(n.trainer&&!state.got['t_'+n.id]){W.intro=true;quizRun(n);return;}if(n.mare&&!state.got.mare){state.got.mare=1;putSave();}if(n.starter&&!state.got.starter){openPick();return;}if(n.give&&!state.got[n.give.flag]){state.got[n.give.flag]=1;giveItem(n.give.item);sfx('item');wOpen('',['Has rebut: {r}'+ITEMS[n.give.item].n+'{/r}!','Mira a la MOTXILLA.']);}});return;}
+ if(n){n.dir=OPP[P.dir];n.talking=true;sfx('ok');wOpen(n.name,n.lines(),()=>{n.talking=false;if(n.fish)n.dir=n.dir0;if(n.teach)teachExercise(n);if(n.trainer&&!state.got['t_'+n.id]){W.intro=true;quizRun(n);return;}if(n.mare&&!state.got.mare){state.got.mare=1;putSave();}if(n.starter&&!state.got.starter){openPick();return;}if(n.give&&!state.got[n.give.flag]){state.got[n.give.flag]=1;giveItem(n.give.item);sfx('item');wOpen('',['Has rebut: {r}'+ITEMS[n.give.item].n+'{/r}!','Mira a la MOTXILLA.']);}});return;}
  const s=WM.signs[fx+','+fy];
  if(s){sfx('ok');wOpen('',s);return;}
 
@@ -2590,6 +2686,7 @@ function wStart(){if(!wRaf){wLast=performance.now();wAcc=0;wRaf=requestAnimation
 const KDIR={ArrowDown:0,s:0,S:0,ArrowUp:1,w:1,W:1,ArrowLeft:2,a:2,A:2,ArrowRight:3,d:3,D:3};
 addEventListener('keydown',e=>{
  if(scene!=='world')return;
+ if(e.target&&e.target.id==='wexin')return;
  const k=e.key;
  if(W.bt){if(e.target&&e.target.id==='btin')return;e.preventDefault();if(e.repeat)return;if(BT.mode==='say'){if(k==='Enter'||k===' '||k==='z'||k==='Z')btAdvance();}else if(BT.mode==='ask'){const n=BT.opts.length;if(k==='ArrowUp'||k==='ArrowLeft'||k==='a'||k==='A'||k==='w'||k==='W'){BT.sel=(BT.sel+n-1)%n;btPaint();sfx('move');}else if(k==='ArrowDown'||k==='ArrowRight'||k==='d'||k==='D'||k==='s'||k==='S'){BT.sel=(BT.sel+1)%n;btPaint();sfx('move');}else if(k==='Enter'||k===' '||k==='z'||k==='Z')btPick();}return;}
  if(W.quiz){e.preventDefault();if(e.repeat)return;const n=W.quizO.length;if(k==='ArrowUp'||k==='w'||k==='W'){wqi=(wqi+n-1)%n;paintWq();sfx('move');}else if(k==='ArrowDown'||k==='s'||k==='S'){wqi=(wqi+1)%n;paintWq();sfx('move');}else if(k==='Enter'||k===' '||k==='z'||k==='Z')quizChoose();return;}
@@ -2609,6 +2706,7 @@ addEventListener('keydown',e=>{
   else if(k==='ArrowRight'||k==='d'||k==='D')pickMove(1);
   else if(k==='Enter'||k===' '||k==='z'||k==='Z'){if(!e.repeat)pickChoose();}
   return;}
+ if(W.quad){e.preventDefault();if(!e.repeat)quadKey(k);return;}
  if(W.ldx){e.preventDefault();if(!e.repeat)ldxKey(k);return;}
  if(W.map){e.preventDefault();if(e.repeat)return;if(k==='ArrowRight'||k==='ArrowDown'||k==='d'||k==='D'||k==='s'||k==='S')mapMove(1);else if(k==='ArrowLeft'||k==='ArrowUp'||k==='a'||k==='A'||k==='w'||k==='W')mapMove(-1);else if(k==='Escape'||k==='x'||k==='X'||k==='Backspace'||k==='Enter'||k===' '||k==='z'||k==='Z')mapClose();return;}
  if(W.carnet){e.preventDefault();if(!e.repeat&&(k==='Enter'||k===' '||k==='z'||k==='Z'||k==='ArrowLeft'||k==='ArrowRight'||k==='a'||k==='A'||k==='d'||k==='D')){carnetFlip();return;}if(!e.repeat&&(k==='Escape'||k==='x'||k==='X'||k==='b'||k==='B'||k==='Backspace'))carnetClose();return;}
@@ -2628,6 +2726,10 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const k=e.key;if(k in KDIR){W.held=W.held.filter(d=>d!==KDIR[k]);}});
 addEventListener('blur',()=>{W.held=[];});
 $('#wdlg').addEventListener('click',e=>{e.stopPropagation();wAdvance();});
+$('#wexin').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();if(W.exDone)W.exDone();}});
+$('#wexin').addEventListener('keyup',e=>e.stopPropagation());
+$('#wexok').addEventListener('click',e=>{e.stopPropagation();if(W.exDone)W.exDone();});
+$('#wex').addEventListener('click',e=>e.stopPropagation());
 let wyi=1;
 const paintWyn=()=>$$('#wyn .mi').forEach((b,k)=>{b.classList.add('cur');b.classList.toggle('sel',k===wyi);});
 function wToMenu(){
@@ -3011,6 +3113,136 @@ const lxSeen=id=>!!((state.seen||{})[id]||(lxBeat[id]&&(state.got||{})[lxBeat[id
 const lxCaught=id=>teamOf().some(t=>t.id===id)||!!((state.caught||{})[id]);
 function seeLM(id){if(!state.seen)state.seen={};if(!state.seen[id]){state.seen[id]=1;try{putSave();}catch(e){}}}
 let lxSel=0;
+const QUAD=[
+ {id:'def',s:'Definició',t:"QUÈ ÉS UN ADJECTIU?",tx:"L'adjectiu és la paraula que acompanya el nom i diu com és: les seves qualitats o característiques. Serveix per descriure persones, animals i coses.",ex:['una casa petita','un gat negre','una nena simpàtica'],
+  says:["L'adjectiu és la paraula que acompanya el nom i diu com és.","Per exemple: una casa petita, un gat negre. Serveix per descriure persones, animals i coses."]},
+ {id:'tipus',s:'Tipus',t:'ELS TIPUS D\'ADJECTIU',tx:"Els qualificatius expressen una qualitat: gran, simpàtic, i també els colors: verd, blau. Els relacionals indiquen una relació amb un nom: escolar, musical.",ex:['una casa gran','una col verda','un material escolar','una festa musical'],
+  says:["Hi ha adjectius qualificatius i adjectius relacionals.","Els qualificatius diuen una qualitat (gran, simpàtic, verd) i els relacionals indiquen relació amb un nom (escolar, musical)."]},
+ {id:'genere',s:'Gènere',t:'EL GÈNERE',tx:"Molts adjectius tenen una forma per al masculí i una altra per al femení: alt, alta. D'altres tenen una sola forma per als dos gèneres: suau, feliç, fàcil.",ex:['un noi alt','una noia alta','un gest suau','una veu suau'],
+  says:["Molts adjectius tenen una forma per al masculí i una altra per al femení: alt, alta.","Altres són iguals per als dos gèneres: un gest suau, una veu suau."]},
+ {id:'nombre',s:'Nombre',t:'EL NOMBRE',tx:"Al plural, l'adjectiu duu una -s: gran, grans. En femení, la -a final canvia a -es: bonica, boniques. Els acabats en -s, -x o -ç fan -os al masculí plural: gras, grassos; feliç, feliços.",ex:['un llibre gran','uns llibres grans','una casa bonica','unes cases boniques'],
+  says:["Al plural, els adjectius duen una -s: brillant, brillants.","I en femení plural, la -a final canvia a -es: bonica, boniques."]},
+ {id:'concord',s:'Concordança',t:'LA CONCORDANÇA',tx:"L'adjectiu concorda amb el nom: té el mateix gènere (masculí o femení) i el mateix nombre (singular o plural).",ex:['una flor bonica','unes flors boniques','un ram bonic','uns rams bonics'],
+  says:["L'adjectiu concorda amb el nom en gènere i nombre.","Una flor bonica, unes flors boniques; un ram bonic, uns rams bonics."]},
+ {id:'grau',s:'Grau',t:'EL GRAU',tx:"Positiu: diu la qualitat sense comparar. Comparatiu: compara (més ... que, tan ... com, menys ... que). Superlatiu: diu la qualitat al màxim (molt ... o el sufix -íssim).",ex:['ràpid','més ràpid que tu','tan ràpid com tu','rapidíssim'],
+  says:["L'adjectiu té tres graus: positiu (ràpid), comparatiu (més ràpid que tu) i superlatiu.","El superlatiu es fa amb «molt» o amb el sufix -íssim: molt ràpid, rapidíssim."]},
+ {id:'posicio',s:'Posició',t:'LA POSICIÓ',tx:"Normalment l'adjectiu va darrere del nom: una casa gran. Si va davant, sol canviar el sentit: un home gran és d'edat avançada, però un gran home és una persona important.",ex:['una casa gran','un home gran','un gran home'],
+  says:["Normalment l'adjectiu va darrere del nom: una casa gran.","Si va davant, sol canviar el sentit: un home gran no és el mateix que un gran home."]},
+ {id:'antonims',s:'Antònims',t:'ELS ANTÒNIMS',tx:"Els antònims són adjectius amb significat contrari: gran i petit, alt i baix, ràpid i lent, clar i fosc.",ex:['gran - petit','alt - baix','ràpid - lent','clar - fosc'],
+  says:["Els adjectius tenen antònims, és a dir, significats contraris: gran i petit, alt i baix.","Fixa't en aquesta vila: cada cosa té el seu contrari!"]}
+];
+const QEX={
+ def:[{q:"Escriu l'adjectiu d'aquesta frase: «Tinc un gat negre.»",w:['negre'],e:"«Negre» és l'adjectiu perquè diu com és el gat."},
+  {q:"Escriu l'adjectiu d'aquesta frase: «Avui he menjat un gelat fred.»",w:['fred'],e:"«Fred» diu com és el gelat: és l'adjectiu."},
+  {q:"Escriu l'adjectiu d'aquesta frase: «Una nena simpàtica.»",w:['simpàtica'],e:"«Simpàtica» diu com és la nena: és l'adjectiu."},
+  {q:"Escriu l'adjectiu d'aquesta frase: «Hem fet un camí llarg.»",w:['llarg'],e:"«Llarg» diu com és el camí: és l'adjectiu."},
+  {q:"Escriu l'adjectiu d'aquesta frase: «Té els cabells rossos.»",w:['rossos'],e:"«Rossos» diu com són els cabells: és l'adjectiu."}],
+ tipus:[{q:"Escriu si l'adjectiu és qualificatiu o relacional: «material escolar».",w:['relacional'],e:"«Escolar» relaciona el material amb l'escola: és relacional."},
+  {q:"Escriu si l'adjectiu és qualificatiu o relacional: «una casa gran».",w:['qualificatiu'],e:"«Gran» expressa una qualitat: és qualificatiu."},
+  {q:"Escriu si l'adjectiu és qualificatiu o relacional: «una festa musical».",w:['relacional'],e:"«Musical» relaciona la festa amb la música: és relacional."},
+  {q:"Escriu si l'adjectiu és qualificatiu o relacional: «una col verda».",w:['qualificatiu'],e:"Els colors són adjectius qualificatius."},
+  {q:"Escriu si l'adjectiu és qualificatiu o relacional: «un barri industrial».",w:['relacional'],e:"«Industrial» relaciona el barri amb la indústria: és relacional."}],
+ genere:[{q:"Escriu el femení de l'adjectiu «alt».",w:['alta'],e:"En femení, molts adjectius acaben en -a: alt, alta."},
+  {q:"Escriu el femení de l'adjectiu «bonic».",w:['bonica'],e:"Bonic fa bonica en femení."},
+  {q:"Escriu el femení de l'adjectiu «petit».",w:['petita'],e:"Petit fa petita en femení."},
+  {q:"Escriu el femení de l'adjectiu «simpàtic».",w:['simpàtica'],e:"Simpàtic fa simpàtica i conserva l'accent."},
+  {q:"Escriu el femení de l'adjectiu «fort».",w:['forta'],e:"Fort fa forta en femení."}],
+ nombre:[{q:"Escriu el plural de l'adjectiu «gran».",w:['grans'],e:"El plural duu una -s: gran, grans."},
+  {q:"Escriu el plural femení de l'adjectiu «bonica».",w:['boniques'],e:"En femení plural la -a canvia a -es: bonica, boniques."},
+  {q:"Escriu el plural masculí de l'adjectiu «feliç».",w:['feliços'],e:"Els adjectius acabats en -ç fan -os al plural masculí: feliç, feliços."},
+  {q:"Escriu el plural de l'adjectiu «blau».",w:['blaus'],e:"Blau fa blaus al plural."},
+  {q:"Escriu el plural de l'adjectiu «lent».",w:['lents'],e:"Lent fa lents al plural."}],
+ concord:[{q:"Escriu «alt» amb la forma correcta: «Les muntanyes són ______.»",w:['altes'],e:"«Muntanyes» és femení plural, per això: altes."},
+  {q:"Escriu «simpàtic» amb la forma correcta: «Els meus amics són ______.»",w:['simpàtics'],e:"«Amics» és masculí plural: simpàtics."},
+  {q:"Escriu «blau» amb la forma correcta: «Una casa ______.»",w:['blava'],e:"«Casa» és femení singular: blava."},
+  {q:"Escriu «bonic» amb la forma correcta: «Unes flors ______.»",w:['boniques'],e:"«Flors» és femení plural: boniques."},
+  {q:"Escriu «ràpid» amb la forma correcta: «Les tortugues no són ______.»",w:['ràpides'],e:"«Tortugues» és femení plural: ràpides."}],
+ grau:[{q:"Escriu el superlatiu en -íssim de l'adjectiu «ràpid».",w:['rapidíssim'],e:"Ràpid fa rapidíssim: en afegir -íssim, la paraula perd l'accent de la -à- i l'accent passa a la -í-."},
+  {q:"Escriu el superlatiu en -íssim de l'adjectiu «bonic».",w:['boniquíssim'],e:"Bonic fa boniquíssim: la -c final canvia a -qu- davant la -í-."},
+  {q:"Escriu el superlatiu en -íssim de l'adjectiu «alt».",w:['altíssim'],e:"Alt fa altíssim."},
+  {q:"Escriu el superlatiu en -íssim de l'adjectiu «gran».",w:['grandíssim'],e:"Gran fa grandíssim."},
+  {q:"Escriu el superlatiu en -íssim de l'adjectiu «lent».",w:['lentíssim'],e:"Lent fa lentíssim."}],
+ posicio:[{q:"Un home que no té diners és un ...... home ...... (pobre). On va l'adjectiu? Escriu davant o darrere.",w:['darrere'],e:"«Un home pobre»: darrere el nom, «pobre» té el sentit normal: sense diners."},
+  {q:"Un home que fa llàstima és un ...... home ...... (pobre). On va l'adjectiu? Escriu davant o darrere.",w:['davant'],e:"«Un pobre home»: davant el nom, «pobre» vol dir que fa llàstima."},
+  {q:"Una persona important és un ...... home ...... (gran). On va l'adjectiu? Escriu davant o darrere.",w:['davant'],e:"«Un gran home»: davant el nom, «gran» vol dir important."},
+  {q:"Un home d'edat avançada és un ...... home ...... (gran). On va l'adjectiu? Escriu davant o darrere.",w:['darrere'],e:"«Un home gran»: darrere el nom, «gran» vol dir d'edat avançada."},
+  {q:"Un amic de fa molts anys és un ...... amic ...... (vell). On va l'adjectiu? Escriu davant o darrere.",w:['davant'],e:"«Un vell amic»: davant el nom, «vell» vol dir de fa molt de temps."}],
+ antonims:[{q:"Escriu l'antònim de l'adjectiu «petit».",w:['gran'],e:"El contrari de petit és gran."},
+  {q:"Escriu l'antònim de l'adjectiu «alt».",w:['baix'],e:"El contrari d'alt és baix."},
+  {q:"Escriu l'antònim de l'adjectiu «ràpid».",w:['lent'],e:"El contrari de ràpid és lent."},
+  {q:"Escriu l'antònim de l'adjectiu «clar».",w:['fosc'],e:"El contrari de clar és fosc."},
+  {q:"Escriu l'antònim de l'adjectiu «content».",w:['trist'],e:"El contrari de content és trist."}]
+};
+function exFeedback(v,t){
+ const c=v.w[0],clean=String(t).replace(/[{}]/g,''),low=s=>s.toLowerCase(),strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const m=['Ups! Has escrit {r}'+clean+'{/r}, però la resposta és {r}'+c+'{/r}.'];
+ if(low(clean)===low(c)&&clean!==c)m.push(c===low(c)?'Aquí no cal majúscula: s\'escriu «'+c+'».':'Aquí cal majúscula: «'+c+'».');
+ else if(strip(low(clean))===strip(low(c))&&clean!==c)m.push('Aquesta paraula duu accent: «'+c+'».');
+ m.push(v.e);
+ return m;
+}
+function teachExercise(n){
+ const g=state.got;if(!g.taught)g.taught={};if(g.taught[n.id])return;
+ const f=QUAD.find(x=>!qHas(x.id));if(!f)return;
+ const arr=QEX[f.id];let i=0,ok=0;const need=4;
+ const next=()=>{
+  if(i>=arr.length){
+   if(ok>=need)wOpen(n.name,['Has encertat '+ok+' de '+arr.length+'. Molt bé, '+state.name+'! Ho has entès!'],()=>{g.taught[n.id]=1;putSave();learnFitxa(f.id);});
+   else{sfx('no');wOpen(n.name,['Has encertat '+ok+' de '+arr.length+'. En necessites '+need+'.','Torna a parlar amb mi i ho repassem!']);}
+   return;
+  }
+  const v=arr[i];
+  wExercise(n.name,'('+(i+1)+'/'+arr.length+') '+v.q,txt=>{
+   const good=v.w.includes(txt.trim());i++;
+   if(good){ok++;wOpen(n.name,['Correcte!'],next);}
+   else{sfx('no');wOpen(n.name,exFeedback(v,txt.trim()),next);}
+  });
+ };
+ wOpen(n.name,['Ara cinc exercicis, a veure si ho has entès!'],next);
+}
+function wExercise(who,question,onSubmit){
+ W.ex=true;W.lock=1;W.held=[];
+ const p=$('#wex'),inp=$('#wexin');
+ $('#wexwho').textContent=who||'';$('#wextxt').textContent=question;inp.value='';
+ W.exDone=()=>{const v=inp.value.trim();if(!v)return;p.classList.add('hidden');W.ex=false;W.lock=0;$('#world').classList.remove('dlg');inp.blur();W.exDone=null;onSubmit(v);};
+ p.classList.remove('hidden');$('#world').classList.add('dlg');sfx('open');setTimeout(()=>inp.focus(),60);
+}
+const qHas=id=>!!(((state.got||{}).quad||{})[id]);
+const qCount=()=>QUAD.filter(f=>qHas(f.id)).length;
+const qFull=()=>qCount()>=QUAD.length;
+const qLines=(id,lines)=>()=>qHas(id)?['Ja t\'ho he explicat, '+state.name+'. Repassa-ho al teu QUADERN!']:lines;
+let qdSel=0;
+function quadPaint(){
+ const n=QUAD.length,f=QUAD[qdSel],has=qHas(f.id);
+ $('#quad .qd_ct').textContent='FITXES '+qCount()+'/'+n;
+ const ls=$('#quad .qd_ls');ls.innerHTML='';
+ QUAD.forEach((q,k)=>{const d=document.createElement('div'),h=qHas(q.id);d.className='qd_ro'+(k===qdSel?' sel':'')+(h?'':' un');d.innerHTML='<i>'+(k===qdSel?'▶':'')+'</i><span>'+(k+1)+'. '+(h?q.s:'???')+'</span>';d.addEventListener('click',e=>{e.stopPropagation();if(qdSel!==k){qdSel=k;sfx('move');quadPaint();}});ls.appendChild(d);});
+ $('#quad .qd_t').textContent=has?f.t:'???';
+ $('#quad .qd_tx').textContent=has?f.tx:'Encara no has après aquesta part. Parla amb els habitants de la vila!';
+ const ex=$('#quad .qd_ex');ex.innerHTML='';
+ if(has)f.ex.forEach(t=>{const d=document.createElement('div');d.textContent=t;ex.appendChild(d);});
+}
+function quadOpen(){if(W.quad||W.ldx||W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open||W.p.moving)return;
+ const c=$('#quad');if(!c.querySelector('.qd_x')){const b=document.createElement('button');b.type='button';b.className='qd_x';b.textContent='TORNAR (ESC)';b.addEventListener('click',e=>{e.stopPropagation();quadClose();});c.appendChild(b);}
+ qdSel=Math.max(0,QUAD.findIndex(f=>qHas(f.id)));W.quad=true;W.lock=1;W.held=[];c.classList.remove('hidden');$('#world').classList.add('dlg');quadPaint();sfx('open');}
+function quadClose(){if(!W.quad)return;const fm=W.fromMenu;W.fromMenu=false;if(fm)setTimeout(()=>smenuOpen(true),0);W.quad=false;W.lock=0;$('#quad').classList.add('hidden');$('#world').classList.remove('dlg');sfx('close');}
+function quadKey(k){
+ const n=QUAD.length;
+ if(k==='ArrowDown'||k==='s'||k==='S'||k==='ArrowRight'||k==='d'||k==='D'){qdSel=(qdSel+1)%n;sfx('move');quadPaint();}
+ else if(k==='ArrowUp'||k==='w'||k==='W'||k==='ArrowLeft'||k==='a'||k==='A'){qdSel=(qdSel+n-1)%n;sfx('move');quadPaint();}
+ else if(k==='Escape'||k==='x'||k==='X'||k==='b'||k==='B'||k==='Backspace')quadClose();
+}
+function learnFitxa(id){
+ const f=QUAD.find(x=>x.id===id);if(!f||qHas(id))return false;
+ const g=state.got;if(!g.quad)g.quad={};g.quad[id]=1;const first=!g.quadern;g.quadern=1;
+ const lines=[];if(first)lines.push('Has rebut: {r}QUADERN{/r}!','Hi apuntaràs la teoria que aprenguis dels habitants.');
+ lines.push('Has après: {r}'+f.t+'{/r}!');
+ if(qFull()){g.quadFull=1;lines.push('Has completat el QUADERN!','Ja pots desafiar el líder del gimnàs!');}else lines.push("S'ha afegit al QUADERN. ("+qCount()+'/'+QUAD.length+')');
+ putSave();sfx('item');wOpen('',lines);return true;
+}
+const tLines=(id,intro)=>()=>{const g=state.got;if((g.taught||{})[id])return ['Ja t\'he explicat el que sabia, '+state.name+'. Repassa-ho al teu QUADERN!'];const f=QUAD.find(x=>!qHas(x.id));return f?[intro,'Deixa\'m que t\'expliqui una cosa sobre l\'adjectiu.'].concat(f.says):[intro];};
+function learnNext(npcId){const g=state.got;if(!g.taught)g.taught={};if(g.taught[npcId])return;g.taught[npcId]=1;const f=QUAD.find(x=>!qHas(x.id));if(f)learnFitxa(f.id);}
+const IC_QUAD='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="4.5" y="2.5" width="16" height="19" rx="1.5" fill="#4f7fd9" stroke="#1d2f5a"/><rect x="7.5" y="4.5" width="11" height="15" fill="#fbf6e6" stroke="#1d2f5a"/><path d="M9 8h8M9 11h8M9 14h8M9 17h5" stroke="#8fb2e0"/><path d="M5.5 5h3M5.5 9h3M5.5 13h3M5.5 17h3" stroke="#e5e8f0" stroke-width="1.6"/></svg>';
 function ldxPaint(){
  const n=LDX_ORDER.length,id=LDX_ORDER[lxSel],seen=lxSeen(id),info=LM[id],bs=LMB[id]||{};
  const nv=LDX_ORDER.filter(lxSeen).length;
@@ -3054,15 +3286,15 @@ function mapOpen(){
 }
 function mapClose(){if(!W.map)return;const fm=W.fromMenu;W.fromMenu=false;if(fm)setTimeout(()=>smenuOpen(true),0);W.map=false;W.lock=0;$('#tmap').classList.add('hidden');$('#world').classList.remove('dlg');sfx('close');}
 const IC_MAP='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5" fill="#3db3d6" stroke="#1d4f6a"/><path d="M5 15l3-6 3 3 3-4 5 7z" fill="#7bc66f" stroke="#3f8a4a"/><rect x="15" y="6.5" width="4" height="4" fill="#5b6ee1" stroke="#fff"/><path d="M6 17.5h5" stroke="#f7b13f" stroke-width="1.6"/></svg>';
-const SM_ALL=[{id:'bag',t:'MOTXILLA',c:['#f7b23b','#e48a1c']},{id:'team',t:'LLETRAMONS',c:['#69c97c','#3fa457']},{id:'dex',t:'LLETRADEX',c:['#3fc6c0','#1f9f99'],need:'lletradex'},{id:'map',t:'MAPA',c:['#5f8ee8','#3a63c4']},{id:'card',t:'CARNET',c:['#f08ac0','#d1569b']},{id:'save',t:'GUARDAR',c:['#9b7be0','#6e4cc0']},{id:'exit',t:'SORTIR',c:['#ef6a6a','#d03a3f']}];
+const SM_ALL=[{id:'bag',t:'MOTXILLA',c:['#f7b23b','#e48a1c']},{id:'team',t:'LLETRAMONS',c:['#69c97c','#3fa457']},{id:'dex',t:'LLETRADEX',c:['#3fc6c0','#1f9f99'],need:'lletradex'},{id:'quad',t:'QUADERN',c:['#5b8fd9','#3a63c4'],need:'quadern'},{id:'map',t:'MAPA',c:['#5f8ee8','#3a63c4']},{id:'card',t:'CARNET',c:['#f08ac0','#d1569b']},{id:'save',t:'GUARDAR',c:['#9b7be0','#6e4cc0']},{id:'exit',t:'SORTIR',c:['#ef6a6a','#d03a3f']}];
 const smItems=()=>SM_ALL.filter(i=>!i.need||(state.got||{})[i.need]);
 const smCols=()=>smItems().length>6?4:3;
 const IC_DEX='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="2.5" width="17" height="19" rx="2" fill="#e5484d" stroke="#7a1d22"/><rect x="6" y="5" width="12" height="7" fill="#bfeee9" stroke="#7a1d22"/><circle cx="9" cy="16.5" r="1.8" fill="#fff" stroke="#7a1d22"/><rect x="13" y="15" width="5" height="1.4" fill="#7a1d22"/><rect x="13" y="17.6" width="5" height="1.4" fill="#7a1d22"/></svg>';
 const IC_CARD='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5" fill="#fbf4cc" stroke="#5a4e1e"/><rect x="2.5" y="4.5" width="19" height="3" fill="#3a5fa8" stroke="#1d2f5a"/><rect x="4.5" y="9.5" width="6" height="7" fill="#fff" stroke="#5a4e1e"/><rect x="6" y="11" width="3" height="3" fill="#d98f45"/><rect x="12.5" y="10" width="7" height="1.2" fill="#8a7a3a"/><rect x="12.5" y="13" width="7" height="1.2" fill="#8a7a3a"/><rect x="12.5" y="16" width="4" height="1.2" fill="#8a7a3a"/></svg>';let smSel=0;
 const IC_SAVE='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="#3a5fa8" stroke="#1d2f5a"/><rect x="7.5" y="3.5" width="9" height="6" fill="#d9dce6" stroke="#1d2f5a"/><rect x="13" y="4.5" width="2" height="4" fill="#3a5fa8"/><rect x="6.5" y="12.5" width="11" height="8" fill="#f7f5ee" stroke="#1d2f5a"/><path d="M8.5 15h7M8.5 17.5h5" stroke="#8a8ea0"/></svg>';
 const IC_EXIT='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="2.5" width="11" height="19" fill="#a8723a" stroke="#4a3418"/><rect x="5.5" y="4.5" width="7" height="6" fill="#c48a50"/><rect x="5.5" y="12.5" width="7" height="7" fill="#c48a50"/><rect x="11" y="11" width="2" height="2" fill="#ffd54a"/><path d="M15 12h6.5M19 9.5L21.5 12L19 14.5" fill="none" stroke="#e5484d" stroke-width="2"/></svg>';
-function smIcon(id){return id==='bag'?BAGSVG:id==='team'?'<img alt="" src="'+lmUrl((teamOf()[0]||{}).id||'llibret')+'">':id==='map'?IC_MAP:id==='card'?IC_CARD:id==='save'?IC_SAVE:id==='dex'?IC_DEX:IC_EXIT;}
-function objText(){const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?'Aprèn tot el que puguis sobre l\'adjectiu!':'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
+function smIcon(id){return id==='bag'?BAGSVG:id==='team'?'<img alt="" src="'+lmUrl((teamOf()[0]||{}).id||'llibret')+'">':id==='map'?IC_MAP:id==='card'?IC_CARD:id==='save'?IC_SAVE:id==='dex'?IC_DEX:id==='quad'?IC_QUAD:IC_EXIT;}
+function objText(){const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?(g.quadFull?'Desafia el líder del gimnàs.':(g.gymTried||g.quadern)?'Aprèn tot el que puguis sobre l\'adjectiu! ('+qCount()+'/'+QUAD.length+')':'Ves al gimnàs de la Vila Adjectiu.'):'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
 function smenuRender(){const ob=$('#smobj');ob.innerHTML='<small>OBJECTIU</small>'+objText();ob.classList.remove('hidden');const m=$('#smenu');m.innerHTML='';const its=smItems();if(smSel>=its.length)smSel=0;its.forEach((it,k)=>{const d=document.createElement('div');const c=it.c;d.innerHTML='<i>'+smIcon(it.id)+'</i><span>'+it.t+'</span>';if(k===smSel)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(smSel===k)smenuChoose();else{smSel=k;sfx('move');smenuRender();}});m.appendChild(d);});}
 function carnetOpen(){if(W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open||W.p.moving)return;
  const c=$('#carnet');c.innerHTML='<div class="c_cd"><div class="c_hd">CARNET LLETRAMON</div><div class="c_ph"></div><div class="c_fl"><div><small>NOM</small><b></b></div><div><small>CURS</small><b></b></div><div><small>LOCALITAT</small><b>Poble Tinta</b></div></div><div class="c_st">EDICIÓ LLENGUA CATALANA</div><div class="c_bk"></div></div><div class="c_bar"><button type="button" data-a="flip">GIRAR (ENTER)</button><button type="button" data-a="close">TORNAR (ESC)</button></div>';
@@ -3088,12 +3320,13 @@ function carnetBack(bk){
 function carnetFlip(){if(!W.carnet)return;const cd=$('#carnet .c_cd');if(cd.classList.contains('fl1'))return;sfx('ok');cd.classList.add('fl1');setTimeout(()=>{CARN_BACK=!CARN_BACK;cd.classList.toggle('back',CARN_BACK);cd.classList.remove('fl1');},170);}
 function carnetClose(){if(!W.carnet)return;const fm=W.fromMenu;W.fromMenu=false;if(fm)setTimeout(()=>smenuOpen(true),0);W.carnet=false;W.lock=0;$('#carnet').classList.add('hidden');$('#world').classList.remove('dlg');sfx('close');}
 $('#carnet').addEventListener('click',e=>{e.stopPropagation();carnetFlip();});
-function smenuOpen(quiet){if(W.intro||W.smenu||W.ldx||W.map||W.carnet||W.party||W.bag||W.pick||W.confirm||busy||WD.open||W.p.moving)return;W.smenu=true;W.lock=1;W.held=[];if(!quiet)smSel=0;smenuRender();$('#smenu').classList.remove('hidden');$('#world').classList.add('dlg');if(!quiet)sfx('open');}
+function smenuOpen(quiet){if(W.intro||W.ex||W.smenu||W.quad||W.ldx||W.map||W.carnet||W.party||W.bag||W.pick||W.confirm||busy||WD.open||W.p.moving)return;W.smenu=true;W.lock=1;W.held=[];if(!quiet)smSel=0;smenuRender();$('#smenu').classList.remove('hidden');$('#world').classList.add('dlg');if(!quiet)sfx('open');}
 function smenuClose(quiet){if(!W.smenu)return;W.smenu=false;W.lock=0;$('#smenu').classList.add('hidden');$('#smobj').classList.add('hidden');$('#world').classList.remove('dlg');if(!quiet)sfx('close');}
 function smenuChoose(){
  const it=smItems()[smSel],id=it?it.id:'';sfx('ok');
  if(id==='bag'||id==='team'){smenuClose(true);W.fromMenu=true;bagOpen(id==='team'?'team':'bag');}
  else if(id==='dex'){smenuClose(true);W.fromMenu=true;ldxOpen();}
+ else if(id==='quad'){smenuClose(true);W.fromMenu=true;quadOpen();}
  else if(id==='map'){smenuClose(true);W.fromMenu=true;mapOpen();}
  else if(id==='card'){smenuClose(true);W.fromMenu=true;carnetOpen();}
  else if(id==='save'){smenuClose(true);wAsk('Vols guardar la partida?',yes=>{if(yes){wSave();sfx('item');wOpen('',['La partida s\'ha guardat correctament.']);}});}
