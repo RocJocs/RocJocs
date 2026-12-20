@@ -407,6 +407,38 @@ canvas,svg,#jaume img,#bigspr img,#pv img,#endsprite img,#mmspr img,.opt img{dis
 #endNext{font-size:2cqw;line-height:1.8;max-width:80cqw;margin-top:2cqw;color:#bfc4ff}
 #endBig{font-size:4cqw;color:var(--red);text-shadow:.4cqw .4cqw 0 #000;margin:2.4cqw 0 3cqw;animation:blink 1.2s steps(2) infinite}
 </style>
+<style>
+#controls{background:linear-gradient(180deg,#0f1a3f 0,#1d3a8a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;cursor:pointer}
+#controls h2{font:inherit;font-size:2.4cqw;color:#ffcb3c;text-shadow:.3cqw .3cqw 0 #12121f;margin-top:.6cqw}
+.ct_p{width:84cqw;background:var(--paper);border:.6cqw solid var(--ink);border-radius:1.4cqw;padding:1.4cqw 2.4cqw;display:grid;gap:.8cqw}
+.ct_row{display:flex;align-items:center;gap:2cqw}
+.ct_keys{width:38cqw;justify-content:flex-start;display:flex;flex-wrap:nowrap;gap:.6cqw;align-items:center}
+.ct_k{font-size:1.5cqw;height:3.6cqw;min-width:3.6cqw;padding:0 .9cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:.3cqw solid var(--ink);border-bottom-width:.6cqw;border-radius:.6cqw;color:var(--ink);white-space:nowrap}
+.ct_a svg{width:1.6cqw;height:1.6cqw;fill:var(--ink);display:block}
+.ct_or{font-size:1.4cqw;color:#7a7a8a;padding:0 .4cqw}
+.ct_d{font-size:1.5cqw;line-height:1.4;color:var(--ink);text-align:left}
+.ct_ab{width:3.6cqw;height:3.6cqw;border-radius:50%;background:#e5484d;color:#fff;border:.3cqw solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.6cqw;box-sizing:border-box}
+#cgo{font-size:1.6cqw;color:#fff;margin-top:.4cqw;animation:cblink 1s steps(2) infinite}
+@keyframes cblink{50%{opacity:0}}
+</style>
+<section id="controls" class="scene hidden">
+  <h2>CONTROLS ORDINADOR</h2>
+  <div class="ct_p">
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(0deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(270deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(180deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(90deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_or">o</span><span class="ct_k">W</span><span class="ct_k">A</span><span class="ct_k">S</span><span class="ct_k">D</span></div><div class="ct_d">Moure't</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k">Enter</span><span class="ct_k">Espai</span><span class="ct_k">Z</span></div><div class="ct_d">Parlar i acceptar</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k">Esc</span></div><div class="ct_d">Obrir el menú</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k">B</span></div><div class="ct_d">Motxilla</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k">L</span></div><div class="ct_d">Lletramons</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k">X</span></div><div class="ct_d">Tornar enrere</div></div>
+  </div>
+  <h2>CONTROLS MÒBIL</h2>
+  <div class="ct_p">
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(0deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(270deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(180deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span><span class="ct_k ct_a"><svg viewBox="0 0 10 10" style="transform:rotate(90deg)"><path d="M5 1.2L9 7.8H1z"/></svg></span></div><div class="ct_d">Creueta: moure't</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_ab">A</span></div><div class="ct_d">Parlar i acceptar</div></div>
+    <div class="ct_row"><div class="ct_keys"><span class="ct_k">MENÚ</span></div><div class="ct_d">Obrir el menú</div></div>
+  </div>
+  <div id="cgo">PREM ENTER O TOCA PER COMENÇAR</div>
+</section>
 <section id="world" class="scene hidden">
   <canvas id="wc" width="240" height="160"></canvas>
   <div id="wplace" class="box">POBLE TINTA</div>
@@ -744,7 +776,7 @@ function setMusic(name){
  startTrack(name);
 }
 function musicSync(){if(soundOn)setMusic(AU.want);else stopTrack();musVol();}
-const SCENE_MUSIC={title:'title',mainmenu:'menu',load:'run',lab:'lab',end:'title'};
+const SCENE_MUSIC={title:'title',mainmenu:'menu',load:'run',lab:'lab',controls:'lab',end:'title'};
 ['keydown','pointerdown','touchstart','touchend','click'].forEach(ev=>addEventListener(ev,()=>{const c=actx();if(c&&AU.want&&soundOn&&!AU.cur)startTrack(AU.want);},{passive:true}));
 /* carrega i descodifica la música abans del primer toc, perquè soni a l'instant al mòbil */
 try{if(window.MUSIC_FILES){const c0=actx();if(c0)Object.keys(MUSIC_FILES).forEach(k=>loadFile(k,c0));}}catch(e){}
@@ -926,7 +958,11 @@ $$('#yesno .mi').forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation
 $('#lab').addEventListener('click',e=>{if(e.target.closest('.panel'))return;advance();});
 
 /* final */
-function finish(){state.x=undefined;state.y=undefined;putSave();go(()=>enterWorld(false));}
+function finish(){state.x=undefined;state.y=undefined;putSave();go(showControls);}
+let ctrlReady=0;
+function showControls(){show('controls');ctrlReady=Date.now()+700;}
+function ctrlGo(){if(scene!=='controls'||busy||Date.now()<ctrlReady)return;sfx('ok');go(()=>enterWorld(false));}
+$('#controls').addEventListener('click',ctrlGo);
 function showEnd(back){
  $('#endName').textContent=state.name;
  $('#endMsg').textContent=back?"M'alegr de tornar-te a veure!":"La teva aventura ha començat!";
@@ -971,6 +1007,7 @@ addEventListener('keydown',e=>{
    return;
   }
   if(ok){e.preventDefault();advance();}
+ }else if(scene==='controls'){if(ok&&!e.repeat){e.preventDefault();ctrlGo();}
  }else if(scene==='end'){
   if(k==='Enter'||k===' '){e.preventDefault();go(toTitle);}
  }
