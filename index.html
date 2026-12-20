@@ -145,7 +145,7 @@ header,main,footer{position:relative;z-index:1}
     <a class="play" href="lletramon/">JUGAR</a>
     <div class="hint">Teclat (Enter i fletxes) o tàctil</div>
   </article>
-  <section class="how" aria-labelledby="how-t">
+  <section class="how" id="com-es-juga" aria-labelledby="how-t">
   <h2 id="how-t">Com es juga?</h2>
   <ul>
     <li><span class="pads"><span class="pad"><kbd class="u">&uarr;</kbd><kbd class="l">&larr;</kbd><kbd class="d">&darr;</kbd><kbd class="r">&rarr;</kbd></span><em>o</em><span class="pad"><kbd class="u">W</kbd><kbd class="l">A</kbd><kbd class="d">S</kbd><kbd class="r">D</kbd></span></span>Moure's i triar opcions als menús.</li>
@@ -184,12 +184,15 @@ footer{margin-bottom:28px;padding:4px 14px;background:#f3f6f5;border-radius:999p
 .drawer .soon-item{color:#9aa0ad;border:2px dashed #d5d9e2}
 .drawer .soon-item .ico{background:#eef0f4;color:#b8bdc9;border-color:#d5d9e2;font-family:inherit}
 </style>
+<style>html{scroll-behavior:smooth}.how{scroll-margin-top:24px}.drawer .how-ico{background:#1b2a82}</style>
 <button class="burger" id="burger" type="button" aria-label="Obrir l'índex de jocs" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Índex de jocs">
-  <h2>Jocs</h2>
+  <h2>Videojocs</h2>
   <a href="lletramon/"><span class="ico"><img alt="" src="data:image/webp;base64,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"></span><span><b>Lletramon</b><small>Projecte TFM</small></span></a>
   <div class="soon-item"><span class="ico">?</span><span><b>Pròximament</b><small>Més jocs en camí</small></span></div>
+  <h2 style="margin-top:14px">Ajuda</h2>
+  <a href="#com-es-juga" id="how-link"><span class="ico how-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffcb05" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><span><b>Com es juga?</b><small>Controls i ajuda</small></span></a>
 </nav>
 <script>
 (function(){
@@ -197,6 +200,7 @@ footer{margin-bottom:28px;padding:4px 14px;background:#f3f6f5;border-radius:999p
  function set(o){d.classList.toggle('on',o);s.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?"Tancar l'índex de jocs":"Obrir l'índex de jocs");}
  b.addEventListener('click',function(){set(!d.classList.contains('on'));});
  s.addEventListener('click',function(){set(false);});
+ var hl=document.getElementById('how-link');if(hl)hl.addEventListener('click',function(){set(false);});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on')){set(false);b.focus();}});
 })();
 </script>
