@@ -946,6 +946,7 @@ const show=id=>{$$('.scene').forEach(s=>s.classList.toggle('hidden',s.id!==id));
 const getSave=()=>{try{const s=JSON.parse(localStorage.getItem(SAVE));return s&&s.name?s:null;}catch(e){return null;}};
 const putSave=()=>{try{localStorage.setItem(SAVE,JSON.stringify({medals:state.medals||[],name:state.name,course:state.course||0,char:state.char,x:state.x,y:state.y,items:state.items||{},got:state.got||{},team:state.team||[],seen:state.seen||{},map:state.map}));}catch(e){}};
 
+
 /* ---------- Transicions entre pantalles ---------- */
 const fade=$('#fade');let busy=false;
 function go(fn){if(busy)return;busy=true;fade.style.opacity=1;setTimeout(()=>{fn();fade.style.opacity=0;busy=false;},300);}
