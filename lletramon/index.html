@@ -794,6 +794,8 @@ function sfx(name){
  switch(name){
   case 'talk':tone('square',380+Math.random()*180,t,.035,.02,D);break;
   case 'move':tone('square',1175,t,.05,.1,D);tone('triangle',2350,t,.035,.05,D);noiseHit(t,.012,.05,D,0,6000);break;
+  case 'whale':tone('sine',105,t,1.25,.42,D,215);tone('sine',210,t+.02,1.2,.16,D,430);tone('triangle',420,t+.04,1.1,.05,D,860);
+   tone('sine',200,t+.62,1.0,.34,D,88);tone('sine',400,t+.64,.9,.1,D,176);noiseHit(t+1.45,.4,.12,D,0,900);break;
   case 'ok':seq('square',['E5','B5'],.06,.08);seq('triangle',['E5','B5'],.06,.06);break;
   case 'next':tone('square',880,t,.05,.035,D);tone('square',1175,t+.04,.04,.025,D);break;
   case 'back':tone('square',700,t,.1,.09,D,420);tone('triangle',700,t,.1,.06,D,420);break;
@@ -1982,6 +1984,13 @@ function charSheet(p){
 /* ---------- MÓN: poble d'inici (Poble Tinta) ---------- */
 const VW=240,VH=160,MW=28,MH=22;
 const wc=$('#wc'),wg=wc.getContext('2d');wg.imageSmoothingEnabled=false;
+wc.addEventListener('click',e=>{
+ if(typeof WM==='undefined'||!WM||WM.id!=='llac'||!W.camw||W.lock>0||WD.open||W.map||W.bag||W.party||W.carnet||W.quad||W.quiz||W.bt)return;
+ const r=wc.getBoundingClientRect();if(!r.width)return;
+ const mx=(e.clientX-r.left)/r.width*VW+W.camw.x,my=(e.clientY-r.top)/r.height*VH+W.camw.y;
+ const wp=whalePos(),dx=mx-(wp.x+wp.dir*3),dy=my-wp.y;
+ if((dx*dx)/(36*36)+(dy*dy)/(15*15)<=1&&W.whaleFx==null){W.whaleFx=W.tick;sfx('whale');}
+});
 const DX=[0,0,-1,1],DY=[1,-1,0,0],OPP=[1,0,3,2];
 let WA=null;
 function wAssets(){
@@ -2790,6 +2799,7 @@ function folDraw(cx,cy){
 }
 function whalePos(){const t=W.tick,u=(t%2600)/2600,ph=u<.5?u*2:2-u*2,dir=u<.5?1:-1;return{u,dir,x:30+ph*190,y:120+Math.sin(u*Math.PI*4)*60+Math.sin(u*Math.PI*14)*3};}
 function drawWhale(cx,cy){
+ W.camw={x:cx,y:cy};
  const t=W.tick,{u,dir,x,y}=whalePos();
  const sw=Math.sin(t/14)*3.5;
  wg.save();wg.translate(Math.round(x-cx),Math.round(y-cy));wg.scale(dir,1);wg.fillStyle='rgba(6,36,84,.30)';
@@ -2799,6 +2809,12 @@ function drawWhale(cx,cy){
  wg.beginPath();wg.moveTo(4,5);wg.lineTo(-2,13);wg.lineTo(10,6);wg.closePath();wg.fill();
  wg.beginPath();wg.moveTo(4,-5);wg.lineTo(-2,-13);wg.lineTo(10,-6);wg.closePath();wg.fill();
  wg.restore();
+ if(W.whaleFx!=null){const a=t-W.whaleFx;if(a>70)W.whaleFx=null;else{
+  const sx=Math.round(x-cx+dir*10),sy=Math.round(y-cy);
+  for(let k=0;k<3;k++){const r=a-k*9;if(r<0)continue;wg.strokeStyle='rgba(235,248,255,'+Math.max(0,.85-r/50).toFixed(2)+')';wg.lineWidth=1;wg.beginPath();wg.ellipse(sx,sy,4+r*.55,2+r*.22,0,0,Math.PI*2);wg.stroke();}
+  wg.fillStyle='rgba(235,248,255,'+Math.max(0,.9-a/60).toFixed(2)+')';
+  for(let k=0;k<6;k++){const bx=sx-9+k*4+Math.sin(a/4+k)*1.5,by=sy-a*.55-(k%3)*4;wg.fillRect(Math.round(bx),Math.round(by),2,2);}
+ }}
 }
 function wDraw(){
  const A=wAssets(),P=W.p,T=WM.T;
