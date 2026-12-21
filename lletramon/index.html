@@ -2740,7 +2740,7 @@ function buildAdj(){
  rect(32,14,2,3,'g');
  rect(32,0,2,14,'p');
  sg(3,11,['VILA ADJECTIU','Aquí els adjectius van de dos en dos: gran i petit, alt i baix...']);
- sg(31,11,['CAMÍ DE LA BRUMA','Al nord: CIUTAT DETALL.','Compte: de nit per allà passegen els fantasmes...']);
+ sg(31,3,['CAMÍ DE LA BRUMA','Al nord: CIUTAT DETALL.','Compte: de nit per allà passegen els fantasmes...']);
  [[4,4,2,4],[19,20,16,23-14],[26,18,2,4],[20,17,1,4],[26,17,1,4],[27,14,5,2]].forEach(([x,y,w,h])=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(T[y+j]&&T[y+j][x+i]==='.'&&rn()<.28)put(x+i,y+j,'f');});
  const nm=(id,name,x,y,pal,tag,wander,intro)=>({id,name,tx:x,ty:y,dir:0,dir0:0,pal,tag,wander,teach:1,lines:tLines(id,intro)});
  [nm('v1','NEN',11,13,'v_kidb','RÀPID',3,'Som ràpid! Més ràpid que tu!'),
