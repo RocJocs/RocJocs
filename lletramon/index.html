@@ -794,8 +794,8 @@ function sfx(name){
  switch(name){
   case 'talk':tone('square',380+Math.random()*180,t,.035,.02,D);break;
   case 'move':tone('square',1175,t,.05,.1,D);tone('triangle',2350,t,.035,.05,D);noiseHit(t,.012,.05,D,0,6000);break;
-  case 'whale':tone('sine',105,t,1.25,.42,D,215);tone('sine',210,t+.02,1.2,.16,D,430);tone('triangle',420,t+.04,1.1,.05,D,860);
-   tone('sine',200,t+.62,1.0,.34,D,88);tone('sine',400,t+.64,.9,.1,D,176);noiseHit(t+1.45,.4,.12,D,0,900);break;
+  case 'whale':tone('sine',180,t,1.3,.5,D,360);tone('triangle',360,t+.02,1.25,.32,D,720);tone('sine',540,t+.04,1.2,.16,D,1080);
+   tone('sine',330,t+.65,1.1,.45,D,150);tone('triangle',660,t+.67,1.0,.26,D,300);tone('sine',990,t+.69,.9,.12,D,450);noiseHit(t+1.5,.45,.16,D,0,1400);break;
   case 'ok':seq('square',['E5','B5'],.06,.08);seq('triangle',['E5','B5'],.06,.06);break;
   case 'next':tone('square',880,t,.05,.035,D);tone('square',1175,t+.04,.04,.025,D);break;
   case 'back':tone('square',700,t,.1,.09,D,420);tone('triangle',700,t,.1,.06,D,420);break;
