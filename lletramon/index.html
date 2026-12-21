@@ -2652,11 +2652,11 @@ function buildHallow(){
  rect(10,34,2,14,'p');rect(4,34,8,2,'p');rect(4,22,2,14,'p');rect(4,22,16,2,'p');rect(18,10,2,14,'p');rect(10,10,10,2,'p');rect(10,3,2,9,'p');
  const signs={};
  const sg=(x,y,l)=>{put(x,y,'S');signs[x+','+y]=l;};
- sg(9,44,['CAMÍ DE LA BRUMA','Al sud: VILA ADJECTIU.','Al nord: la ciutat de la DESCRIPCIÓ.']);
+ sg(9,44,['CAMÍ DE LA BRUMA','Al sud: VILA ADJECTIU.','Al nord: CIUTAT DETALL.']);
  sg(13,36,['CAMP DE CARABASSES','No en toquis cap: te miren!']);
  sg(6,29,['CEMENTIRI','Aquí reposen les paraules que ningú no sap descriure.']);
  sg(17,16,['Una veu a la boira diu: "Qui descriu bé... no té por de res."']);
- sg(9,6,['CIUTAT DE LA DESCRIPCIÓ','Les portes encara estan tancades. Torna aviat!']);
+ sg(9,6,['CIUTAT DETALL','Les portes encara estan tancades. Torna aviat!']);
  rect(8,2,2,1,'F');rect(12,2,2,1,'F');rect(10,2,2,1,'F');
  for(const k of['10,2','11,2'])signs[k]=['Una gran porta de ferro, tancada amb cadenes.','Darrere se sent una música estranya...'];
  for(const k of['8,2','9,2','12,2','13,2'])signs[k]=['Una reixa de ferro negre.'];
@@ -2680,6 +2680,7 @@ function buildHallow(){
  }
  for(let y=RH-3;y<RH;y++)for(const x of[10,11])put(x,y,'p');
  for(let y=0;y<3;y++)for(const x of[10,11])if(y<2)put(x,y,'T');
+ rect(2,43,20,1,'F');for(let x=2;x<22;x++)signs[x+',43']=['CAMÍ TANCAT','Una barrera de ferro talla el pas.','Un cartell diu: «Estam preparant el camí. Torna aviat!»'];
  const warps={'10,47':{to:'adj',x:32,y:1,dir:0,walk:1},'11,47':{to:'adj',x:33,y:1,dir:0,walk:1}};
  return {id:'hw',title:'CAMÍ DE LA BRUMA',inside:false,hw:true,base:(x,y,A)=>A.hgrass[(x*7+y*13)%3],w:RW,h:RH,T,B:[],O:[],signs,npcs:[],warps};
 }
@@ -2739,7 +2740,7 @@ function buildAdj(){
  rect(32,14,2,3,'g');
  rect(32,0,2,14,'p');
  sg(3,11,['VILA ADJECTIU','Aquí els adjectius van de dos en dos: gran i petit, alt i baix...']);
- sg(31,11,['CAMÍ DE LA BRUMA','Al nord: la ciutat de la DESCRIPCIÓ.','Compte: de nit per allà passegen els fantasmes...']);
+ sg(31,11,['CAMÍ DE LA BRUMA','Al nord: CIUTAT DETALL.','Compte: de nit per allà passegen els fantasmes...']);
  [[4,4,2,4],[19,20,16,23-14],[26,18,2,4],[20,17,1,4],[26,17,1,4],[27,14,5,2]].forEach(([x,y,w,h])=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(T[y+j]&&T[y+j][x+i]==='.'&&rn()<.28)put(x+i,y+j,'f');});
  const nm=(id,name,x,y,pal,tag,wander,intro)=>({id,name,tx:x,ty:y,dir:0,dir0:0,pal,tag,wander,teach:1,lines:tLines(id,intro)});
  [nm('v1','NEN',11,13,'v_kidb','RÀPID',3,'Som ràpid! Més ràpid que tu!'),
