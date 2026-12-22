@@ -830,7 +830,8 @@ function gtrV(f,t,d,v,dest){
 }
 function timp(t,v,dest){tone('sine',105,t,.4,v,dest,42);noiseHit(t,.08,v*.35,dest,0,500);}
 function playV(V,f,t,d,dest){
- if(V.type==='synth')synthL(f,t,d,V.v,dest);else if(V.type==='gtr')gtrV(f,t,d,V.v,dest);else if(V.type==='brass')brass(f,t,d,V.v,dest);else if(V.type==='flute')flute(f,t,d,V.v,dest);else if(V.type==='pad')padv(f,t,d,V.v,dest);else tone(V.type,f,t,d,V.v,dest);
+ if(V.type==='theremin')hwTheremin(f,t,d,V.v,dest);else if(V.type==='xylo')hwXylo(f,t,d,V.v,dest);else if(V.type==='organ')hwOrgan(f,t,d,V.v,dest);
+ else if(V.type==='synth')synthL(f,t,d,V.v,dest);else if(V.type==='gtr')gtrV(f,t,d,V.v,dest);else if(V.type==='brass')brass(f,t,d,V.v,dest);else if(V.type==='flute')flute(f,t,d,V.v,dest);else if(V.type==='pad')padv(f,t,d,V.v,dest);else tone(V.type,f,t,d,V.v,dest);
 }
 function beep(f=440,d=.05,v=.035){
  if(!soundOn)return;const c=actx();if(!c)return;
@@ -884,7 +885,7 @@ const FI={Dm:'A2',G:'D3',Em:'B2',C:'G2',D:'A2',Am:'E3',F:'C3',Bm:'F#3',A:'E3',E:
 const arp8=c=>{const n=CH[c];return[n[0],n[1],n[2],n[1],n[0],n[1],n[2],n[1]].map(x=>x+':.5').join(' ');};
 const bassQ=c=>`${RT[c]}:1 ${FI[c]}:1 ${RT[c]}:1 ${FI[c]}:1`;
 const bassH=c=>`${RT[c]}:2 ${FI[c]}:2`;
-const mapTrack=()=>(typeof WM!=='undefined'&&WM&&(WM.id==='hw'||WM.id==='det'||/^d_/.test(WM.id)))?'mist':(typeof WM!=='undefined'&&WM&&/^gym[123T]$/.test(WM.id))?'lab':(typeof WM!=='undefined'&&WM&&/^(adj|gymR)/.test(WM.id))?'vila':(typeof WM!=='undefined'&&WM===MAPS.ruta)?'route':'town';
+const mapTrack=()=>(typeof WM!=='undefined'&&WM&&(WM.id==='det'||/^d_/.test(WM.id)))?'nit':(typeof WM!=='undefined'&&WM&&WM.id==='hw')?'mist':(typeof WM!=='undefined'&&WM&&/^gym[123T]$/.test(WM.id))?'lab':(typeof WM!=='undefined'&&WM&&/^(adj|gymR)/.test(WM.id))?'vila':(typeof WM!=='undefined'&&WM===MAPS.ruta)?'route':'town';
 const TRACKS={
  town:{bpm:90,perc:'epic',ltype:'brass',lg:.97,pad:.017,prog:['D','A','Bm','G','D','A','G','A','Bm','G','D','A','Bm','G','A','A'],
   lead:['F#5:1.5 A5:.5 D6:2','C#6:1.5 B5:.5 A5:2','B5:1.5 A5:.5 F#5:2','G5:1 B5:1 D6:2','D6:1.5 C#6:.5 A5:1 F#5:1','E5:1 A5:1 C#6:1 E6:1','D6:1.5 B5:.5 G5:2','E6:2 C#6:1 A5:1',
@@ -921,15 +922,72 @@ const TRACKS={
   lead:['A5:.5 C6:.5 E6:.5 C6:.5 A5:.5 C6:.5 E6:1','G5:.5 B5:.5 D6:.5 B5:.5 G5:.5 B5:.5 D6:1','F5:.5 A5:.5 C6:.5 A5:.5 F5:.5 A5:.5 C6:1','E5:.5 G#5:.5 B5:.5 G#5:.5 E5:.5 G#5:.5 B5:1'],
   bass:c=>`${RT[c]}:.5 ${RT[c]}:.5 ${FI[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.5 ${FI[c]}:.5 ${RT[c]}:.5`,arp:arp8,lv:.045,av:.015,bv:.1}
 };
+/* ===== MÚSICA HALLOWEEN (original) ===== */
+/* Vals de por per a Ciutat Detall: theremin, ossos (xilòfon), orgue, campana, mussol i vent. */
+function hwTheremin(f,t,d,v,dest){
+ const c=AU.ctx,o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+ o.type='sine';o.frequency.setValueAtTime(f*.94,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);
+ lfo.frequency.value=6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.014,t+Math.min(.3,d));lfo.connect(lg);lg.connect(o.frequency);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+Math.max(.06,d-.05));g.gain.exponentialRampToValueAtTime(.0001,t+d+.1);
+ o.connect(g);g.connect(dest);o.start(t);lfo.start(t);o.stop(t+d+.12);lfo.stop(t+d+.12);
+}
+/* soroll amb el volum a 0 abans de començar (si no, fa un clic) */
+function hwNoise(t,d,v,dest,hp){
+ const c=AU.ctx,s=c.createBufferSource(),g=c.createGain(),h=c.createBiquadFilter();
+ s.buffer=AU.noise;h.type='highpass';h.frequency.value=hp;g.gain.value=0;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ s.connect(h);h.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+d+.02);
+}
+function hwXylo(f,t,d,v,dest){tone('sine',f,t,.22,v,dest);tone('sine',f*3.9,t,.06,v*.4,dest);hwNoise(t,.012,v*.45,dest,3000);}
+function hwOrgan(f,t,d,v,dest){
+ const c=AU.ctx,g=c.createGain();
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+Math.max(.03,d));g.gain.exponentialRampToValueAtTime(.0001,t+d+.08);
+ [[1,1],[2,.45],[3,.25]].forEach(([m,a])=>{const o=c.createOscillator(),h=c.createGain();o.type='sine';o.frequency.value=f*m;h.gain.value=a;o.connect(h);h.connect(g);o.start(t);o.stop(t+d+.1);});
+ g.connect(dest);
+}
+function hwBell(f,t,v,dest){[[1,1,2.6],[2,.6,1.7],[2.4,.45,1.3],[3,.3,1],[4.5,.2,.7]].forEach(([m,a,d])=>tone('sine',f*m,t,d,v*a,dest));}
+function hwOwl(t,v,dest){tone('sine',392,t,.24,v,dest,370);tone('sine',349,t+.36,.65,v,dest,305);}
+function hwWind(t,d,v,dest){
+ const c=AU.ctx,s=c.createBufferSource(),g=c.createGain(),bp=c.createBiquadFilter();
+ s.buffer=AU.noise;s.loop=true;bp.type='bandpass';bp.Q.value=7;
+ bp.frequency.setValueAtTime(320,t);bp.frequency.linearRampToValueAtTime(950,t+d*.5);bp.frequency.linearRampToValueAtTime(360,t+d);
+ g.gain.value=0;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.45);g.gain.linearRampToValueAtTime(.0001,t+d);
+ s.connect(bp);bp.connect(g);g.connect(dest);s.start(t);s.stop(t+d+.05);
+}
+function hwPerc(S,when){
+ const q=S.pstep%6,bar=((S.pstep/6)|0)%32,d=S.g;
+ if(q===0){tone('sine',110,when,.2,.1,d,55);if(bar===0||bar===16)hwBell(nf('A3'),when,.075,d);if(bar===24)hwWind(when,3.4,.16,d);}
+ if(q===2||q===4)hwNoise(when,.03,.014,d,7000);
+ if((bar===7||bar===23)&&q===3)hwOwl(when,.065,d);
+ if(bar>=24&&bar<31&&q%2===1)hwNoise(when,.015,.03,d,2500);
+}
+{
+ const R3='R:3';
+ const A=['E5:.5 D#5:.5 E5:.5 A5:.5 E5:1','C5:1 B4:.5 C5:.5 A4:1','F5:.5 E5:.5 F5:.5 A5:.5 F5:1','E5:2 R:1',
+  'G#5:.5 A5:.5 B5:1 D6:1','C6:1 B5:1 G#5:1','A5:.5 B5:.5 C6:.5 B5:.5 A5:1','B5:2 E5:1'];
+ const A2=A.slice();A2[3]='E5:1.5 R:1.5';A2[7]='B5:1.5 R:1.5';
+ const B=['D6:2 C6:.5 A5:.5','E6:2 C6:1','F6:1 E6:.5 D6:.5 C6:1','B5:.5 C6:.5 B5:.5 G#5:.5 E5:1',
+  'A5:1 D6:1 F6:1','E6:1.5 D6:.5 C6:1','B5:.5 D6:.5 C6:.5 B5:.5 G#5:1','A5:2 R:1'];
+ const C=[R3,'E5:3',R3,'F5:3',R3,'G#5:3','A5:3',R3];
+ const bones=[R3,R3,R3,R3,R3,R3,R3,R3, R3,R3,R3,'R:1.5 A5:.5 C6:.5 E6:.5',R3,R3,R3,'R:1.5 E6:.5 B5:.5 G#5:.5',
+  R3,R3,R3,R3,R3,R3,R3,'R:1.5 E6:.5 C6:.5 A5:.5',
+  'A5:.5 E5:.5 C5:.5 E5:.5 A5:.5 C6:.5','E6:.5 C6:.5 A5:.5 E5:.5 C5:1','D5:.5 F5:.5 A5:.5 D6:.5 A5:.5 F5:.5','F6:.5 E6:.5 D6:.5 A5:.5 F5:1',
+  'E5:.5 G#5:.5 B5:.5 E6:.5 B5:.5 G#5:.5','D6:.5 C6:.5 B5:.5 A5:.5 G#5:1','A5:.5 E5:.5 A5:.5 C6:.5 E6:.5 A6:.5','A6:1 R:2'];
+ TRACKS.nit={bpm:144,beats:3,perc:'spooky',ltype:'theremin',lg:.96,lv:.058,pad:.008,pah:.018,xv:.085,bv:.12,
+  prog:['Am','Am','Dm','Am','E','E','Am','E', 'Am','Am','Dm','Am','E','E','Am','E', 'Dm','Am','F','E','Dm','Am','E','Am', 'Am','Am','Dm','Dm','E','E','Am','Am'],
+  lead:[...A,...A2,...B,...C],x:bones,bass:c=>`${RT[c]}:1 R:2`};
+}
+/* ===== FI MÚSICA HALLOWEEN ===== */
 function parseSeq(str){const ev=[];let t=0;str.trim().split(/\s+/).forEach(tok=>{const[p,d]=tok.split(':'),du=parseFloat(d);if(p!=='R')ev.push({t,f:nf(p),d:du});t+=du;});return{ev,len:t};}
 function buildTrack(name){
  const T=TRACKS[name];if(T._b)return T._b;
  const lead=parseSeq(T.lead.join(' ')),bass=parseSeq(T.prog.map(T.bass).join(' '));
  const vs=[{type:T.ltype||'square',v:T.lv,ev:lead.ev,gate:T.lg||.92}];
  if(T.av)vs.push({type:'square',v:T.av,ev:parseSeq(T.prog.map(T.arp).join(' ')).ev,gate:T.ag||.55});
+ if(T.x)vs.push({type:'xylo',v:T.xv,ev:parseSeq(T.x.join(' ')).ev,gate:.9});
+ if(T.pah)[0,1,2].forEach(k=>vs.push({type:'organ',v:T.pah,ev:parseSeq(T.prog.map(c=>`R:1 ${CH[c][k]}:1 ${CH[c][k]}:1`).join(' ')).ev,gate:.5}));
  vs.push({type:'triangle',v:T.bv,ev:bass.ev,gate:T.bg||.85});
  if(T.gtr){const up=n=>n.replace(/\d/,d=>+d+1);[RT,FI].forEach(M=>vs.push({type:'gtr',v:T.gv||.035,ev:parseSeq(T.prog.map(c=>Array(8).fill(up(M[c])+':.5').join(' ')).join(' ')).ev,gate:.6}));}
- if(T.pad)[0,1,2].forEach(k=>vs.push({type:'pad',v:T.pad,ev:parseSeq(T.prog.map(c=>CH[c][k]+':4').join(' ')).ev,gate:1}));
+ if(T.pad)[0,1,2].forEach(k=>vs.push({type:'pad',v:T.pad,ev:parseSeq(T.prog.map(c=>CH[c][k]+':'+(T.beats||4)).join(' ')).ev,gate:1}));
  return T._b={T,L:lead.len,voices:vs};
 }
 function musVol(){if(AU.musG&&AU.ctx)AU.musG.gain.setTargetAtTime(soundOn?(AU.duck?.15:.5):0,AU.ctx.currentTime,.05);}
@@ -976,7 +1034,8 @@ function tick(){
  const mode=S.B.T.perc;
  if(mode)for(let n=0;n<64;n++){const when=S.t0+S.pstep*.5*spb;if(when>hor)break;
   if(when>=c.currentTime-.05){const s=S.pstep%8;
-   if(mode==='rock'){const bar=(S.pstep/8)|0;
+   if(mode==='spooky')hwPerc(S,when);
+   else if(mode==='rock'){const bar=(S.pstep/8)|0;
     if(s===0||s===3||s===4||(s===7&&bar%2))tone('sine',150,when,.1,.2,S.g,48);
     if(s===2||s===6){noiseHit(when,.1,.09,S.g,1800);tone('triangle',200,when,.07,.07,S.g,120);}
     noiseHit(when,.025,s%2?.02:.035,S.g,8000);
