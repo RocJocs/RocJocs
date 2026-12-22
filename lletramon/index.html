@@ -5070,18 +5070,20 @@ const room=(id,o)=>{
  const obj=(x,y,ww,hh,spr,msg,q)=>{q=q||{};const s=Array.isArray(spr)?spr[0]:spr;const ob={x,y,w:ww,h:hh,img:'',spr,ox:q.ox!==undefined?q.ox:Math.round((ww*16-s.width)/2),oy:q.oy!==undefined?q.oy:hh*16-s.height,bob:q.bob,sp:q.sp,flat:q.flat,z:q.z};O.push(ob);if(q.solid!==false)block(x,y,ww,hh);if(msg)say(x,y,msg,ww,hh);return ob;};
  o.floor(g,Wd,H,fy);o.wall(g,Wd,fy);
  g.fillStyle='rgba(20,8,30,.28)';g.fillRect(0,fy,Wd,3);
- o.make({g,W:Wd,H,fy,T,obj,say,block,lights,under,over,top});
+ o.make({g,W:Wd,H,fy,T,obj,say,block,lights,under,over,top,warps});
  const [fc,fl,fd]=o.frame;
  R(g,0,fy,16,H-fy,fc);R(g,Wd-16,fy,16,H-fy,fc);R(g,0,H-16,Wd,16,fc);
  for(let y=fy;y<H;y+=12){R(g,0,y,16,1,fd);R(g,Wd-16,y,16,1,fd);}
  for(let x=0;x<Wd;x+=20)R(g,x,H-16,1,16,fd);
  R(g,14,fy,2,H-fy-15,fl);R(g,Wd-16,fy,2,H-fy-15,fl);R(g,15,H-16,Wd-30,2,fl);
  R(g,0,0,3,H,fd);R(g,Wd-3,0,3,H,fd);R(g,0,H-3,Wd,3,fd);
+ if(mats){
  const x0=mats[0]*16,x1=(mats[mats.length-1]+1)*16;
  R(g,x0,H-16,x1-x0,16,'#1a2350');R(g,x0+2,H-4,x1-x0-4,4,'#2b3a72');
  R(g,x0+2,H-16,x1-x0-4,10,o.mat||'#7a2f3f');R(g,x0+4,H-14,x1-x0-8,6,shade(o.mat||'#7a2f3f',.22));R(g,x0+6,H-12,x1-x0-12,2,'#e0b85a');
  R(g,x0-3,H-18,3,18,fl);R(g,x1,H-18,3,18,fl);R(g,x0-3,H-18,3,2,'#e8dcc0');R(g,x1,H-18,3,2,'#e8dcc0');
- mats.forEach((x,i)=>{T[h-1][x]='M';const e=exit[i]||exit[0];warps[x+','+(h-1)]={to:'det',x:e[0],y:e[1],dir:0};});
+ mats.forEach((x,i)=>{T[h-1][x]='M';const e=exit[i]||exit[0];warps[x+','+(h-1)]={to:o.to||'det',x:e[0],y:e[1],dir:o.dir||0};});
+ }
  M[id]={id,title,inside:true,w,h,T,B:[],O,signs,npcs:[],warps,bg,under,over,top,lights,amb:o.amb};
 };
 
@@ -5745,6 +5747,317 @@ make:a=>{const{g,W,H,obj,say,block,lights,under,over,top}=a;
   const P=diPlayer(),u=t%96;if(u<34&&!P.moving){const d=P.dir,px=P.tx*16+8+(d===2?-8:d===3?8:0),py=P.ty*16+(d===1?-3:4);c.fillStyle='rgba(235,248,255,'+(.7*(1-u/34)).toFixed(2)+')';c.beginPath();c.arc(px+(d===2?-u/6:d===3?u/6:0)-cx,py-u/8-cy,1.2+u/12,0,7);c.fill();}});
  web(g,16,32);web(g,W-32,32,1);
 }});
+/* ===== CASTELL DEL GIMNÀS ===== */
+{
+const arch=(g,cx,top,bot,hw,col)=>{for(let y=top;y<bot;y++){let w=hw;if(y<top+hw){const d=top+hw-y-.5;w=Math.round(Math.sqrt(Math.max(0,hw*hw-d*d)));}if(w>0)R(g,cx-w,y,w*2,1,col);}};
+const bat=(g,cx,cy,col,up)=>{R(g,cx-1,cy-1,2,4,col);R(g,cx-2,cy-2,1,2,col);R(g,cx+1,cy-2,1,2,col);const d=up?-2:0;R(g,cx-6,cy-1+d,5,2,col);R(g,cx+1,cy-1+d,5,2,col);R(g,cx-7,cy+d,2,3,col);R(g,cx+5,cy+d,2,3,col);R(g,cx-4,cy+1+d,1,1,col);R(g,cx+3,cy+1+d,1,1,col);};
+const bats=(n,y0,amp)=>(c,cx,cy,t)=>{for(let i=0;i<n;i++){const u=(t*(.55+i*.13)+i*97)%420-60,x=i%2?u:300-u,y=y0+i*11+Math.sin(t/17+i*2)*amp;bat(c,Math.round(x-cx),Math.round(y-cy),'#1a1022',((t>>2)+i)&1);}};
+/* porta o escala que porta a una altra sala */
+const warp=(a,x,y,to,tx,ty,dir)=>{a.T[y][x]='D';a.warps[x+','+y]={to,x:tx,y:ty,dir};};
+const torch=(a,x,y,c1,c2,rgb)=>{R(a.g,x-1,y,3,9,'#3a2a1a');R(a.g,x-3,y-1,7,3,'#8a8494');R(a.g,x-2,y+8,5,2,'#2a1a10');a.under.push((c,cx,cy,t)=>flame(c,x-cx,y-2-cy,(t>>3)+x,c1,c2));a.lights.push([x,y-2,42,rgb||'255,160,60',.24,.09]);};
+const gargHead=(g,x,y)=>{oval(g,x,y,6,6,'#6a6684');R(g,x-8,y-6,3,6,'#6a6684');R(g,x+5,y-6,3,6,'#6a6684');R(g,x-4,y-2,3,2,'#141020');R(g,x+1,y-2,3,2,'#141020');R(g,x-3,y-2,1,1,'#ff5a3a');R(g,x+2,y-2,1,1,'#ff5a3a');R(g,x-3,y+2,6,3,'#141020');R(g,x-2,y+2,1,2,'#e8e4f0');R(g,x+1,y+2,1,2,'#e8e4f0');};
+const doorWood=(g,cx,top,bot,hw)=>{arch(g,cx,top-3,bot,hw+3,'#8a84a8');arch(g,cx,top-1,bot,hw+1,'#2a2236');arch(g,cx,top,bot,hw,'#6a3f22');for(let x=cx-hw+4;x<cx+hw;x+=5)R(g,x,top+3,1,bot-top-3,'#4a2a14');for(const y of[top+hw+2,bot-9]){R(g,cx-hw,y,hw*2,2,'#3a3848');for(let x=cx-hw+2;x<cx+hw;x+=5)R(g,x,y,1,1,'#b8b4c8');}};
+const stairs=(g,cx,up)=>{arch(g,cx,5,48,13,'#8a84a8');arch(g,cx,8,48,10,'#0c0a14');for(let i=0;i<6;i++){const y=up?44-i*5:20+i*5,w=up?10-i:5+i;R(g,cx-w,y,w*2,4,up?shade('#6a6684',i*.05):shade('#6a6684',-.35+i*.07));R(g,cx-w,y,w*2,1,'#a8a4c0');}};
+
+/* -- mobles del castell -- */
+const armor=plume=>P(20,36,c=>{R(c,8,0,3,5,plume);R(c,10,1,4,3,plume);oval(c,9,9,5,5,'#b8bcd0');R(c,4,9,11,5,'#b8bcd0');R(c,5,5,2,3,'#eef0fa');R(c,5,10,9,2,'#141020');R(c,9,12,1,2,'#70748c');
+ R(c,4,15,11,10,'#a2a6bc');R(c,9,15,1,10,'#dde0ee');R(c,4,15,11,1,'#eef0fa');oval(c,3,17,3,3,'#c6cade');oval(c,15,17,3,3,'#c6cade');R(c,1,19,3,8,'#9296ac');R(c,15,19,3,8,'#9296ac');
+ R(c,5,25,9,2,'#8a6a2a');R(c,5,27,3,7,'#9a9eb4');R(c,11,27,3,7,'#9a9eb4');R(c,4,33,5,3,'#666a80');R(c,10,33,5,3,'#666a80');R(c,17,4,1,32,'#8a5a30');R(c,16,2,3,4,'#dde0ee');R(c,17,0,1,2,'#dde0ee');});
+const gargoyle=P(20,32,c=>{R(c,3,24,14,8,'#55516c');R(c,2,23,16,2,'#7a7694');R(c,2,30,16,2,'#3a3650');for(const s of[0,1]){const x=s?13:1;R(c,x,6,6,10,'#66627e');R(c,x+(s?3:0),3,3,5,'#66627e');R(c,x+(s?1:2),9,1,7,'#4a4662');}oval(c,10,17,5,6,'#7a7694');oval(c,10,10,4,4,'#8a86a4');R(c,6,4,2,4,'#8a86a4');R(c,12,4,2,4,'#8a86a4');R(c,8,9,1,2,'#ff5a3a');R(c,11,9,1,2,'#ff5a3a');R(c,8,12,4,2,'#2a2236');R(c,7,21,2,3,'#8a86a4');R(c,11,21,2,3,'#8a86a4');});
+const lectern=P(18,26,c=>{R(c,7,12,4,11,'#5a3420');R(c,4,22,10,3,'#4a2a18');R(c,1,8,16,5,'#8a5a34');R(c,2,3,7,7,'#f4ecd8');R(c,9,3,7,7,'#e8dcc0');R(c,9,3,1,8,'#8a6a4a');for(let y=5;y<9;y+=2){R(c,3,y,5,1,'#7a6a5a');R(c,10,y,5,1,'#7a6a5a');}R(c,14,1,1,6,'#c02a4a');});
+const vase=P(16,30,c=>{for(const [x,y] of[[4,2],[9,0],[12,5],[2,7]]){line(c,8,14,x,y+2,'#3a4a2a');dot(c,x,y+2,2,'#2a1a30');R(c,x,y+1,1,1,'#7a3a6a');}oval(c,8,22,5,7,'#5a4a8a');R(c,5,12,6,5,'#5a4a8a');R(c,4,12,8,2,'#d9b24a');R(c,5,19,6,2,'#d9b24a');R(c,5,28,6,2,'#3a2a5a');R(c,5,18,2,8,'#8a78c0');});
+const pumpkin=FR(4,18,18,(c,k)=>{oval(c,9,11,8,6,'#e8761e');for(const x of[5,9,13])R(c,x,6,1,11,'#c8581a');R(c,8,2,2,4,'#4a7a2a');const g1=k%2?'#fff3a0':'#ffd23a';R(c,4,9,3,2,g1);R(c,11,9,3,2,g1);R(c,5,13,8,2,g1);R(c,7,13,1,1,'#c8581a');R(c,10,14,1,1,'#c8581a');});
+const blackCat=FR(8,18,18,(c,k)=>{const t=k>>1;R(c,13,8-(t%2),2,7,'#1a1424');R(c,14,6-(t%2),2,3,'#1a1424');oval(c,9,13,5,4,'#1a1424');oval(c,7,7,4,4,'#1a1424');R(c,3,2,2,3,'#1a1424');R(c,9,2,2,3,'#1a1424');if(k!==7){R(c,5,6,2,2,'#ffd23a');R(c,8,6,2,2,'#ffd23a');R(c,6,6,1,2,'#1a1424');R(c,9,6,1,2,'#1a1424');}R(c,7,9,1,1,'#c8607a');R(c,5,16,2,2,'#1a1424');R(c,10,16,2,2,'#1a1424');});
+const pillar=P(18,46,c=>{R(c,3,6,12,36,'#6e6a88');for(const x of[5,9,13])R(c,x,7,1,34,'#57536e');R(c,4,7,2,34,'#8a86a6');R(c,1,0,16,4,'#8a86a6');R(c,2,4,14,3,'#57536e');R(c,1,41,16,5,'#57536e');R(c,1,41,16,1,'#9a96b4');});
+
+/* -- retrats: cara, mirada i marc -- */
+const SKIN={com:'#f0e2ea',cav:'#e8b48c',alq:'#e8c0a0',bru:'#8fbf5a',pir:'#c98a5e',cla:'#f0c09a'};
+const retrat=(g,cx,y,k)=>{const s=SKIN[k],ey=y+15;
+ R(g,cx-14,y,28,36,'#8a6a1e');R(g,cx-13,y+1,26,34,'#d9b24a');R(g,cx-13,y+1,26,1,'#f6e08a');R(g,cx-11,y+3,22,30,'#4a3410');
+ R(g,cx-10,y+4,20,28,{com:'#2c2660',cav:'#234a32',alq:'#5a3c22',bru:'#44235a',pir:'#23486e',cla:'#6e2e48'}[k]);
+ for(const [a,b] of[[-13,1],[11,1],[-13,33],[11,33]])R(g,cx+a,y+b,2,2,'#fff2b0');
+ if(k==='com'){oval(g,cx,y+15,9,10,'#1a1022');R(g,cx-9,y+15,18,15,'#1a1022');R(g,cx-10,y+27,20,5,'#9a1a36');R(g,cx-8,y+24,16,4,'#9a1a36');R(g,cx-2,y+20,4,5,s);R(g,cx-6,y+22,3,4,'#f6f0ff');R(g,cx+3,y+22,3,4,'#f6f0ff');}
+ if(k==='cav'){R(g,cx-10,y+25,20,7,'#a8acc2');oval(g,cx-8,y+27,3,3,'#c6cade');oval(g,cx+8,y+27,3,3,'#c6cade');R(g,cx-1,y+24,2,8,'#e4e6f2');R(g,cx-4,y+22,8,3,'#8a8ea4');}
+ if(k==='alq'){R(g,cx-10,y+25,20,7,'#2a4aa8');R(g,cx-1,y+25,2,7,'#d9b24a');}
+ if(k==='bru'){R(g,cx-8,y+12,3,15,'#e06a1e');R(g,cx+5,y+12,3,15,'#e06a1e');R(g,cx-10,y+25,20,7,'#201430');R(g,cx-5,y+24,10,2,'#f08a20');}
+ if(k==='pir'){R(g,cx-10,y+25,20,7,'#8a2a22');R(g,cx-4,y+25,8,7,'#f4ecd8');for(let j=26;j<32;j+=3)R(g,cx-4,y+j,8,1,'#c83a32');}
+ if(k==='cla'){R(g,cx-10,y+25,20,7,'#3a6ac8');for(const d of[-9,6]){R(g,cx+d,y+13,3,12,'#8a4a20');R(g,cx+d,y+24,3,2,'#e8486a');}}
+ oval(g,cx,y+15,5,7,s);
+ if(k==='com'){R(g,cx-6,y+7,12,4,'#1a1022');R(g,cx-1,y+11,2,1,'#1a1022');R(g,cx-6,y+10,2,8,'#1a1022');R(g,cx+4,y+10,2,8,'#1a1022');R(g,cx-2,y+20,4,1,'#c02040');R(g,cx-7,y+19,1,3,'#ffd54a');R(g,cx+6,y+19,1,3,'#ffd54a');R(g,cx-1,y+27,2,2,'#ffd54a');}
+ if(k==='cav'){oval(g,cx,y+9,7,4,'#b8bcd0');R(g,cx-7,y+9,14,3,'#b8bcd0');R(g,cx-7,y+12,2,7,'#b8bcd0');R(g,cx+5,y+12,2,7,'#b8bcd0');R(g,cx-5,y+7,3,2,'#eef0fa');R(g,cx-1,y+3,3,4,'#e03a3a');R(g,cx+1,y+4,5,2,'#e03a3a');R(g,cx-5,y+13,4,1,'#8a3a18');R(g,cx+1,y+13,4,1,'#8a3a18');R(g,cx-1,y+17,2,2,'#c8906a');R(g,cx-6,y+19,12,2,'#c8541e');R(g,cx-8,y+20,3,2,'#c8541e');R(g,cx+5,y+20,3,2,'#c8541e');}
+ if(k==='alq'){for(let j=0;j<8;j++)R(g,cx+2-j-(j>5?0:0),y+3+j,1+j*2-(j>4?j-4:0),1,'#2a4ab8');R(g,cx-8,y+10,16,2,'#1e3590');R(g,cx,y+7,1,1,'#ffd54a');R(g,cx+3,y+6,1,1,'#ffd54a');for(const d of[-4,1]){R(g,cx+d,y+12,3,2,'#c9a64a');R(g,cx+d+1,y+12,1,1,'#cfe8ff');}R(g,cx-1,y+12,2,1,'#c9a64a');R(g,cx-5,y+14,4,1,'#ffffff');R(g,cx+1,y+14,4,1,'#ffffff');oval(g,cx,y+25,5,6,'#eef0f8');R(g,cx-7,y+18,3,7,'#eef0f8');R(g,cx+4,y+18,3,7,'#eef0f8');R(g,cx-4,y+19,8,2,'#ffffff');R(g,cx-1,y+17,2,2,'#d09878');}
+ if(k==='bru'){for(let j=0;j<9;j++){const w=1+Math.round(j*.75);R(g,cx-w+(j<3?3-j:0),y+3+j,w*2,1,'#1a1224');}R(g,cx-10,y+11,20,2,'#1a1224');R(g,cx-6,y+9,12,2,'#f08a20');R(g,cx-1,y+9,2,2,'#ffd54a');R(g,cx-1,y+17,2,3,'#6a9a3a');R(g,cx+1,y+19,2,1,'#6a9a3a');R(g,cx+2,y+18,1,1,'#44662a');R(g,cx-3,y+21,6,1,'#3a1a2a');R(g,cx-1,y+21,1,1,'#ffffff');}
+ if(k==='pir'){oval(g,cx,y+22,6,4,'#1c1420');R(g,cx-3,y+20,6,1,'#c98a5e');R(g,cx-2,y+21,4,1,'#f4ecd8');R(g,cx-8,y+10,16,3,'#1c1420');R(g,cx-6,y+6,12,5,'#1c1420');R(g,cx-10,y+9,3,2,'#1c1420');R(g,cx+7,y+9,3,2,'#1c1420');R(g,cx-8,y+12,16,1,'#d9b24a');R(g,cx-1,y+7,3,2,'#f4ecd8');R(g,cx-2,y+9,5,1,'#f4ecd8');oval(g,cx+8,y+21,2,4,'#3aa84a');R(g,cx+7,y+16,3,3,'#e8483a');R(g,cx+6,y+17,1,2,'#ffd23a');R(g,cx+8,y+17,1,1,'#101018');}
+ if(k==='cla'){R(g,cx-6,y+8,12,4,'#8a4a20');R(g,cx-7,y+10,2,6,'#8a4a20');R(g,cx+5,y+10,2,6,'#8a4a20');R(g,cx+2,y+8,3,2,'#e8486a');R(g,cx-2,y+20,4,1,'#c84a5a');R(g,cx-6,y+18,2,1,'#f08a8a');R(g,cx+4,y+18,2,1,'#f08a8a');oval(g,cx,y+28,5,4,'#1a1424');R(g,cx-5,y+22,2,3,'#1a1424');R(g,cx+3,y+22,2,3,'#1a1424');oval(g,cx,y+25,4,3,'#1a1424');R(g,cx-3,y+25,2,1,'#ffd23a');R(g,cx+1,y+25,2,1,'#ffd23a');R(g,cx-9,y+27,4,4,s);R(g,cx+5,y+27,4,4,s);}
+ R(g,cx-4,ey,3,2,'#ffffff');R(g,cx+1,ey,3,2,'#ffffff');
+};
+const ulls=(g,cx,ey,shut,s)=>{if(shut){R(g,cx-4,ey,3,2,s);R(g,cx+1,ey,3,2,s);R(g,cx-4,ey+1,3,1,'#3a1a1a');R(g,cx+1,ey+1,3,1,'#3a1a1a');}else{R(g,cx-3,ey,1,2,'#241424');R(g,cx+2,ey,1,2,'#241424');}};
+/* els ulls del retrat de la paret segueixen el jugador */
+const mira=(cx,ey,s)=>(g,camx,camy,t)=>{if((t+cx*3)%260<7){ulls(g,cx-camx,ey-camy,1,s);return;}const d=Math.max(-1,Math.min(1,Math.round((W.p.tx*16+8-cx)/26)));R(g,cx-3+d-camx,ey-camy,1,2,'#241424');R(g,cx+2+d-camx,ey-camy,1,2,'#241424');};
+const panell=k=>FR(8,34,48,(c,f)=>{R(c,3,36,3,11,'#5a3420');R(c,28,36,3,11,'#5a3420');R(c,1,45,7,3,'#3a2210');R(c,26,45,7,3,'#3a2210');R(c,3,40,28,2,'#8a5a34');retrat(c,17,1,k);ulls(c,17,16,f===7,SKIN[k]);R(c,12,38,10,3,'#d9b24a');});
+const bust=hat=>P(18,32,c=>{R(c,3,22,12,10,'#6e6a88');R(c,2,21,14,2,'#9a96b4');R(c,2,30,14,2,'#4a4662');R(c,4,16,10,6,'#dcd8ea');oval(c,9,11,4,6,'#e8e4f4');R(c,6,5,6,3,'#c8c4da');R(c,7,10,1,1,'#8a86a4');R(c,10,10,1,1,'#8a86a4');R(c,9,11,1,3,'#b8b4cc');R(c,8,15,3,1,'#8a86a4');if(hat){R(c,3,5,12,2,'#241430');R(c,6,1,6,4,'#241430');R(c,9,0,2,2,'#241430');R(c,6,3,6,1,'#f08a20');}else R(c,10,13,1,1,'#6a6684');});
+const easel=P(22,34,c=>{line(c,4,33,11,2,'#8a5a30',2);line(c,18,33,11,2,'#8a5a30',2);R(c,2,6,18,20,'#d9b24a');R(c,4,8,14,16,'#f4ecd8');oval(c,11,14,3,4,'#e8d0b8');R(c,8,18,7,6,'#8a9ad0');for(const [x,y] of[[9,13],[12,13],[10,16]])R(c,x,y,2,1,'#f4ecd8');R(c,1,25,20,2,'#6a3f22');R(c,16,20,4,4,'#e8483a');R(c,18,18,3,3,'#3a9a5a');});
+const bench=P(34,18,c=>{R(c,1,3,32,6,'#8a1830');R(c,1,3,32,2,'#b83450');for(let x=6;x<32;x+=7)R(c,x,5,2,2,'#d9b24a');R(c,1,9,32,3,'#d9b24a');for(const x of[2,29]){R(c,x,12,3,6,'#6a4a18');R(c,x-1,16,5,2,'#d9b24a');}});
+
+/* ----- 1. VESTÍBUL ----- */
+room('d_castle',{title:'CASTELL DEL GIMNÀS',w:14,h:13,wr:3,mats:[6,7],exit:[[27,11],[28,11]],amb:'rgba(14,6,34,.38)',frame:['#3a3450','#7a7498','#242034'],mat:'#8a2232',
+floor:(g,W,H,fy)=>{const r=mulberry(81);for(let y=fy;y<H;y+=16)for(let x=0;x<W;x+=16){const c=((x+y)/16)%2?'#625c7a':'#6e6888';R(g,x,y,16,16,c);R(g,x,y,16,1,'#857fa2');R(g,x,y+15,16,1,'#4a4462');R(g,x+15,y,1,16,'#4a4462');if(r()<.14){const a=x+3+(r()*8|0),b=y+3+(r()*8|0);R(g,a,b,3,1,'#4a4462');R(g,a+2,b+1,1,3,'#4a4462');}}},
+wall:(g,W,fy)=>{stoneR(g,0,0,W,fy,'#565070','#6e6890','#38334e');R(g,0,0,W,4,'#2c2840');R(g,0,fy-5,W,5,'#433e5a');R(g,0,fy-5,W,1,'#8a84aa');},
+make:a=>{const{g,W,H,obj,say,lights,under,over,top}=a;
+ // porta gran amb tres panys
+ doorWood(g,112,7,48,16);R(g,111,9,2,39,'#2a1a10');for(const x of[105,119]){disc(g,x,38,3,3,'#d9b24a');disc(g,x,38,1,1,'#6a3f22');}
+ for(let x=94;x<130;x+=3)R(g,x,25+((x>>1)%2),3,2,'#9a96ac');
+ for(const x of[101,112,123]){R(g,x-2,25,5,2,'#e8e4f4');R(g,x-2,26,1,4,'#e8e4f4');R(g,x+2,26,1,4,'#e8e4f4');R(g,x-4,29,9,8,'#e8b830');R(g,x-4,29,9,1,'#fff0a0');R(g,x-4,36,9,1,'#8a6a1e');R(g,x-1,31,3,2,'#3a2408');R(g,x,32,1,3,'#3a2408');}
+ under.push((c,cx,cy,t)=>{const u=(t>>2)%60;if(u<9){const x=101+11*((t/240|0)%3);c.fillStyle='#ffffff';c.fillRect(x-3+(u>>1)-cx,30-cy,1,3);}});
+ warp(a,6,2,'d_throne',7,12,1);warp(a,7,2,'d_throne',7,12,1);
+ lights.push([112,40,40,'190,120,255',.2,.06]);
+ // porta de la galeria i porta del banquet
+ doorWood(g,40,15,48,8);doorWood(g,184,15,48,8);
+ R(g,35,1,11,11,'#d9b24a');R(g,37,3,7,7,'#3a2a5a');disc(g,40,5,1,1,'#f0c09a');R(g,39,7,3,3,'#c02a4a');
+ R(g,180,2,9,2,'#d9b24a');R(g,181,4,7,3,'#d9b24a');R(g,182,4,5,2,'#c02a4a');R(g,184,7,1,3,'#d9b24a');R(g,182,10,5,1,'#d9b24a');
+ warp(a,2,2,'d_gallery',2,10,1);
+ say(11,2,["La porta està {r}tancada{/r} des de l'altra banda.","Darrere se senten copes i fa olor de menjar..."]);
+ // estendards amb el ratpenat i torxes
+ for(const x of[74,150]){R(g,x-8,4,16,2,'#d9b24a');R(g,x-7,6,14,27,'#8a1830');R(g,x-7,6,2,27,'#a82c44');for(let i=0;i<7;i++){R(g,x-7,33+i,7-i,1,'#8a1830');R(g,x+i,33+i,7-i,1,'#8a1830');}R(g,x-7,9,14,1,'#d9b24a');R(g,x-7,29,14,1,'#d9b24a');bat(g,x,18,'#140a18');R(g,x-1,17,1,1,'#ffd54a');R(g,x+1,17,1,1,'#ffd54a');}
+ torch(a,59,17);torch(a,165,17);
+ gargHead(g,12,17);gargHead(g,212,17);
+ web(g,0,4);web(g,W-16,4,1);
+ // catifa vermella
+ R(g,96,48,32,H-64,'#8a2232');R(g,99,48,26,H-64,'#a82c3e');R(g,97,48,1,H-64,'#e0b85a');R(g,126,48,1,H-64,'#e0b85a');
+ for(let y=58;y<H-24;y+=18){R(g,110,y,4,10,'#c4485a');R(g,107,y+3,10,4,'#c4485a');R(g,111,y+4,2,2,'#e0b85a');}
+ // armadures que vigilen
+ obj(4,3,1,1,armor('#e03a3a'),["Una armadura {r}vella{/r} i {r}brillant{/r}.",()=>{snd([['square',220,0,.12,.06,160],['square',330,.14,.2,.05,200]]);return "Clanc! T'ha semblat que movia el cap...";}]);
+ obj(9,3,1,1,armor('#9b59d6'),["Una armadura {r}alta{/r} i {r}prima{/r} amb una llança {r}punxeguda{/r}."]);
+ top.push((c,cx,cy,t)=>{for(const [x,o] of[[68,0],[148,170]]){if((t+o)%320<70){c.fillStyle='#ff4a3a';c.fillRect(x-cx,40-cy,2,1);c.fillRect(x+5-cx,40-cy,2,1);}}});
+ obj(1,3,1,1,standC('#ff9a2e','#fff3b0'),["Un canelobre {r}alt{/r} amb espelmes {r}tremoloses{/r}."],{sp:9});
+ obj(12,3,1,1,standC('#ff9a2e','#fff3b0'),["La cera {r}calenta{/r} goteja a poc a poc."],{sp:9});
+ lights.push([24,44,40,'255,170,60',.22,.1],[200,44,40,'255,170,60',.22,.1]);
+ obj(1,6,1,1,gargoyle,["Una gàrgola de pedra amb les ales {r}obertes{/r} i la mirada {r}ferotge{/r}."]);
+ obj(12,6,1,1,flip(gargoyle),["Aquesta gàrgola té la boca {r}grossa{/r} i les dents {r}punxegudes{/r}."]);
+ obj(4,6,1,1,lectern,["CASTELL DEL DETALL","Per arribar al tron has de passar per la {r}galeria{/r}, les {r}masmorres{/r} i el {r}banquet{/r}.","La porta de l'esquerra és la primera."]);
+ obj(9,6,1,1,vase,["Un gerro {r}elegant{/r} amb flors {r}seques{/r} i {r}negres{/r}."]);
+ obj(12,9,1,1,blackCat,["Un gat {r}negre{/r} i {r}presumit{/r} et mira de fit a fit.",()=>{fx.meow();return "Miaaau!";}],{sp:14});
+ for(const x of[1,12]){obj(x,11,1,1,pumpkin,["Una carabassa {r}grossa{/r} amb un somriure {r}lluminós{/r}."],{sp:12});lights.push([x*16+8,H-24,36,'255,160,40',.24,.12]);}
+ over.push(bats(3,26,6));
+}});
+
+/* ----- 2. GALERIA DELS RETRATS ----- */
+room('d_gallery',{title:'GALERIA DELS RETRATS',w:16,h:12,wr:3,mats:[2],to:'d_castle',exit:[[2,3]],amb:'rgba(22,6,26,.34)',frame:['#4a2a2a','#8a5a44','#2c1618'],mat:'#8a2232',
+floor:(g,W,H,fy)=>{const r=mulberry(82),c=['#6a4430','#73492f','#5f3c2a','#7a5036'];for(let y=fy;y<H;y+=8)for(let x=((y/8)%2)*-12;x<W;x+=24){const v=c[r()*4|0];R(g,x,y,24,8,v);R(g,x,y,24,1,shade(v,.12));R(g,x,y+7,24,1,'#3e2618');R(g,x+23,y,1,8,'#3e2618');}},
+wall:(g,W,fy)=>{R(g,0,0,W,fy,'#6e2234');for(let y=4;y<36;y+=9)for(let x=((y/9)%2)*6+2;x<W;x+=12){R(g,x,y,1,5,'#8a3446');R(g,x-2,y+2,5,1,'#8a3446');R(g,x,y+2,1,1,'#d9a84a');}R(g,0,0,W,2,'#d9b24a');R(g,0,2,W,2,'#7a5a1e');R(g,0,37,W,11,'#5a3420');R(g,0,37,W,1,'#d9b24a');for(let x=4;x<W;x+=22){R(g,x,40,16,6,'#4a2a18');R(g,x,40,16,1,'#8a5a34');}},
+make:a=>{const{g,W,H,obj,say,lights,under,over}=a;
+ const P4=[[32,'com'],[80,'cav'],[128,'alq'],[176,'bru']];
+ for(const [x,k] of P4){retrat(g,x,2,k);R(g,x-7,39,14,4,'#d9b24a');R(g,x-5,41,10,1,'#8a6a1e');under.push(mira(x,17,SKIN[k]));}
+ say(1,2,["Retrat de la {r}Comtessa Morgana{/r}.","És {r}alta{/r} i {r}pàl·lida{/r}, amb els cabells {r}negres{/r} i {r}llargs{/r} com la nit.","Diuen que era {r}orgullosa{/r}, però molt {r}llesta{/r}."],2);
+ say(4,2,["Retrat del {r}Cavaller Bernat{/r}.","Té el cos {r}robust{/r} i un bigoti {r}pèl-roig{/r} que li arriba a les orelles.","Era {r}valent{/r}... excepte quan veia una aranya."],2);
+ say(7,2,["Retrat del {r}vell Oriol{/r}, l'alquimista.","Duu la barba {r}blanca{/r} i {r}llarga{/r} i un capell {r}blau{/r} ple d'estrelles.","Era tan {r}distret{/r} que cercava les ulleres... i les duia al front."],2);
+ say(10,2,["Retrat de la {r}Bruixa Agnès{/r}.","Té la pell {r}verda{/r}, el nas {r}corbat{/r} i la cabellera {r}taronja{/r}.","Era {r}rondinaire{/r}, però {r}generosa{/r} amb els caramels."],2);
+ for(const x of[56,104,152]){R(g,x-4,22,9,2,'#d9b24a');R(g,x,24,1,6,'#8a6a24');R(g,x-1,15,3,7,'#f4ecd8');under.push((c,cx,cy,t)=>flame(c,x-cx,14-cy,(t>>3)+x));lights.push([x,14,34,'255,180,90',.2,.08]);}
+ // escala que davalla a les masmorres
+ stairs(g,224,false);warp(a,13,2,'d_dungeon',2,3,0);warp(a,14,2,'d_dungeon',2,3,0);
+ torch(a,200,20);
+ web(g,0,4);web(g,W-16,4,1);
+ // catifa llarga
+ rug(g,20,66,W-40,26,'#8a2232','#a82c3e','#e0b85a');
+ obj(4,7,2,1,panell('pir'),["Retrat del {r}pirata Tomeu{/r}.","Té la pell {r}bruna{/r}, un ull {r}tapat{/r} i un lloro {r}xerraire{/r} a l'espatlla.","Era {r}aventurer{/r} i {r}bromista{/r}."],{sp:30});
+ obj(10,7,2,1,panell('cla'),["Retrat de {r}na Clara{/r} amb el seu gat.","Ella és {r}menuda{/r} i {r}riallera{/r}, amb dues trenes {r}castanyes{/r}.","El gat és {r}negre{/r}, {r}grassonet{/r} i molt {r}peresós{/r}."],{sp:30});
+ obj(13,5,1,1,easel,["Un quadre {r}inacabat{/r}.","La figura encara no té cara: hi falta una bona {r}descripció{/r}!"]);
+ obj(1,5,1,1,bust(0),["Un bust de marbre {r}blanc{/r} amb el nas {r}romput{/r}."]);
+ obj(1,9,1,1,bust(1),["Aquest bust {r}seriós{/r} duu un capell de bruixa. Qui li deu haver posat?"]);
+ obj(7,9,2,1,bench,["Un banc {r}còmode{/r} i {r}vermell{/r} per mirar els quadres amb calma."]);
+ obj(14,10,1,1,standC('#ff9a2e','#fff3b0'),["Un canelobre {r}daurat{/r}."],{sp:9});
+ obj(14,8,1,1,vase,["Un gerro {r}antic{/r}. Millor no rompre'l."]);
+ lights.push([232,154,40,'255,170,60',.22,.1]);
+ // un fantasma petit que passa d'un quadre a l'altre
+ over.push((c,cx,cy,t)=>{const u=t%520;if(u>190)return;const x=32+u*.76,y=16+Math.sin(u/13)*5;c.globalAlpha=.55*Math.min(1,u/25,(190-u)/25);const X=Math.round(x-cx),Y=Math.round(y-cy);R(c,X-3,Y-5,6,2,'#eef4ff');R(c,X-4,Y-3,8,8,'#eef4ff');for(let i=0;i<3;i++)R(c,X-4+i*3,Y+5,2,2,'#eef4ff');R(c,X-2,Y-2,1,2,'#2a2446');R(c,X+1,Y-2,1,2,'#2a2446');c.globalAlpha=1;});
+}});
+
+/* ----- 3. MASMORRES ----- */
+room('d_dungeon',{title:'MASMORRES',w:15,h:13,wr:3,amb:'rgba(2,8,22,.43)',frame:['#2e2c3c','#5a5870','#1a1826'],
+floor:(g,W,H,fy)=>{const r=mulberry(83),c=['#47455a','#504d63','#413f52','#57536a'];for(let y=fy;y<H;y+=10)for(let x=((y/10)%2)*-7;x<W;x+=14){const v=c[r()*4|0];R(g,x+1,y+1,12,8,v);R(g,x,y+2,14,6,v);R(g,x+2,y+1,9,1,shade(v,.15));R(g,x,y+9,14,1,'#24222f');R(g,x+13,y+2,1,7,'#24222f');if(r()<.07){R(g,x+3,y+5,5,2,'#3f6a46');R(g,x+5,y+4,2,1,'#58925a');}}},
+wall:(g,W,fy)=>{stoneR(g,0,0,W,fy,'#403d52','#57546c','#26243a');const r=mulberry(84);for(let i=0;i<60;i++){const x=r()*W|0,y=r()*fy|0;R(g,x,y,2+(r()*3|0),1,r()<.5?'#3f6a46':'#4f8250');}R(g,0,0,W,3,'#1c1a2a');R(g,0,fy-3,W,3,'#1c1a2a');},
+make:a=>{const{g,W,H,obj,say,lights,under,over,top}=a;
+ stairs(g,40,true);warp(a,2,2,'d_gallery',13,3,0);
+ stairs(g,200,true);warp(a,12,2,'d_banquet',2,11,1);
+ lights.push([40,30,36,'255,190,110',.14,.04],[200,30,36,'255,190,110',.14,.04]);
+ // cel·les
+ const cell=x0=>{arch(g,x0+24,3,48,27,'#6a6684');arch(g,x0+24,6,48,23,'#0c0a16');R(g,x0+4,44,40,4,'#2a2636');const r=mulberry(x0);for(let i=0;i<26;i++)R(g,x0+4+(r()*38|0),42+(r()*5|0),3,1,r()<.5?'#c9a23a':'#8a6a24');};
+ const bars=(c,x0,ox,oy)=>{for(let x=x0+5;x<x0+46;x+=7){const top=6+Math.round(Math.pow((x-x0-24)/23,2)*11);R(c,x-ox,top-oy,2,48-top,'#8a879c');R(c,x-ox,top-oy,1,48-top,'#b4b1c6');}R(c,x0+2-ox,24-oy,44,2,'#8a879c');R(c,x0+2-ox,24-oy,44,1,'#b4b1c6');};
+ cell(64);cell(128);
+ // l'esquelet de la primera cel·la
+ {const x=88,y=22;disc(g,x,y,5,5,'#e8e4d4');R(g,x-3,y+4,6,3,'#e8e4d4');R(g,x-3,y-1,2,2,'#141020');R(g,x+1,y-1,2,2,'#141020');R(g,x-1,y+2,2,1,'#141020');for(let i=0;i<3;i++){R(g,x-5,y+9+i*3,10,1,'#d8d4c4');}R(g,x,y+8,1,10,'#d8d4c4');line(g,x-5,y+9,x-11,y+17,'#d8d4c4',2);line(g,x+5,y+9,x+10,y+19,'#d8d4c4',2);line(g,x-1,y+18,x-10,y+23,'#d8d4c4',2);line(g,x-10,y+23,x-13,y+18,'#d8d4c4',2);line(g,x+1,y+18,x+9,y+22,'#d8d4c4',2);line(g,x+9,y+22,x+13,y+23,'#d8d4c4',2);}
+ bars(g,64,0,0);
+ under.push((c,cx,cy,t)=>{const y=22+Math.sin(t/19)*3,X=152+Math.round(Math.sin(t/43)*6)-cx,Y=Math.round(y)-cy;c.globalAlpha=.8;disc(c,X,Y,7,7,'#cfe4ff');R(c,X-7,Y,15,11,'#cfe4ff');for(let i=0;i<4;i++)R(c,X-7+i*4,Y+11,3,2+((t>>3)+i)%2*2,'#cfe4ff');R(c,X-4,Y-2,2,3,'#22244a');R(c,X+2,Y-2,2,3,'#22244a');R(c,X-1,Y+3,3,2,'#22244a');c.globalAlpha=1;bars(c,128,cx,cy);});
+ top.push((c,cx,cy,t)=>{if(t%340<90){c.fillStyle='#8affb0';c.fillRect(85-cx,21-cy,2,2);c.fillRect(89-cx,21-cy,2,2);}});
+ lights.push([152,30,30,'140,190,255',.22,.04]);
+ say(4,2,["Dins la cel·la hi ha un esquelet {r}prim{/r}, assegut damunt la palla {r}humida{/r}.","Els ossos són {r}blancs{/r} i {r}secs{/r}."],3);
+ say(8,2,["Un fantasma {r}trist{/r} sura darrere els barrots {r}rovellats{/r}.","Uuuh... Fa un fred {r}terrible{/r}."],3);
+ torch(a,57,18);torch(a,120,18);torch(a,183,18);
+ // cadenes i teranyines
+ for(const [x,n] of[[12,8],[20,11],[222,9],[230,7]]){for(let i=0;i<n;i++){const y=4+i*4;if(i%2)R(g,x,y,2,5,'#8a879c');else{R(g,x-1,y,4,5,'#8a879c');R(g,x,y+1,2,3,'#403d52');}}R(g,x-2,4+n*4,6,3,'#70708a');}
+ web(g,0,4);web(g,W-16,4,1);web(g,16,48);web(g,W-32,48,1);
+ // bassals
+ for(const [x,y,rx] of[[84,108,14],[182,166,18],[56,186,9]]){oval(g,x,y,rx,rx>>1,'#2a3656');oval(g,x-2,y-1,rx-4,(rx>>1)-2,'#3a4a74');R(g,x-4,y-2,6,1,'#9ab4e8');}
+ // el pou
+ const pou=P(34,34,c=>{oval(c,17,24,16,9,'#57546c');R(c,1,16,32,8,'#57546c');oval(c,17,16,16,9,'#86829e');oval(c,17,16,12,6,'#07050e');for(let x=4;x<32;x+=7){R(c,x,24,1,8,'#3a3850');R(c,x+3,18+((x*3)%5),1,3,'#3a3850');}R(c,6,30,22,1,'#3a3850');R(c,4,12,5,2,'#58925a');});
+ obj(3,6,2,2,pou,["Un pou {r}fondo{/r} i {r}fosc{/r}. La pedra està {r}freda{/r} i plena de molsa.","Al fons hi brillen dos ulls {r}grocs{/r}..."],{oy:-2});
+ top.push(blinkEyes(61,111,'#ffd23a',7,230,40));
+ obj(6,8,1,1,pillar,["Una columna {r}gruixuda{/r} amb una esquerda {r}llarga{/r}."]);
+ obj(10,6,1,1,pillar,["Aquesta columna és {r}humida{/r} i {r}rugosa{/r}."]);
+ const bota=barrel('#3a2210');
+ obj(13,4,1,1,bota,["Una bóta {r}vella{/r} que fa olor de vinagre."]);
+ obj(13,5,1,1,bota,["Una bóta {r}humida{/r} amb els cercles {r}rovellats{/r}."]);
+ obj(12,4,1,1,barrel('#2a4a2a',[[5,4,'#8affb0'],[9,5,'#8affb0']]),["Dins aquesta bóta hi ha un líquid {r}verd{/r} i {r}espès{/r}. Ecs!"]);
+ const taulaMapa=P(34,24,c=>{R(c,3,12,3,11,'#4a2a18');R(c,28,12,3,11,'#4a2a18');R(c,1,8,32,6,'#7a4a2a');R(c,1,8,32,2,'#9a6438');R(c,6,3,18,9,'#e8d9a8');R(c,6,3,18,1,'#f8ecc0');for(const [x,y,w,h] of[[8,5,4,3],[14,5,4,3],[20,8,3,3]]){R(c,x,y,w,1,'#7a5a3a');R(c,x,y,1,h,'#7a5a3a');R(c,x+w,y,1,h,'#7a5a3a');}R(c,10,10,8,1,'#c02a4a');R(c,27,2,2,7,'#f4ecd8');R(c,26,8,4,2,'#d9b24a');R(c,27,0,2,2,'#ffa62e');});
+ obj(10,9,2,1,taulaMapa,["Un plànol {r}antic{/r} de les masmorres.","Al fons hi ha les cel·les. A l'esquerra, el pou. A la dreta, les bótes."]);
+ lights.push([188,142,34,'255,170,60',.22,.14]);
+ const bolets=(cl)=>P(16,16,c=>{for(const [x,y,r] of[[4,9,3],[10,6,4],[13,11,2]]){R(c,x-1,y,2,15-y,'#d8d4c4');oval(c,x,y,r,r-1,cl);R(c,x-1,y-1,1,1,'#ffffff');}});
+ obj(1,4,1,1,bolets('#4ae08a'),["Uns bolets {r}petits{/r} que fan una llum {r}verda{/r}."]);
+ obj(7,11,1,1,bolets('#4ac8e0'),["Uns bolets {r}blaus{/r} i {r}brillants{/r}. No els tastis!"]);
+ lights.push([24,74,34,'80,255,150',.22,.05],[120,186,32,'80,210,255',.22,.05]);
+ const ossos=P(22,18,c=>{const bone=(x0,y0,x1,y1)=>{line(c,x0,y0,x1,y1,'#d8d2bc',2);for(const [x,y] of[[x0,y0],[x1,y1]]){R(c,x-1,y-2,2,2,'#eee8d4');R(c,x-1,y+1,2,2,'#eee8d4');R(c,x-2,y-1,2,2,'#eee8d4');}};
+  bone(3,9,19,15);bone(3,15,19,9);
+  R(c,7,0,8,1,'#f4f0e0');R(c,6,1,10,6,'#f4f0e0');R(c,5,2,12,4,'#f4f0e0');R(c,8,7,6,3,'#e4dec8');R(c,7,3,3,3,'#141020');R(c,12,3,3,3,'#141020');R(c,10,5,2,2,'#141020');for(const x of[9,11,13])R(c,x,8,1,2,'#6a6458');});
+ obj(1,10,1,1,ossos,["Un munt d'ossos {r}secs{/r}."]);
+ obj(13,10,1,1,flip(ossos),["Una calavera {r}petita{/r} et somriu."]);
+ const caiguda=P(36,20,c=>{
+  line(c,2,17,20,12,'#c8ccdc',2);R(c,19,9,2,8,'#8a6a2a');R(c,21,11,4,2,'#5a3420');
+  oval(c,9,9,6,6,'#a8acc2');R(c,4,9,11,5,'#a8acc2');R(c,5,9,9,2,'#141020');R(c,9,11,1,3,'#141020');R(c,6,4,3,2,'#eef0fa');R(c,11,1,5,3,'#c83a3a');R(c,15,3,3,3,'#c83a3a');
+  oval(c,26,11,8,6,'#9296ac');R(c,19,8,7,7,'#9296ac');R(c,20,9,11,1,'#dde0ee');R(c,26,6,1,11,'#dde0ee');R(c,23,13,3,2,'#9a5a2a');R(c,29,9,2,2,'#9a5a2a');R(c,7,13,3,1,'#9a5a2a');
+  R(c,31,15,4,4,'#a8acc2');for(let x=31;x<35;x+=2)R(c,x,18,1,2,'#a8acc2');});
+ obj(5,10,2,1,caiguda,["Una armadura {r}rovellada{/r} i {r}rompuda{/r}, estesa a terra."]);
+ // rata i gotes
+ under.push((c,cx,cy,t)=>{const u=(t+200)%700;if(u>240)return;const x=Math.round(16+u*.86-cx),y=Math.round(134+Math.sin(u/11)*3-cy);c.fillStyle='#8a8298';c.fillRect(x-4,y,8,4);c.fillRect(x+4,y+1,3,3);c.fillStyle='#e8a0b0';c.fillRect(x-9,y+2,5,1);c.fillRect(x+5,y,1,1);});
+ over.push((c,cx,cy,t)=>{for(const [x,o,y1] of[[84,0,108],[182,80,166],[56,150,186]]){const u=(t+o)%220;if(u<60){c.fillStyle='#bcd8ff';c.fillRect(Math.round(x-cx),Math.round(48+(y1-48)*(u/60)*(u/60)-cy),1,3);}else if(u<72){c.strokeStyle='rgba(188,216,255,.8)';c.beginPath();c.ellipse(x-cx,y1-cy,(u-58)*.6,(u-58)*.25,0,0,Math.PI*2);c.stroke();}}});
+ over.push(bats(2,34,4));
+}});
+
+/* ----- 4. BANQUET FANTASMA ----- */
+room('d_banquet',{title:'BANQUET FANTASMA',w:16,h:13,wr:3,mats:[2],to:'d_dungeon',exit:[[12,3]],amb:'rgba(18,6,28,.34)',frame:['#43261e','#8a5a3a','#26130e'],mat:'#5a2a6a',
+floor:(g,W,H,fy)=>{const r=mulberry(85),c=['#56362a','#5f3b2d','#4e3126'];for(let y=fy;y<H;y+=12)for(let x=((y/12)%3)*-21;x<W;x+=48){const v=c[r()*3|0];R(g,x,y,48,12,v);R(g,x,y,48,1,shade(v,.14));R(g,x,y+11,48,1,'#2e1a14');R(g,x+47,y,1,12,'#2e1a14');R(g,x+3,y+5,1,1,'#2e1a14');R(g,x+43,y+5,1,1,'#2e1a14');}},
+wall:(g,W,fy)=>{R(g,0,0,W,fy,'#4a2a20');for(let x=0;x<W;x+=20){R(g,x,0,1,fy,'#2a140e');R(g,x+4,6,12,32,'#57332a');R(g,x+4,6,12,1,'#7a4a36');R(g,x+4,37,12,1,'#2a140e');}R(g,0,0,W,3,'#d9b24a');R(g,0,3,W,2,'#6a4a18');R(g,0,fy-5,W,5,'#341c14');R(g,0,fy-5,W,1,'#d9b24a');},
+make:a=>{const{g,W,H,obj,say,lights,under,over}=a;
+ // llar de foc
+ R(g,100,14,56,34,'#8a84a0');stoneR(g,102,18,52,30,'#8a84a0','#a8a2bc','#605a78');R(g,96,11,64,6,'#b8b2cc');R(g,96,16,64,2,'#605a78');arch(g,128,21,48,19,'#16080a');
+ for(const x of[104,150]){R(g,x,5,2,6,'#f4ecd8');R(g,x-1,10,4,1,'#d9b24a');under.push((c,cx,cy,t)=>flame(c,x+1-cx,4-cy,(t>>3)+x));}
+ R(g,124,3,8,1,'#f4f0e0');R(g,123,4,10,5,'#f4f0e0');R(g,125,9,6,2,'#e4dec8');R(g,125,5,2,2,'#141020');R(g,129,5,2,2,'#141020');R(g,127,7,2,1,'#141020');for(const x of[126,128,130])R(g,x,10,1,1,'#6a6458');
+ under.push((c,cx,cy,t)=>{const fl=(x,y,w,h,col)=>{for(let j=0;j<h;j++){const f=j/h,ww=Math.max(1,Math.round(w*(1-f*f))),sway=Math.round(Math.sin(t/6+x+j/3)*f*2);R(c,Math.round(x-ww/2+sway-cx),y-j-cy,ww,1,col);}};
+  for(const [x,w,h,k] of[[117,9,13,0],[126,12,19,2],[136,11,16,4],[143,7,10,1]]){const H=h+Math.round(Math.sin(t/5+k*2)*3);fl(x,43,w,H,'#d8461a');fl(x,43,w-3,Math.round(H*.72),'#ff9a2e');fl(x,43,Math.max(2,w-7),Math.round(H*.4),'#ffe680');}
+  for(let i=0;i<5;i++){const u=(t*.7+i*23)%34;c.fillStyle='#ffc04a';c.fillRect(Math.round(112+i*8+Math.sin(u/5+i)*3-cx),Math.round(38-u*.5-cy),1,1);}
+  line(c,112-cx,45-cy,142-cx,40-cy,'#4a2a18',3);line(c,114-cx,40-cy,144-cx,45-cy,'#5a3420',3);R(c,112-cx,46-cy,32,2,'#2a1410');});
+ lights.push([128,40,70,'255,130,40',.34,.12]);
+ say(7,2,["El foc de la llar és {r}viu{/r} i {r}calent{/r}.","La llenya cruix i fa olor de fum."],2);
+ // finestres amb lluna i porta de sortida
+ for(const [x,m] of[[46,1],[176,0]]){arch(g,x+9,5,36,11,'#d9b24a');nightWin(g,x,9,18,26,'#8a5a34',m);curtains(g,x,8,18,30,'#8a1830','#5a0e20');lights.push([x+9,22,28,'130,150,255',.16,0]);}
+ doorWood(g,216,14,48,8);R(g,212,2,9,8,'#d9b24a');R(g,214,4,5,4,'#3a2a14');warp(a,13,2,'d_castle',11,3,0);
+ web(g,0,4);web(g,W-16,4,1);
+ // catifa davall la taula
+ rug(g,44,86,168,62,'#4a1f5a','#63307a','#d9b24a');
+ // cadires de darrere
+ const cad=chair('#7a1c32','#a83450');
+ for(const x of[5,7,9])obj(x,5,1,1,cad,["Una cadira {r}alta{/r} amb el coixí {r}vermell{/r}. Qualcú hi seu?"]);
+ // la taula
+ const taula=FR(4,130,56,(c,k)=>{
+  R(c,1,20,128,20,'#ece6f6');R(c,1,20,128,2,'#ffffff');R(c,1,38,128,14,'#d4cae6');for(let x=4;x<128;x+=12){R(c,x,40,1,12,'#b4a8cc');disc(c,x+6,52,5,3,'#d4cae6');}R(c,1,28,128,5,'#6a2a7a');R(c,1,28,128,1,'#9a4aaa');for(let x=8;x<128;x+=16)R(c,x,30,4,1,'#d9b24a');
+  for(const x of[22,108]){R(c,x,12,2,16,'#d9b24a');R(c,x-7,14,16,2,'#d9b24a');R(c,x-5,27,12,3,'#8a6a24');for(const d of[-7,0,7]){R(c,x+d,6,2,8,'#f4ecd8');flame(c,x+d+1,5,k+d+x);}}
+  const wob=k%2?1:0;oval(c,10,28,8,3,'#c9c5d8');R(c,5+wob,16,10,11,'#5ac86a');oval(c,10+wob,16,5,3,'#8ae89a');R(c,7+wob,19,2,6,'#c8ffd0');
+  oval(c,38,28,10,4,'#c9c5d8');oval(c,38,24,9,6,'#e8761e');R(c,29,21,18,3,'#ffb04a');oval(c,38,21,8,2,'#ffd27a');R(c,37,12,3,7,'#4a7a2a');
+  for(const [x,y] of[[51,30],[55,30],[59,30],[53,33],[57,33],[55,36]]){disc(c,x,y,2,2,'#5a2a7a');R(c,x-1,y-1,1,1,'#c8a0e8');}
+  oval(c,68,30,13,4,'#c9c5d8');oval(c,68,23,11,7,'#b86a28');oval(c,66,21,7,4,'#d8883a');for(const s of[-1,1]){line(c,68+s*7,24,68+s*13,16,'#a85a20',3);disc(c,68+s*13,15,2,2,'#f4ecd8');}disc(c,71,22,3,3,'#ffffff');R(c,70+(k===3?1:0),21,2,2,'#141020');
+  oval(c,86,31,8,4,'#d8a85a');R(c,80,28,12,2,'#f0c87a');for(const x of[82,86,90])R(c,x,29,1,3,'#a87a30');
+  oval(c,96,29,9,3,'#c9c5d8');R(c,89,18,14,10,'#e890b0');R(c,89,18,14,3,'#f8f0f8');for(const x of[90,94,99])R(c,x,21,2,3,'#f8f0f8');R(c,91,12,10,7,'#f4ecd8');R(c,91,12,10,2,'#c02a4a');R(c,95,6,2,6,'#f4ecd8');flame(c,96,5,k+2);
+  for(const x of[3,46,78,118]){R(c,x,33,8,2,'#d9b24a');R(c,x+3,35,2,4,'#d9b24a');R(c,x+1,39,6,1,'#d9b24a');R(c,x+1,31,6,2,'#c02a4a');}
+  for(const x of[16,62,104]){oval(c,x+5,36,6,2,'#ffffff');oval(c,x+5,36,3,1,'#c9c5d8');R(c,x+13,33,1,6,'#b8b4c8');}
+  // fum dels plats calents
+  c.globalAlpha=.55;for(const [x,y] of[[36,9],[68,7],[41,13]])for(let j=0;j<5;j++)R(c,x+Math.round(Math.sin((k*1.6+j)*1.1)*2),y+j*2-k*.5,2,2,'#eef0ff');c.globalAlpha=1;
+ });
+ obj(4,6,8,2,taula,null,{sp:9});
+ const S=[[4,["La gelatina és {r}verda{/r}, {r}transparent{/r} i {r}tremolosa{/r}. La veus ballar!"]],
+  [5,["La sopa de carabassa fuma. És {r}taronja{/r}, {r}espessa{/r} i fa una olor {r}dolça{/r}."]],
+  [6,["El raïm és {r}negre{/r} i {r}brillant{/r}. Qualcú n'ha mossegat un gra."]],
+  [7,["El gall d'indi fa una olor {r}deliciosa{/r}...","...però té un ull {r}obert{/r} que et mira."]],
+  [8,["El gall d'indi té la pell {r}torrada{/r} i {r}cruixent{/r}."]],
+  [9,["El pa és {r}dur{/r} com una pedra. Si el toques, cruix."]],
+  [10,["El pastís és {r}dolç{/r} i {r}enganxós{/r}, amb una nata {r}freda{/r}."]],
+  [11,["Cling! Les copes dringuen soles amb un so {r}agut{/r}."]]];
+ for(const [x,m] of S){say(x,6,m);say(x,7,m);}
+ lights.push([87,100,44,'255,190,90',.2,.1],[173,100,44,'255,190,90',.2,.1]);
+ // cadires de davant (es veuen d'esquena)
+ const darrere=P(16,22,c=>{R(c,2,1,12,14,'#7a1c32');R(c,2,1,12,2,'#d9b24a');R(c,3,3,2,11,'#a83450');R(c,4,6,8,7,'#8a2a42');R(c,1,13,14,3,'#5a1426');R(c,2,16,3,6,'#4a2a18');R(c,11,16,3,6,'#4a2a18');});
+ for(const x of[6,8,10])obj(x,8,1,1,darrere,["La cadira es mou un poc... com si qualcú s'hi hagués assegut."]);
+ // copes que suren
+ const copa=P(10,14,c=>{R(c,1,1,8,5,'#e8c848');R(c,2,1,6,2,'#c02a4a');R(c,4,6,2,5,'#d9b24a');R(c,2,11,6,2,'#d9b24a');R(c,2,2,1,3,'#fff6c0');});
+ obj(6,4,1,1,copa,null,{solid:false,bob:1,z:40,oy:-4,ox:4});obj(9,4,1,1,copa,null,{solid:false,bob:1,z:40,oy:2,ox:8});
+ // el piano que toca tot sol
+ const piano=FR(8,36,40,(c,k)=>{R(c,1,4,34,34,'#1a1420');R(c,0,2,36,4,'#2a2234');R(c,3,9,30,12,'#2a2234');R(c,4,10,28,1,'#57506a');R(c,9,11,18,9,'#f4ecd8');for(let y=13;y<20;y+=2)R(c,11,y,14,1,'#8a8490');R(c,1,24,34,8,'#3a3046');R(c,3,26,30,5,'#f4ecd8');for(let x=5;x<32;x+=3)R(c,x,26,1,5,'#8a8490');for(let x=6;x<30;x+=6)R(c,x,26,2,3,'#141020');const p=[2,6,4,8,1,7,3,5][k];R(c,3+p*3,29,2,3,'#8a78c0');R(c,3+((p+4)%10)*3,29,2,3,'#8a78c0');R(c,2,34,4,6,'#1a1420');R(c,30,34,4,6,'#1a1420');});
+ obj(1,4,2,1,piano,["Un piano {r}negre{/r} que toca {r}tot sol{/r}.",()=>{fx.piano();return "La melodia és {r}lenta{/r} i una mica {r}trista{/r}.";}],{sp:9});
+ over.push((c,cx,cy,t)=>{for(let i=0;i<3;i++){const u=(t+i*47)%140;if(u>100)continue;const x=Math.round(30+i*9+Math.sin(u/12+i)*5-cx),y=Math.round(48-u*.34-cy);c.globalAlpha=1-u/100;R(c,x,y,2,7,'#ffe9a8');R(c,x-2,y+5,4,3,'#ffe9a8');R(c,x+2,y,3,2,'#ffe9a8');c.globalAlpha=1;}});
+ // rellotge
+ const rellotge=FR(8,16,40,(c,k)=>{R(c,2,2,12,38,'#5a3420');R(c,1,0,14,4,'#8a5a34');R(c,4,5,8,10,'#f4ecd8');R(c,7,6,1,5,'#141020');R(c,8,6,1,5,'#141020');R(c,4,18,8,16,'#2a1a10');const s=[0,1,2,1,0,-1,-2,-1][k];R(c,7+(s>>1),19,1,9,'#d9b24a');disc(c,8+s,29,2,2,'#ffd54a');R(c,1,36,14,4,'#3a2210');});
+ obj(14,3,1,1,rellotge,["El rellotge marca les {r}dotze{/r} en punt. Sempre les dotze...",()=>{fx.chime();return "Ding, dong, ding, dong!";}],{sp:8});
+ // tamboret amb gat, carret i gerres
+ const gatDorm=FR(8,18,20,(c,k)=>{R(c,3,13,2,7,'#5a3620');R(c,13,13,2,7,'#5a3620');oval(c,9,12,7,3,'#a82c3e');oval(c,9,8,7,4,'#1a1424');R(c,7,4,6,1,'#6a5a8a');R(c,13,5,2,1,'#6a5a8a');oval(c,4,8,3,3,'#2a2040');R(c,1,3,2,3,'#2a2040');R(c,6,3,2,3,'#2a2040');R(c,2,8,2,1,'#c8c0e0');R(c,5,8,2,1,'#c8c0e0');R(c,4,10,1,1,'#e8809a');R(c,12,10+(k>>2),5,2,'#2a2040');});
+ obj(14,5,1,1,gatDorm,["Un gat {r}negre{/r} dorm damunt un coixí {r}vermell{/r}. Ronc, ronc...",()=>{fx.meow();return "Mrrrau... Està molt {r}tranquil{/r}.";}],{sp:20});
+ const carret=FR(4,22,30,(c,k)=>{R(c,1,18,20,4,'#8a5a34');R(c,3,22,2,6,'#5a3420');R(c,17,22,2,6,'#5a3420');disc(c,4,27,2,2,'#2a1a10');disc(c,18,27,2,2,'#2a1a10');oval(c,11,13,8,6,'#2a2634');R(c,3,7,16,3,'#4a465a');oval(c,11,8,7,2,'#8a3ad0');for(const [x,o] of[[7,0],[11,1],[14,2]]){const h=(k+o)%4;disc(c,x,6-h,1,1,'#c88aff');}});
+ obj(13,9,1,1,carret,["Una olla {r}bullent{/r} plena d'un brou {r}morat{/r}. Fa una olor {r}forta{/r}!",()=>{fx.bubble();return "Blup, blup... Millor no demanar què hi ha.";}],{sp:8});
+ const gerres=P(18,30,c=>{R(c,1,4,16,26,'#5a3420');for(const y of[12,21,29])R(c,1,y,16,2,'#8a5a34');for(const [x,y] of[[3,5],[10,5],[3,14],[10,14]]){R(c,x,y+1,5,6,'#c02a4a');R(c,x+1,y,3,2,'#e8dcc0');R(c,x+1,y+2,1,4,'#ff7a8a');}});
+ obj(1,8,1,1,gerres,["Gerres plenes de suc de {r}tomàquet{/r}. O això esperam..."]);
+ obj(1,11,1,1,standC('#ff9a2e','#fff3b0'),["Un canelobre {r}brillant{/r}."],{sp:9});
+ obj(14,11,1,1,standC('#ff9a2e','#fff3b0'),["Un canelobre {r}pesat{/r} de metall."],{sp:9});
+ lights.push([24,170,36,'255,170,60',.22,.1],[232,170,36,'255,170,60',.22,.1]);
+}});
+
+/* ----- 5. SALÓ DEL TRON ----- */
+room('d_throne',{title:'SALÓ DEL TRON',w:15,h:14,wr:4,mats:[7],to:'d_castle',exit:[[6,3]],amb:'rgba(16,2,30,.42)',frame:['#2e2040','#6a4a8a','#1a1028'],mat:'#8a1030',
+floor:(g,W,H,fy)=>{const r=mulberry(86);for(let y=fy;y<H;y+=16)for(let x=0;x<W;x+=16){const c=((x+y)/16)%2?'#2e2840':'#453c5c';R(g,x,y,16,16,c);R(g,x,y,16,1,shade(c,.14));for(let i=0;i<2;i++){const a=x+1+(r()*10|0),b=y+2+(r()*10|0);line(g,a,b,a+3+(r()*3|0),b+2,shade(c,.2));}}},
+wall:(g,W,fy)=>{stoneR(g,0,0,W,fy,'#3e2c58','#54407a','#241838');R(g,0,0,W,3,'#d9b24a');R(g,0,3,W,2,'#5a3a10');R(g,0,fy-5,W,5,'#241838');R(g,0,fy-5,W,1,'#d9b24a');},
+make:a=>{const{g,W,H,obj,say,block,lights,under,over,top}=a;
+ // vitrall central amb la lluna plena
+ arch(g,120,6,58,22,'#d9b24a');arch(g,120,8,56,20,'#1a1230');arch(g,120,9,55,19,'#24306a');R(g,101,34,38,21,'#2c3c80');
+ disc(g,126,24,10,10,'#fff0b0');disc(g,123,21,2,2,'#e8d690');disc(g,129,28,1,1,'#e8d690');bat(g,108,22,'#0c0818');bat(g,112,34,'#0c0818');
+ for(const [x,h] of[[103,10],[109,18],[115,8],[129,15],[135,9]]){R(g,x,55-h,5,h,'#120c24');R(g,x,53-h,1,2,'#120c24');R(g,x+2,51-h,1,4,'#120c24');R(g,x+4,53-h,1,2,'#120c24');R(g,x+2,57-h,1,2,'#ffcf5c');}
+ R(g,120,9,1,46,'#d9b24a');R(g,101,32,38,1,'#d9b24a');R(g,101,45,38,1,'#d9b24a');
+ // vitralls laterals
+ for(const x of[48,192]){arch(g,x,10,56,13,'#d9b24a');arch(g,x,12,54,11,'#1a1230');for(let y=13;y<53;y++)for(let dx=-10;dx<10;dx++){if(y<23&&Math.hypot(dx+.5,23-y)>10)continue;const d=(((dx+y+400)/6|0)+((y-dx+400)/6|0))%3;R(g,x+dx,y,1,1,['#a81c46','#5a2a8a','#2a4aa0'][d]);}for(let y=12;y<54;y+=2){const u=(y%12);R(g,x-10+u,y,1,1,'#120c24');R(g,x+9-u,y,1,1,'#120c24');}disc(g,x,30,4,4,'#ffd54a');bat(g,x,30,'#7a1030');lights.push([x,34,34,'200,90,220',.18,0]);}
+ lights.push([120,36,56,'150,170,255',.24,0]);
+ curtains(g,88,4,64,54,'#8a1030','#540a1e');curtains(g,36,8,24,48,'#6a1040','#3a0824');curtains(g,180,8,24,48,'#6a1040','#3a0824');
+ gargHead(g,14,20);gargHead(g,226,20);torch(a,74,30,'#a86aff','#ecd8ff','170,100,255');torch(a,166,30,'#a86aff','#ecd8ff','170,100,255');
+ web(g,0,4);web(g,W-16,4,1);
+ // tarima del tron
+ R(g,64,64,112,30,'#5a3a72');R(g,64,64,112,2,'#8a62aa');R(g,66,66,108,26,'#4c3062');R(g,58,94,124,5,'#7a5a92');R(g,58,94,124,1,'#b494cc');R(g,52,99,136,5,'#62447a');R(g,52,99,136,1,'#9a7ab4');
+ // catifa
+ R(g,104,66,32,H-82,'#8a1030');R(g,107,66,26,H-82,'#a81c3e');R(g,105,66,1,H-82,'#e0b85a');R(g,134,66,1,H-82,'#e0b85a');for(let y=108;y<H-22;y+=20){bat(g,120,y+4,'#5a0820');}
+ // llum de la lluna a terra
+ g.fillStyle='rgba(150,170,255,.10)';for(let i=0;i<44;i++)g.fillRect(96+(i>>2),104+i*2,44,2);
+ // el tron (buit)
+ const tron=P(34,50,c=>{arch(c,17,0,34,13,'#d9b24a');arch(c,17,3,34,10,'#9a1434');arch(c,17,6,32,7,'#b82448');R(c,4,6,3,30,'#d9b24a');R(c,27,6,3,30,'#d9b24a');disc(c,5,5,2,2,'#ffe27a');disc(c,28,5,2,2,'#ffe27a');bat(c,17,12,'#2a0614');R(c,16,11,1,1,'#ff5a3a');R(c,18,11,1,1,'#ff5a3a');for(const y of[20,26])for(const x of[12,17,22])R(c,x,y,1,1,'#ffd54a');
+  R(c,1,30,6,14,'#8a6a1e');R(c,27,30,6,14,'#8a6a1e');R(c,1,29,8,3,'#d9b24a');R(c,25,29,8,3,'#d9b24a');for(const x of[2,28]){R(c,x,26,4,3,'#e8e4d4');R(c,x+1,27,1,1,'#141020');R(c,x+3,27,1,1,'#141020');}
+  R(c,6,33,22,8,'#c02a4a');R(c,6,33,22,2,'#e8506a');R(c,6,41,22,4,'#d9b24a');R(c,7,45,4,5,'#6a4a18');R(c,23,45,4,5,'#6a4a18');});
+ obj(7,4,1,1,tron,["El tron és {r}alt{/r}, {r}vermell{/r} i {r}daurat{/r}.","Ara està {r}buit{/r}... però el coixí és {r}fred{/r} com el gel."]);
+ for(const x of[6,8]){a.T[4][x]='B';say(x,4,["Un braç del tron amb una calavera {r}petita{/r}."]);}
+ const brasa=FR(4,18,32,(c,k)=>{R(c,8,16,2,12,'#4a465a');R(c,4,28,10,3,'#2a2634');R(c,2,12,14,5,'#6a6684');R(c,2,12,14,1,'#a8a4c0');for(const [d,o] of[[5,0],[9,1],[13,2]])flame(c,d,11,k+o,'#8a3aff','#e8d0ff');flame(c,9,7,k+3,'#a86aff','#f4e8ff');});
+ obj(4,5,1,1,brasa,["Un braser amb foc {r}morat{/r}. Curiós: fa {r}fred{/r}!"],{sp:8});
+ obj(10,5,1,1,brasa,["Les flames {r}violetes{/r} ballen sense fer renou."],{sp:8});
+ lights.push([72,84,48,'170,100,255',.3,.12],[168,84,48,'170,100,255',.3,.12]);
+ // taüt dret i mirall
+ const taut=P(20,44,c=>{for(let y=1;y<43;y++){const hw=y<13?Math.round(5+(y-1)*.4):Math.round(10-(y-13)*.13);R(c,10-hw,y,hw*2,1,'#3a2030');R(c,10-hw+2,y,Math.max(0,hw*2-4),1,'#171020');}R(c,9,6,2,32,'#4a2a40');bat(c,10,14,'#d9b24a');R(c,4,24,2,2,'#d9b24a');R(c,14,24,2,2,'#d9b24a');});
+ obj(1,4,1,1,taut,["Un taüt {r}negre{/r} dret contra la paret. La tapa està {r}tancada{/r}.","Millor no tocar-lo!"]);
+ const mirall=FR(8,24,46,(c,k)=>{arch(c,12,0,42,12,'#d9b24a');arch(c,12,2,40,10,'#8a6a1e');arch(c,12,3,39,9,'#9ab0d8');R(c,4,26,16,13,'#7a8ab8');R(c,6,18,3,20,'#8a98c4');R(c,16,18,3,20,'#8a98c4');R(c,5,16,5,2,'#8a98c4');R(c,15,16,5,2,'#8a98c4');for(let i=0;i<9;i++)R(c,5+k+i*.4,30-i*2,2,2,'rgba(255,255,255,.55)');R(c,8,41,8,3,'#d9b24a');R(c,5,43,4,3,'#8a6a1e');R(c,15,43,4,3,'#8a6a1e');});
+ obj(13,4,1,1,mirall,["Un mirall {r}enorme{/r} amb un marc {r}daurat{/r}.","Diuen que el senyor del castell no s'hi veu mai reflectit..."],{sp:14});
+ // columnes i canelobres
+ for(const [x,y] of[[3,7],[11,7],[3,11],[11,11]]){obj(x,y,1,1,pillar,["Una columna {r}alta{/r} i {r}freda{/r} de marbre {r}fosc{/r}."]);}
+ for(const x of[5,9]){obj(x,9,1,1,standC('#ff5a5a','#ffe0c0','#c02a4a'),["Les espelmes són {r}vermelles{/r} i fan una olor {r}estranya{/r}."],{sp:9});lights.push([x*16+8,136,34,'255,90,90',.22,.1]);}
+ const tauleta=P(18,26,c=>{R(c,3,14,12,3,'#8a5a34');R(c,7,17,4,8,'#5a3420');R(c,4,24,10,2,'#3a2210');R(c,2,12,14,3,'#e8dcf0');R(c,5,2,8,6,'#e8e4f4');R(c,6,3,6,4,'#c02a4a');R(c,8,8,2,3,'#c9c5d8');R(c,6,11,6,1,'#c9c5d8');R(c,6,3,1,3,'#ff9aaa');});
+ obj(13,9,1,1,tauleta,["Una copa plena d'un líquid {r}vermell{/r} i {r}espès{/r}.","És suc de {r}tomàquet{/r}. Segur...?"]);
+ obj(1,9,1,1,vase,["Unes roses {r}negres{/r} i {r}marcides{/r}."]);
+ obj(1,12,1,1,pumpkin,["Una carabassa {r}rodona{/r} amb ullals de vampir."],{sp:12});
+ obj(13,12,1,1,pumpkin,["Una altra carabassa {r}somrient{/r}."],{sp:12});
+ lights.push([24,200,34,'255,160,40',.22,.12],[216,200,34,'255,160,40',.22,.12]);
+ over.push(bats(4,38,8));
+ over.push((c,cx,cy,t)=>{for(let i=0;i<14;i++){const x=20+((i*67)%200)+Math.sin(t/60+i)*8,y=200-((i*31+t*.18)%130);c.fillStyle='rgba(190,130,255,.35)';c.fillRect(Math.round(x-cx),Math.round(y-cy),1,1);}});
+}});
+}
+/* ===== FI CASTELL ===== */
 return M;
 }
 /* ===== FI INTERIORS ===== */
