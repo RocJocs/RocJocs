@@ -7734,9 +7734,9 @@ function exitEvent(){
 /* ===== DESCRIPTEAM ===== */
 /* Els vuit membres (un dins cada edifici), l'escena de na Nora a la porta del castell i l'objectiu amb la llista.
    La teoria i els exercicis són al bloc DESCRIPCIÓ; un membre compta quan se n'han passat els exercicis.
-   De moment la porta del gimnàs és tancada: amb DT_OBERT=true s'obrirà quan na Nora hagi explicat
-   la missió i s'hagin superat els vuit. */
-const DT_OBERT=false;
+   La porta del gimnàs s'obre quan na Nora ha explicat la missió i s'han superat els vuit
+   (amb DT_OBERT=false quedaria tancada). */
+const DT_OBERT=true;
 /* mapa, nom de l'edifici, on seu, aspecte i la frase amb què et rep */
 const DT=[['d_church','Església',7,5,'tdf','Xxxt... parla fluixet! Som del DescripTeam.'],
  ['d_lib','Biblioteca',8,7,'tdm','Entre tants de llibres hi ha moltes descripcions!'],
@@ -9704,6 +9704,7 @@ const dCount=()=>QDESC.filter(f=>qHas(f.id)).length;
 /* el que diu un membre del DescripTeam abans dels exercicis */
 function dLines(id,intro){return ()=>{const g=state.got;
  if((g.taught||{})[id])return ['Ja t\'he explicat el que sabia, '+state.name+'. Repassa-ho al teu QUADERN!'];
+ if(!g.detNora)return [intro,'Encara no te puc explicar res...','Abans ha de xerrar amb tu na {r}Nora{/r}. Passa pel {r}gimnàs{/r}, al castell!'];
  const f=QDESC.find(x=>!qHas(x.id));return f?[intro,'Deixa\'m que t\'expliqui una cosa sobre la descripció.'].concat(f.says):[intro];};}
 /* ===== FI DESCRIPCIÓ ===== */
 function exFeedback(v,t){
@@ -9751,6 +9752,7 @@ function teachExercise(n){
   },n.name);
   return;
  }
+ if(n.dt&&!g.detNora)return;
  const f=qList(n).find(x=>!qHas(x.id));if(!f)return;const need=4;
  wOpen(n.name,['Ara cinc exercicis, a veure si ho has entès!'],()=>{
   runExercise(n,f,(ok,tot)=>{
