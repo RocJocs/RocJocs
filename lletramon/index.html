@@ -3678,6 +3678,72 @@ const captain=(d,f)=>{
 };
 C.capi=(d,f)=>captain(d,f);
 
+/* ---- la filla del vampir (recepcionista del castell): coll alt com son pare, cabells llisos i llaç vermell ---- */
+const filla=(d,f)=>{
+ const K=tones('#1d1526'),H=tones('#241a33'),V=tones('#8c1433'),S=tones('#e8e2f2');
+ const lin='#b0202c',linD='#6e1020',bl='#f4f2fa',blD='#c9c5dd',ull='#d61f2c',llavi='#8a1030',mitja='#2a2032',sab='#b0202c';
+ const files=(l,c)=>l.forEach(([y,a,b])=>R(a,y,b-a+1,1,c));
+ const peus=()=>legsFB(f,(x,l,left)=>{const X=left?6:10;R(X,21,2,2-l,mitja);shoes(X,22-l,sab,left);});
+ /* faldilla de campana amb la vora de puntes */
+ const faldilla=()=>{files([[17,5,12],[18,4,13],[19,3,14],[20,3,14]],V.b);R(4,19,1,2,V.l);R(3,20,1,1,V.l);for(const x of[6,9,12])R(x,18,1,3,V.d);files([[21,3,14]],K.b);for(let x=3;x<15;x+=2)P(x,21,V.b);};
+ const llac=(x,y)=>{R(x,y,2,3,lin);R(x+3,y,2,3,lin);R(x+2,y+1,1,1,linD);P(x,y,'#e8434d');P(x+3,y,'#e8434d');P(x+1,y+1,'#e8434d');};
+ /* coll alt de capa, vist de davant */
+ const coll=()=>{const ala=()=>{P(-1,7,K.b);R(-1,8,2,1,K.b);R(-1,9,1,4,K.b);R(0,9,1,4,lin);R(1,10,1,4,lin);R(2,12,1,2,lin);R(0,13,1,1,K.b);P(0,10,'#e8434d');};
+  ala();g.save();g.translate(18,0);g.scale(-1,1);ala();g.restore();};
+
+ if(d===2){
+  const v=f?1:0;
+  const c=[[13,9,12],[14,9,13],[15,9,13],[16,9,14],[17,9,14],[18,9,15],[19,10,15],[20,10,15+v],[21,11,16+v]];
+  files(c,K.b);for(const [y,a,b] of c)if(y>14)R(a,y,2,1,lin);for(const [y,a,b] of c)if(y>15)P(b-1,y,K.l);
+  const l=f===1?[[5,0],[10,1]]:f===2?[[6,1],[9,0]]:[[7,0],[8,0]];
+  l.forEach(([x,u])=>{R(x+1,21,2,2-u,mitja);shoes(x,22-u,sab,true);});
+  files([[17,6,11],[18,5,12],[19,4,12],[20,4,13]],V.b);R(8,18,1,3,V.d);R(11,18,1,3,V.d);files([[21,4,13]],K.b);for(let x=4;x<14;x+=2)P(x,21,V.b);
+  R(6,13,6,4,K.b);R(11,14,1,3,K.d);R(6,13,2,2,bl);P(6,15,'#ff4a55');
+  sideArm(K.b,S.b,f,bl);
+  /* coll alt darrere el cap */
+  R(11,9,3,4,K.b);R(12,7,3,3,K.b);R(14,6,1,2,K.b);R(11,10,1,3,lin);R(12,9,1,2,lin);
+  sideHead(S.b);sideFace({iris:ull,mouth:llavi,lash:true,blush:false,brow:H.b});P(3,11,'#ffffff');
+  sideHair({style:'long',skin:S.b},H);
+  R(10,11,4,5,H.b);R(11,16,3,2,H.b);P(13,18,H.b);P(11,18,H.d);R(13,11,1,6,H.d);for(const [x,y] of[[12,5],[13,7],[12,12],[12,13]])P(x,y,H.l);
+  R(3,4,5,2,H.b);P(3,6,H.b);P(5,6,H.b);
+  P(15,7,K.b);R(14,8,2,1,K.b);R(13,9,2,1,lin);P(15,9,K.b);R(12,10,2,2,lin);R(14,10,1,4,K.b);R(11,12,3,2,lin);
+  llac(10,0);
+  return;}
+
+ if(d===1){
+  peus();faldilla();
+  const c=[[12,4,13],[13,4,13],[14,3,14],[15,3,14],[16,2,15],[17,2,15],[18,2,15],[19,2,15],[20,1,16],[21,1,16]];
+  files(c,K.b);for(const x of[5,12])R(x,15,1,7,K.l);R(8,16,2,6,K.d);R(1,21,16,1,linD);P(0,21,lin);P(17,21,lin);
+  M(["#................#","##..............##",".##............##.","..###........###..","...############..."],9,tones(lin));
+  spans(HEAD.filter(h=>h[0]<12),H.b);R(2,6,14,7,H.b);R(3,13,12,3,H.b);R(4,16,10,2,H.b);for(const x of[4,7,10,13])P(x,18,H.b);
+  for(const [x,y,h] of[[5,7,9],[8,9,8],[11,6,9],[13,8,7]])R(x,y,1,h,H.d);for(const [x,y,h] of[[4,4,5],[7,10,4],[10,8,4]])R(x,y,1,h,H.l);
+  M([".#..............#.","..#............#..","...##........##..."],9,K);
+  llac(6,0);
+  return;}
+
+ /* --- de front --- */
+ const c=[[13,3,14],[14,3,14],[15,2,15],[16,2,15],[17,1,16],[18,1,16],[19,1,16],[20,0,17],[21,0,17]];
+ files(c,K.b);for(const [y,a,b] of c){R(a+1,y,2,1,lin);R(b-2,y,2,1,lin);}R(2,15,1,7,linD);R(15,15,1,7,linD);
+ /* cabells llisos per darrere */
+ R(2,7,3,11,H.b);R(13,7,3,11,H.b);R(3,18,2,1,H.b);R(13,18,2,1,H.b);R(3,9,1,8,H.l);R(14,9,1,8,H.d);
+ coll();
+ peus();faldilla();
+ /* cosset negre amb coll blanc i una pedra vermella */
+ R(5,13,8,4,K.b);R(5,14,1,3,K.d);R(12,14,1,3,K.d);R(6,13,6,1,bl);P(7,14,bl);P(10,14,bl);R(8,14,2,1,'#ff4a55');P(8,14,'#ffb0b6');
+ for(const y of[15,16]){P(7,y,lin);P(10,y,lin);}R(5,17,8,1,linD);
+ /* mànigues de fanal i mans */
+ const a=f===2?1:0,b=f===1?1:0;
+ R(3,13+a,3,2,K.b);R(12,13+b,3,2,K.b);P(3,13+a,K.l);R(3,15+a,2,2,K.b);R(13,15+b,2,2,K.d);R(3,16+a,2,1,bl);R(13,16+b,2,1,blD);R(3,17+a,2,2,S.b);R(13,17+b,2,2,S.d);
+ /* cara */
+ headSkin(S.b);face({iris:ull,mouth:null,lash:true,blush:false});blush(3,10);blush(13,10);
+ R(8,10,2,1,llavi);P(8,11,'#ffffff');
+ /* serrell recte, metxes i llaç */
+ M(["......######......","....##########....","...##++++######...","..##++##########..","..#+############..","..##############..","..##.##.##.##.##.."],0,H);
+ R(2,7,2,6,H.b);R(14,7,2,6,H.d);P(3,13,H.b);P(14,13,H.d);
+ llac(11,0);
+};
+C.filla=(d,f)=>filla(d,f);
+
 /* ---- silueta provisional: el personatge encara per dissenyar ---- */
 C.nobody=(d,f)=>{const k='#2e2450';
  person({skin:k,hair:k,top:k,pants:k,shoes:'#1c1532',style:'short',collar:null,blush:false,mouth:null,iris:k},d===2?0:d,f);
@@ -4113,7 +4179,7 @@ const HWP={
  spider:{skin:'#e8d0e0',hair:'#8a2a8a',top:'#2a1a3a',skirt:'#1a1026',pants:'#1a1026',shoes:'#15101a',pony:true,lash:true}
 };
 for(const k in HWP)PALS['h_'+k]=Object.assign({cos:k},HWP[k]);
-for(const k of['tdm','tdf','capi','nobody'])PALS[k]={cos:k};
+for(const k of['tdm','tdf','capi','filla','nobody'])PALS[k]={cos:k};
 const sheet=k=>SHEETS[k]||(SHEETS[k]=HD.sheet(k,PALS[k]));
 
 const W={on:false,tick:0,held:[],p:null,cam:[0,0],lock:0,cool:0,bump:0};
@@ -6463,6 +6529,19 @@ make:a=>{const{g,W,H,obj,say,block,lights,under,over,top}=a;
 {const obres=()=>['Diàleg en construcció. Torna prest!'];
  [['d_gallery',8,5,'tdf','GUARDIANA'],['d_dungeon',8,5,'tdm','GUARDIÀ'],['d_banquet',12,6,'capi','CAPITANA']].forEach(([m,x,y,pal,name])=>{
   M[m].npcs.push({id:'clau_'+m.slice(2),name,tx:x,ty:y,dir:0,dir0:0,pal,wander:0,lines:obres});fixNpcs(M[m].npcs);});}
+/* la recepcionista és la filla del vampir. La porta del tron no s'obre sense les tres claus */
+{const claus=()=>['gallery','dungeon','banquet'].every(k=>(state.got||{})['clau_'+k]);
+ M.d_castle.npcs.push({id:'filla',name:'FILLA DEL VAMPIR',tx:8,ty:8,dir:0,dir0:0,pal:'filla',wander:0,lines:()=>claus()?
+  ['Les {r}tres claus{/r}! No m\'ho puc creure...','Idò endavant: el meu pare t\'espera al {r}saló del tron{/r}.']:
+  ['Bona nit i '+(state.char===1?'benvinguda':'benvingut')+' al {r}castell{/r}, '+state.name+'.',
+   'Jo som la filla del {r}vampir{/r}, i duc la recepció.',
+   'El meu pare és el {r}líder{/r} del gimnàs. T\'espera al {r}saló del tron{/r}...',
+   '...però la porta té {r}tres panys{/r}. Per passar necessites les {r}tres claus{/r}.',
+   'Les tenen els {r}tres guardians{/r}: la guardiana de la {r}galeria{/r}, el guardià de les {r}masmorres{/r} i la capitana del {r}banquet{/r}.',
+   'Comença per la porta de l\'{r}esquerra{/r}. Molta sort... la necessitaràs!']});
+ fixNpcs(M.d_castle.npcs);
+ for(const k of['6,2','7,2']){const w=M.d_castle.warps[k];Object.assign(w,{who:'',bk:[0,1,0],msg:()=>['La porta té {r}tres panys{/r}.','Necessites les claus dels {r}tres guardians{/r}.']});
+  Object.defineProperty(w,'need',{configurable:true,get:()=>claus()?'':'tresClaus'});}}
 /* ===== FI CASTELL ===== */
 return M;
 }
