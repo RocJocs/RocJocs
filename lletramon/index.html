@@ -3007,6 +3007,33 @@ function mkIronGate(){
  R(g,13,16,6,7,'#d9b24a');R(g,14,17,4,5,'#a8832c');R(g,15,19,2,2,'#2a2535');R(g,14,13,4,4,'#d9b24a');R(g,15,14,2,3,'#2a2535');
  outline(c,'#0e0b14');return c;
 }
+function mkNorthGate(){
+ const c=cv(64,48),g=c.getContext('2d');
+ const inner=x=>14+Math.round(11*(1-Math.sqrt(Math.max(0,1-((x+.5-32)/19)**2))));
+ /* penombra davall l'arc */
+ for(let x=14;x<50;x++)R(g,x,inner(x),1,47-inner(x),'rgba(12,6,28,.34)');
+ /* reixa */
+ for(let x=17;x<48;x+=5){const t=inner(x);R(g,x,t,2,46-t,'#2a2535');R(g,x,t,1,46-t,'#5d5675');}
+ for(const y of[27,41]){R(g,14,y,36,2,'#2a2535');R(g,14,y,36,1,'#5d5675');}
+ lnR(g,31,26,31,45,2,'#15101f');
+ /* arc: dovelles */
+ for(let x=11;x<53;x++){const b=inner(x),t=b-8;R(g,x,t,1,8,((x/6)|0)%2?'#6a6283':'#574f6b');R(g,x,t,1,1,'#8a82a0');R(g,x,b-1,1,1,'#3a3449');if(x%6===0)R(g,x,t+1,1,6,'#3a3449');}
+ R(g,28,3,8,13,'#8a82a0');R(g,29,4,6,11,'#7d759a');R(g,30,6,4,6,'#ffe9a0');R(g,32,6,2,5,'#7d759a');R(g,31,5,2,1,'#ffe9a0');R(g,31,12,2,1,'#ffe9a0');
+ /* pilars */
+ for(const x of[1,49]){R(g,x,13,14,34,'#574f6b');for(let y=18;y<44;y+=6){R(g,x,y,14,1,'#3a3449');R(g,x+((y/6|0)%2?5:9),y+1,1,5,'#3a3449');}
+  R(g,x,13,2,34,'#6f6788');R(g,x+12,13,2,34,'#46405a');R(g,x-1,10,16,4,'#8a82a0');R(g,x-1,13,16,1,'#3a3449');R(g,x-1,43,16,4,'#3a3449');R(g,x-1,43,16,1,'#6f6788');
+  R(g,x+3,21,8,9,'#2a2236');R(g,x+5,23,4,6,'#ffcf5c');R(g,x+6,22,2,1,'#ffcf5c');R(g,x+6,23,1,6,'#a8702a');}
+ /* cadena i cadenat */
+ lnR(g,22,31,30,36,2,'#b8b4c8');lnR(g,42,31,34,36,2,'#b8b4c8');
+ R(g,28,34,8,8,'#d9b24a');R(g,28,34,8,2,'#f2d070');R(g,28,40,8,2,'#a8832c');R(g,29,30,2,4,'#c9c5dc');R(g,33,30,2,4,'#c9c5dc');R(g,29,29,6,2,'#c9c5dc');R(g,31,36,2,3,'#2a2535');
+ /* cartell */
+ R(g,18,17,28,11,'#6a4a30');R(g,19,18,26,9,'#c98f4a');R(g,19,18,26,1,'#e2ac66');pixText(g,(64-pixW('TANCAT'))>>1,20,'TANCAT','#3a1e0c');
+ R(g,19,18,1,1,'#3a2410');R(g,44,18,1,1,'#3a2410');
+ outline(c,'#15101f');
+ /* carabasses damunt els pilars */
+ const pk=mkPumpkin(14,5.5,4.5,true);g.drawImage(pk,1,-1);g.drawImage(pk,49,-1);
+ return c;
+}
 function mkPumpkin(S,rx,ry,face){
  const c=cv(S,S),g=c.getContext('2d'),cx=(S-1)/2,cy=S-2-ry;
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const dx=(x-cx)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy<=1){let col='#f08a20';if(dx<-.35)col='#f7a63c';else if(dx>.45)col='#c3641a';const rib=Math.abs(Math.abs(dx)-.45*Math.sqrt(Math.max(0,1-dy*dy)))<.6/rx;if(rib)col='#c3641a';R(g,x,y,1,1,col);}}
@@ -4271,7 +4298,7 @@ function wAssets(){
    pixText(g,(W-pixW('GIMNÀS',2))>>1,rh+7,'GIMNÀS','#ffffff',2);
    R(g,44,rh+19,40,10,'#3a2f3f');R(g,45,rh+20,38,8,'#f6f8ff');pixText(g,(W-pixW('LLETRAMON'))>>1,rh+22,'LLETRAMON','#1d3a7a');
   }});
- A.detCastle=mkCastle();A.detMansion=mkMansion();A.detChurch=mkChurch();A.detWitch=mkWitchHut();A.detMill=mkWindmill();A.detInn=mkInn();A.detShop=mkShop();A.detClock=mkClock();A.detLib=mkLibrary();A.detCrook=mkCrooked();A.detAlch=mkAlch();A.detCrypt=mkCrypt();A.well=mkWell();A.openGate=mkOpenGate();A.pumpXL=mkPumpkin(32,14.5,12,true);A.pumpXL2=mkPumpkin(32,13,11,false);A.pumpS=mkPumpkin(16,4.6,3.8,false);A.pumpS2=mkPumpkin(16,5,4.2,true);A.acid=[mkAcid(0),mkAcid(1)];A.ironGate=mkIronGate();A.garg=mkGargoyle();A.ghost=[mkGhost(0),mkGhost(1)];A.web=mkWeb();
+ A.detCastle=mkCastle();A.detMansion=mkMansion();A.detChurch=mkChurch();A.detWitch=mkWitchHut();A.detMill=mkWindmill();A.detInn=mkInn();A.detShop=mkShop();A.detClock=mkClock();A.detLib=mkLibrary();A.detCrook=mkCrooked();A.detAlch=mkAlch();A.detCrypt=mkCrypt();A.well=mkWell();A.openGate=mkOpenGate();A.pumpXL=mkPumpkin(32,14.5,12,true);A.pumpXL2=mkPumpkin(32,13,11,false);A.pumpS=mkPumpkin(16,4.6,3.8,false);A.pumpS2=mkPumpkin(16,5,4.2,true);A.acid=[mkAcid(0),mkAcid(1)];A.ironGate=mkIronGate();A.northGate=mkNorthGate();A.garg=mkGargoyle();A.ghost=[mkGhost(0),mkGhost(1)];A.web=mkWeb();
  const hx=(roof,roofL,roofD,wall,wallD)=>mkBuilding(5,4,{roof,roofL,roofD,wall,wallD,win:[[9,36,12,11],[59,36,12,11]],door:{col:2,w:1},winCol:['#ffd36b','#fff0b0'],extra:(g,W,H,rh)=>{R(g,W-22,0,9,16,'#5a4a52');R(g,W-23,0,11,2,'#3a2f3f');for(const bx of[4,30,50,74])R(g,bx,rh+4,2,H-rh-11,'#3b2a22');R(g,3,rh+20,W-6,2,'#3b2a22');}});
  A.detHA=hx('#8a3a3a','#a85252','#5e2424','#d9ccb0','#b9ab8e');A.detHB=hx('#5a3f8a','#775aa8','#3d2a63','#cfc4b0','#afa38c');A.detHC=hx('#9a5a2a','#b87a44','#6a3a16','#d6c8aa','#b6a88a');
  A.statA=mkStatue(0);A.statO=mkStatue(1);A.cobble=[mkCobble(0),mkCobble(1)];A.plLLET=mkPlate('ADJECTIUS',3);A.plGYM=mkPlate2('GIMNÀS','LLETRAMON',3);
@@ -5927,6 +5954,8 @@ function skNightDet(M){
  skLeaves(M,[[10*16,2*16],[4*16,12*16],[52*16,12*16],[52*16,30*16],[18*16,41*16],[35*16,2*16]],['#c96a2a','#9a4a9a','#b8862a']);
  skFireflies(M,2*16,12*16,7*16,4*16,8);
  skNightClear(M);
+ /* el camí continua davall la reixa de la porta del nord */
+ for(const x of[10,11])g.drawImage(A.hpath[(x*5+2*3)%3],x*16,32);
 }
 function skNight(M){skNightHw(M.hw);skNightDet(M.det);}
 function decoAll(M){skOldRooms(M);skGym(M);skOutdoor(M);skNight(M);}
@@ -7610,7 +7639,7 @@ function buildDet(){
  [[34,39],[40,39]].forEach(([x,y],k)=>obj(x,y,2,2,k?'pumpXL2':'pumpXL',PG));
  [[32,40],[39,38],[37,40],[41,42],[43,39]].forEach(([x,y],k)=>obj(x,y,1,1,k%2?'pumpS2':'pumpS',['Una carabassa petitona.']));
  [[32,38],[37,38],[43,41],[32,42],[35,42],[39,42],[38,40]].forEach(([x,y])=>{put(x,y,'u');signs[x+','+y]=PK;});
- sg(29,46,['CIUTAT DETALL','Al sud: PAS DE LA BOIRA.','Al nord: el CASTELL del gimnàs.']);
+ sg(29,46,['CIUTAT DETALL','Al sud: PAS DE LA BOIRA.','Al nord: el CASTELL del gimnàs.','Al nord-oest: el CAMÍ DELS VERBS.']);
  [[2,4],[9,4],[22,3],[33,3],[2,16],[19,16]].forEach(([x,y])=>obj(x,y,1,1,'web',null,0,0,false));
  [[8,14],[21,14],[38,24],[9,38],[25,35],[50,40],[22,34],[47,28],[16,22],[33,16],[44,12],[6,45]].forEach(([x,y])=>obj(x,y,1,1,'ghost',null,0,0,false,{bob:1}));
  const near=(x,y,r,f)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const t=(T[y+j]||[])[x+i];if(t&&f(t))return true;}return false;};
@@ -7622,6 +7651,12 @@ function buildDet(){
   const r=rn();
   if(r<.11)put(x,y,'T');else if(r<.17)put(x,y,'f');
  }
+ /* sortida nord-oest: el Camí dels Verbs (de moment la porta és tancada) */
+ rect(10,0,2,8,'p');
+ for(const [x,y] of[[9,2],[12,2],[9,3],[12,3],[12,4],[12,5],[12,6],[13,2],[13,3],[13,4]])if(T[y][x]==='T'||T[y][x]==='f')put(x,y,'.');
+ obj(9,2,4,1,'northGate',['Una porta de pedra amb la reixa tancada amb cadena i cadenat.','Darrere hi comença el {r}Camí dels Verbs{/r}, que va cap a ponent.','Encara no es pot passar. {r}Properament!{/r}'],0,-32);
+ sg(12,5,['CAMÍ DELS VERBS','La porta del nord és tancada.','Properament!']);
+ obj(13,3,1,1,'lamp',['Un fanal.'],0,-16);
  const npcs=[
  ['witch','BRUIXA',22,25,0,['El meu barret és {r}alt{/r}, {r}punxegut{/r} i molt {r}vell{/r}.','I la meva granera és {r}ràpida{/r}, però una mica {r}capritxosa{/r}.']],
  ['mummy','MÒMIA',16,23,1,['Mmm... les meves benes són {r}llargues{/r}, {r}grogoses{/r} i {r}polsoses{/r}.','Fa tres mil anys que no me canvii. Estic un poc {r}rovellada{/r}.']],
@@ -7646,6 +7681,7 @@ function buildDet(){
  [['d_castle',[[27,10],[28,10]],6,11],['d_church',[[15,11],[16,11]],6,11],['d_clock',[[37,12]],5,10],['d_mansion',[[5,21]],7,10],['d_shop',[[16,21]],6,9],['d_lib',[[22,21]],8,11],['d_ha',[[32,21]],5,8],['d_inn',[[41,21],[42,21]],6,10],['d_hb',[[51,21]],5,8],['d_witch',[[4,32]],5,9],['d_mill',[[14,32],[15,32]],5,9],['d_alch',[[39,32]],5,10],['d_crook',[[43,32]],5,9],['d_hc',[[5,43]],5,8],['d_crypt',[[14,43],[15,43]],5,9]].forEach(([to,tiles,ix,iy])=>tiles.forEach(([x,y],k)=>{put(x,y,'D');delete signs[x+','+y];warps[x+','+y]={to,x:ix+k,y:iy,dir:1};}));
  const gl=[[560,640,30,'255,190,60',.24],[656,640,26,'255,190,60',.2],[752,104,110,'120,255,80',.2],[372,130],[524,130],[413,127],[485,127],[448,162]].map(([x,y])=>[x,y,30,'255,205,100',.24]);
  B.forEach(b=>{if(b.img==='detCastle')return;gl.push([b.x*16+b.w*5,b.y*16+b.h*16-26,15,'255,205,100',.2]);gl.push([b.x*16+b.w*11,b.y*16+b.h*16-26,15,'255,205,100',.2]);});
+ gl.push([152,6,15,'255,170,50',.3],[200,6,15,'255,170,50',.3],[152,25,9,'255,205,100',.25],[200,25,9,'255,205,100',.25]);
  return {id:'det',title:'CIUTAT DETALL',inside:false,hw:true,base:(x,y,A)=>A.hgrass[(x*7+y*13)%3],w:DW,h:DH,T,B,O,signs,npcs,warps,glows:gl,batc:[[372,100],[524,100],[448,56],[600,96],[256,88],[88,264],[632,426],[400,340]]};
 }
 
