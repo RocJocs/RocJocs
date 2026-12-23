@@ -3578,6 +3578,106 @@ const teamD=(d,f,girl)=>{
 C.tdm=(d,f)=>teamD(d,f,false);
 C.tdf=(d,f)=>teamD(d,f,true);
 
+/* ---- la capitana del DescripTeam: gorra de plat, cabells llargs, capa amb folre vermell i botes altes ---- */
+const captain=(d,f)=>{
+ const U=tones('#2c2a3a'),H=tones('#53305c'),S=tones('#f2c9a4'),B=tones('#221f2d');
+ const au='#e9ba3e',auD='#a87a20',auL='#ffe58c',red='#e8434d',lin='#ad2232',linD='#741426',capa='#221f2c',capaL='#3a3650',
+  gl='#f6f6fc',glD='#b9b9d0',sola='#b02a36',mitja='#4d3d4a',cinto='#6a4228';
+ const files=(l,c)=>l.forEach(([y,a,b])=>R(a,y,b-a+1,1,c));
+ /* bota alta: gira (l) quan la cama s'aixeca */
+ const bota=(x,X,l)=>{R(x,19,3,1,mitja);R(x,20-l,3,3,B.b);P(x,21-l,B.l);R(x,20-l,3,1,au);P(x+2,20-l,auD);R(X,22-l,4,1,B.b);P(X+1,22-l,B.l);R(X,23-l,4,1,sola);};
+ const botes=()=>legsFB(f,(x,l,left)=>bota(x,left?x-1:x,l));
+ /* gorra: copa ampla, trena daurada i visera */
+ const copa=()=>{files([[-5,5,12],[-4,3,14],[-3,2,15],[-2,2,15],[-1,3,14]],capa);R(5,-5,4,1,capaL);R(3,-4,2,1,capaL);R(2,-3,1,2,capaL);};
+ const trena=(x,w)=>{R(x,0,w,1,au);for(let i=1;i<w;i+=2)P(x+i,0,auD);};
+ const cap0=()=>{g.save();g.translate(0,-2);};
+
+ if(d===2){
+  /* capa darrere, amb el folre que treu el cap per davant */
+  const v=f?1:0,c=[[11,8,12],[12,9,13],[13,9,14],[14,10,14],[15,10,15],[16,10,15],[17,10,16],[18,10,16],[19,10,17],[20,11,17+v],[21,13,18+v],[22,16,18+v]];
+  files(c,capa);for(const [y,a,b] of c)if(y>12&&y<22)R(a,y,y>19?3:2,1,lin);for(const [y,a,b] of c)if(y>14&&y<21)P(b-2,y,capaL);
+  if(f===0)bota(7,6,0);else{bota(10,10,f===1?1:0);bota(6,5,f===2?1:0);}
+  R(6,11,6,5,U.b);R(11,12,1,4,U.d);R(6,12,1,3,U.l);
+  R(6,12,2,1,red);P(6,13,red);P(8,13,red);P(6,14,red);P(8,14,red);R(6,15,2,1,red);
+  R(6,16,6,1,cinto);P(6,16,auL);
+  R(6,17,6,2,U.b);R(6,18,6,1,U.d);P(6,18,au);P(7,18,au);
+  P(10,16,'#8f90a6');R(10,17,1,2,red);
+  cap0();sideHead(S.b);sideFace({iris:'#5e5e80',mouth:null,lash:true,blush:false});P(3,10,'#b5303c');P(4,10,'#b5303c');P(4,6,H.dd);P(5,6,H.dd);P(3,7,'#1d1424');
+  sideHair({style:'long',skin:S.b},H);
+  R(11,11,4,2,H.b);R(12,13,4,1,H.b);R(13,14,2,2,H.b);P(12,14,H.d);P(15,12,H.b);P(16,14,H.b);P(14,16,H.b);P(15,16,H.d);for(const [x,y] of[[12,11],[13,12],[14,13],[13,15]])P(x,y,H.d);for(const [x,y] of[[12,5],[13,6],[13,7],[12,9],[13,10],[14,11]])P(x,y,H.l);
+  R(5,4,3,1,H.b);P(5,5,H.b);P(8,5,H.b);g.restore();
+  /* xarretera i braç per damunt dels cabells */
+  R(7,11,5,1,au);P(7,11,auL);P(7,12,auD);P(9,12,auD);P(11,12,auD);
+  const sw=f===1?-2:f===2?2:0,m=Math.sign(sw);
+  R(8+m,12,3,3,U.b);R(8+m,12,1,3,U.l);R(8+sw,14,3,1,U.b);R(8+sw,15,3,1,au);R(8+sw,16,2,2,gl);P(9+sw,17,glD);
+  /* gorra de perfil */
+  files([[-5,6,11],[-4,4,13],[-3,3,14],[-2,3,15],[-1,4,14]],capa);R(6,-5,3,1,capaL);R(4,-4,2,1,capaL);
+  trena(3,11);R(1,1,5,1,'#17151f');P(3,1,'#77748e');
+  R(5,-4,2,1,red);P(5,-3,red);P(7,-3,red);P(5,-2,red);P(7,-2,red);R(5,-1,2,1,red);
+  return;}
+
+ if(d===1){
+  botes();
+  const c=[[11,3,14],[12,2,15],[13,2,15],[14,1,16],[15,1,16],[16,1,16],[17,0,17],[18,0,17],[19,-1,18],[20,-1,18],[21,-1,18]];
+  files(c,capa);R(-1,22,3,1,capa);R(16,22,3,1,capa);
+  for(const [y,a,b] of c)if(y>12){P(a,y,lin);P(b,y,lin);}
+  R(0,21,18,1,auD);P(-1,22,auD);P(18,22,auD);
+  for(const x of[4,13]){R(x,15,1,5,linD);R(x+(x<9?1:-1),15,1,5,capaL);}
+  R(2,11,4,1,au);R(12,11,4,1,au);for(const x of[2,4,13,15])P(x,12,auD);
+  cap0();spans(HEAD.filter(h=>h[0]<12),H.b);
+  R(2,6,14,6,H.b);R(1,7,1,4,H.b);R(16,7,1,4,H.d);R(4,12,10,3,H.b);R(5,15,8,2,H.b);
+  for(const x of[5,8,11])R(x,17,2,1,H.b);P(3,12,H.b);P(14,13,H.d);P(4,15,H.d);P(13,17,H.d);
+  for(const [x,y,h] of[[5,7,8],[8,9,8],[11,6,8],[13,9,4]])R(x,y,1,h,H.d);for(const [x,y,h] of[[3,6,5],[7,10,4],[10,8,4]])R(x,y,1,h,H.l);
+  g.restore();
+  copa();R(3,-1,12,1,capa);trena(4,10);P(8,-1,auD);P(9,-1,auD);R(5,1,8,1,H.d);
+  return;}
+
+ /* --- de front --- */
+ const c=[[11,3,14],[12,2,15],[13,1,16],[14,1,16],[15,0,17],[16,0,17],[17,-1,18],[18,-1,18],[19,-2,19],[20,-2,19]];
+ files(c,capa);R(-2,21,4,1,capa);R(16,21,4,1,capa);R(-2,22,2,1,capa);R(18,22,2,1,capa);
+ for(const [y,a,b] of c)if(y>11)R(a+1,y,b-a-1,1,lin);
+ R(-1,21,2,1,lin);R(17,21,2,1,lin);
+ for(const x of[1,16]){R(x,16,1,5,linD);}R(3,15,1,6,linD);R(14,15,1,6,linD);
+ /* cabells llargs per darrere les espatlles */
+ const ona=()=>{for(const [y,a,b] of[[4,1,3],[5,1,3],[6,0,3],[7,0,3],[8,1,4],[9,1,4],[10,0,4],[11,0,3],[12,1,3],[13,1,2],[14,0,1]])R(a,y,b-a+1,1,H.b);P(0,15,H.b);P(1,7,H.l);P(1,11,H.l);P(3,12,H.d);P(2,9,H.d);};
+ ona();g.save();g.translate(18,0);g.scale(-1,1);ona();g.restore();
+ botes();
+ /* faldilla i jaqueta */
+ R(5,17,8,2,U.b);R(8,17,2,2,U.d);R(5,18,8,1,U.d);R(5,18,3,1,auD);R(10,18,3,1,auD);
+ R(8,11,2,1,S.d);R(5,11,8,5,U.b);R(8,11,2,1,S.d);R(5,12,1,4,U.d);R(12,12,1,4,U.d);R(6,13,1,2,U.l);
+ P(7,11,au);P(10,11,au);
+ R(7,12,3,1,red);R(7,13,1,2,red);R(10,13,1,2,red);R(7,15,3,1,red);
+ for(const y of[13,15]){P(5,y,auD);P(12,y,auD);}
+ /* cinturó, sivella i tres cilindres vermells al maluc */
+ R(5,16,8,1,cinto);R(8,16,2,1,au);P(8,16,auL);
+ for(const x of[4,6]){P(x,16,'#8f90a6');R(x,17,1,2,red);}
+ if(f===0){
+  /* posat de capitana: una mà estesa i l'altra al maluc */
+  R(3,12,2,3,U.b);R(1,14,3,2,U.b);P(3,12,U.l);R(1,14,2,1,U.l);R(0,14,1,2,au);
+  R(-2,14,2,2,gl);P(-2,13,gl);P(0,13,gl);P(-1,15,glD);
+  R(13,12,2,2,U.b);R(15,13,1,2,U.b);R(14,15,2,1,U.b);P(14,13,U.d);P(13,15,au);P(14,16,au);
+  R(12,15,1,2,gl);R(13,16,1,1,gl);P(13,17,glD);
+ }else{
+  const a=f===2?1:0,b=f===1?1:0;
+  R(3,12+a,2,3,U.b);R(3,12+a,1,3,U.l);R(13,12+b,2,3,U.b);R(14,12+b,1,3,U.d);
+  R(3,15+a,2,1,au);R(13,15+b,2,1,au);R(3,16+a,2,2,gl);P(3,17+a,glD);R(13,16+b,2,2,gl);P(14,17+b,glD);
+ }
+ /* xarreteres amb serrell */
+ R(2,11,4,1,au);P(2,11,auL);P(3,11,auL);R(12,11,4,1,au);P(15,11,auD);for(const x of[2,4,13,15])P(x,12,auD);
+ /* cara */
+ cap0();headSkin(S.b);ears(S.b);face({iris:'#5e5e80',mouth:null,lash:true,blush:false});
+ P(4,5,H.dd);P(5,5,H.dd);P(6,6,H.dd);P(13,5,H.dd);P(12,5,H.dd);P(11,6,H.dd);
+ R(8,10,2,1,'#b5303c');
+ /* cabells: serrell partit i metxes a banda i banda */
+ R(3,4,4,1,H.b);R(2,4,2,3,H.b);P(4,5,H.b);R(9,4,2,1,H.b);P(8,5,H.b);R(12,4,3,1,H.b);R(14,4,2,3,H.d);P(13,5,H.d);
+ R(2,7,1,6,H.b);P(3,10,H.b);P(3,11,H.b);R(15,7,1,6,H.d);P(14,10,H.d);P(14,11,H.d);
+ g.restore();
+ /* la gorra amb la D */
+ copa();R(3,-1,12,1,capa);trena(4,10);R(3,1,12,1,'#17151f');P(5,1,'#77748e');P(6,1,'#77748e');P(3,2,'#17151f');P(14,2,'#17151f');
+ R(7,-4,3,1,red);P(7,-3,red);P(10,-3,red);P(7,-2,red);P(10,-2,red);R(7,-1,3,1,red);
+};
+C.capi=(d,f)=>captain(d,f);
+
 /* ---- silueta provisional: el personatge encara per dissenyar ---- */
 C.nobody=(d,f)=>{const k='#2e2450';
  person({skin:k,hair:k,top:k,pants:k,shoes:'#1c1532',style:'short',collar:null,blush:false,mouth:null,iris:k},d===2?0:d,f);
@@ -4013,7 +4113,7 @@ const HWP={
  spider:{skin:'#e8d0e0',hair:'#8a2a8a',top:'#2a1a3a',skirt:'#1a1026',pants:'#1a1026',shoes:'#15101a',pony:true,lash:true}
 };
 for(const k in HWP)PALS['h_'+k]=Object.assign({cos:k},HWP[k]);
-for(const k of['tdm','tdf','nobody'])PALS[k]={cos:k};
+for(const k of['tdm','tdf','capi','nobody'])PALS[k]={cos:k};
 const sheet=k=>SHEETS[k]||(SHEETS[k]=HD.sheet(k,PALS[k]));
 
 const W={on:false,tick:0,held:[],p:null,cam:[0,0],lock:0,cool:0,bump:0};
@@ -6361,7 +6461,7 @@ make:a=>{const{g,W,H,obj,say,block,lights,under,over,top}=a;
 }
 /* els tres que donaran les claus al gimnàs (el combat encara s'ha de fer) */
 {const obres=()=>['Diàleg en construcció. Torna prest!'];
- [['d_gallery',8,5,'tdf','GUARDIANA'],['d_dungeon',8,5,'tdm','GUARDIÀ'],['d_banquet',12,6,'nobody','???']].forEach(([m,x,y,pal,name])=>{
+ [['d_gallery',8,5,'tdf','GUARDIANA'],['d_dungeon',8,5,'tdm','GUARDIÀ'],['d_banquet',12,6,'capi','CAPITANA']].forEach(([m,x,y,pal,name])=>{
   M[m].npcs.push({id:'clau_'+m.slice(2),name,tx:x,ty:y,dir:0,dir0:0,pal,wander:0,lines:obres});fixNpcs(M[m].npcs);});}
 /* ===== FI CASTELL ===== */
 return M;
