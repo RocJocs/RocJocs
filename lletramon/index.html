@@ -13699,9 +13699,9 @@ const fcTeoria=(id,hola)=>()=>{const g=state.got;
 /* els cartells damunt els animadors: grocs si encara els has d'escoltar, verds i amb marca quan ja ho has après */
 function fcCartells(c,M,cx,cy,t){
  const P=W.p;
- M.npcs.forEach((n,i)=>{if(!n.va&&!(n.tn&&state.got.tn_rei))return;
+ M.npcs.forEach((n,i)=>{if(!n.va&&!n.pg&&!(n.tn&&state.got.tn_rei))return;
   const fet=!!((state.got.taught||{})[n.id]),w=fcPixW(n.cartell)+(fet?14:9),h=13;
-  const X=Math.round(n.tx*16+8-w/2-cx),Y=Math.round(n.ty*16-36-cy+Math.sin(t/13+i*1.7)*2);
+  const mv=n.moving?n.prog:0,X=Math.round(n.tx*16+(mv?DX[n.dir]*mv:0)+8-w/2-cx),Y=Math.round(n.ty*16+(mv?DY[n.dir]*mv:0)-36+(n.cyt||0)-cy+Math.sin(t/13+i*1.7)*2);
   if(X+w<0||X>VW||Y+h+5<0||Y>VH)return;
   c.globalAlpha=Math.abs(P.tx-n.tx)<=1&&P.ty<n.ty&&P.ty>=n.ty-2?.4:1;
   const fons=fet?'#bff2c4':'#ffe15a',ink=fet?'#14562a':'#8a1f28',mx=X+(w>>1);
@@ -13733,7 +13733,7 @@ function fcGent(M){
  const balla=(i,v)=>t=>((t+i*9)/(v||14)|0)%2?1:2;
  const L=(...a)=>()=>a;
  const g=(n,name,x,y,dir,lines,o)=>npc('g'+n,name,x,y,dir,'fc_g'+n,lines,Object.assign({idle:viu(n)},o||{}));
- const paradistes=M.stalls.map(([k,x,y],i)=>{const v=FC_VENEN[k];return npc(v.id,v.name,x+2,y+1,0,'fc_'+v.id,()=>v.lines(tr),{idle:t=>(t+i*47)%260<80?1:0,after:()=>fcSegell(k)});});
+ const paradistes=M.stalls.map(([k,x,y],i)=>{const v=FC_VENEN[k];return npc(v.id,v.name,x+2,y+1,0,'fc_'+v.id,()=>state.got.fc_carpa?v.lines(tr):['Ei! Ja has anat a la {r}Gran Carpa{/r}?','Passa-hi primer i després torna: t\'explicaré com parlam a la meva terra.'],{idle:t=>(t+i*47)%260<80?1:0,after:()=>{if(state.got.fc_carpa)fcSegell(k);}});});
  const encarregats=[
   npc('pau','MESTRE PAU',9,12,0,'fc_pau',L('Puja a la {r}sínia{/r}! Des de dalt es veu tota la fira.'),{idle:t=>t%200<24?1:0,after:fcPuja}),
   npc('marina','MARINA',52,12,0,'fc_g55',L('El {r}Drac{/r} fa una volta cap per avall i dos geps.','Aquí es crida. Molt.'),{idle:viu(2),after:fcDrac}),
@@ -20570,7 +20570,7 @@ function puigPorta(M){
 /* l'objectiu del menú */
 function puigObj(g){
  if(!(g.t_ne_neus&&g.t_ne_tomeu&&g.t_ne_arnau))return null;
- if((typeof WM!=='undefined'&&WM&&/^puig/.test(WM.id))||(g.vm||{}).puig)return 'Explora Puig Nevat: els dos barris, les quatre botigues i la plaça de la ə. El Palau de Gel encara és tancat.';
+ if((typeof WM!=='undefined'&&WM&&/^puig/.test(WM.id))||(g.vm||{}).puig){if(!g.pg_gym)return 'Ves al gimnàs de Puig Nevat: el Palau de Gel.';const n=pgCount(),N=PG_MESTRES.length;return n<N?'Aprèn la vocal neutra: parla amb els veïns que duen el cartell de TEORIA ('+n+'/'+N+').':'Ja domines la vocal neutra! El Palau de Gel obrirà prest.';}
  return 'La porta de Puig Nevat s\'ha obert! Puja fins a dalt de tot del Pas de la Neu.';
 }
 /* ===================== PUIG NEVAT: LES QUATRE BOTIGUES, PER DINS ===================== */
@@ -20821,13 +20821,13 @@ const PGFX={
  cosme(c,X,Y,n,t){neAle(c,X,Y,n,t,8);if(mvFr(n,t)===1){const x=n.dir===2?X-2:X+8;tpEspurna(c,x-5,Y+19,'#fff6b0');tpEspurna(c,x+6,Y+17,'#fff6b0');if(!n.talking&&t%420<40)neCrit(c,X,Y,'DING!','#ffe27a');}},
  escura(c,X,Y,n,t){neAle(c,X,Y,n,t,8);const u=(t+90)%260;if(u<46&&!n.talking){const x=n.dir===2?X:n.dir===3?X+16:X+18,y=Y-6,k=u/46;c.fillStyle='rgba(40,30,44,'+(.7*(1-k)).toFixed(2)+')';for(const [dx,dy,r] of[[0,0,4],[-6,-2,3],[5,-4,3],[1,-8,2]]){c.beginPath();c.arc(x+dx*(1+k),y+dy-k*8,r+k*3,0,7);c.fill();}}},
  caterina(c,X,Y,n,t){if(n.talking)return;const u=t%110;
-  if(u>=8&&u<66){const k=(u-8)/58,x=X+8,y=Math.round(Y-1-Math.sin(k*Math.PI)*23),w=Math.round(4+Math.abs(Math.cos(u/4))*5);
+  if(u>=8&&u<66){const k=(u-8)/58,x=X+8,y=Math.round(Y-1-Math.sin(k*Math.PI)*13),w=Math.round(4+Math.abs(Math.cos(u/4))*5);
    c.fillStyle='#7a4a22';c.fillRect(x-w,y-2,w*2,6);c.fillRect(x-w-1,y-1,w*2+2,4);c.fillStyle='#f4d49a';c.fillRect(x-w,y-1,w*2,4);c.fillStyle='#ffeec8';c.fillRect(x-w+1,y-1,w,1);}
   else if(u>=66&&u<96)pgEsquitx(c,X+8,Y,u*2,'#fffaf0',10,15,11,40);},
  macia(c,X,Y,n,t){if(n.talking)return;const u=t%38;if(u<9&&mvFr(n,t)===0){c.fillStyle='#ffffff';for(const [dx,dy] of[[-4,-2],[-5,2],[7,-3],[8,1]])c.fillRect(X+14+dx,Y+2+dy,3,1);}if((t%228)<38&&mvFr(n,t)===0)neCrit(c,X+14,Y+3,'TOC!','#ffe27a');},
  antonia(c,X,Y,n,t){if(n.talking)return;if(mvFr(n,t)===0){const x=n.dir===2?X-3:n.dir===3?X+19:X+19,y=Y+(n.dir===0?15:7);pgEsquitx(c,x,y,t*2,'#fff2a0',7,13,10,18);pgEsquitx(c,x,y,t*2+7,'#ff8a2a',6,9,7,18);tpEspurna(c,x,y,'#ffe27a');if(t%180<20)neCrit(c,x-8,Y+1,'CLING!','#ffe27a');}},
  sergi(c,X,Y,n,t){if(n.talking)return;const u=t%120;
-  if(u>=6&&u<60){const k=(u-6)/54,x=Math.round(X-3+k*22),y=Math.round(Y-3-Math.sin(k*Math.PI)*19),col=['#ff9ab8','#a8e0a0','#fff0c0'][((t/120)|0)%3];
+  if(u>=6&&u<60){const k=(u-6)/54,x=Math.round(X-3+k*22),y=Math.round(Y-3-Math.sin(k*Math.PI)*10),col=['#ff9ab8','#a8e0a0','#fff0c0'][((t/120)|0)%3];
    disc(c,x,y,3.6,3.4,'#3a2a44');disc(c,x,y,2.7,2.5,col);c.fillStyle='#ffffff';c.fillRect(x-1,y-2,2,1);}
   else if(u>=60&&u<100){mvCors(c,X,Y-4,t);tpEspurna(c,X+18,Y-3,'#ffffff');}},
 };
@@ -20851,8 +20851,19 @@ function pgPasseja(n){
  if(!free(x,y,n))return;
  n.ntx=x;n.nty=y;n.moving=true;n.prog=0;n.vist=null;
 }
+const PG_HOLA={
+ caterina:mvAmbSo('pastam','Benvinguts a la pastisseria! Mentre la pasta reposa, t\'explic una cosa.'),
+ macia:mvAmbSo('toc','TOC! Bon dia! Deix la destral un moment, que això és important.'),
+ antonia:mvAmbSo('clinc','CLING! Faig una pausa, que el ferro s\'ha de refredar. Escolta!'),
+ sergi:mvAmbSo('cullera','Avui, gelat i lliçó: dos per un! Escolta:'),
+ amelia:'Hola! Jo som n\'{r}Amèlia{/r}, amb A. De vocals neutres en sé un niu!',
+ emelia:'Jo som n\'{r}Emèlia{/r}, amb E. Escolta bé, que això m\'afecta molt!',
+ ariadna:'Tenc una carta per a tu! Bé... és una lliçó. Obrim-la!',
+ gaspar:'Seu un moment. Els pit-roigs i jo t\'explicarem una cosa.'};
 const pgPosa=(M,id,name,tx,ty,dir,lines,extra)=>{const n=Object.assign({id:'pg_'+id,name,pal:'ne_pg_'+id,tx,ty,dir,dir0:dir,back:1,wander:0,fx:PGFX[id],idle:PG_RITME[id],
-  lines:()=>(typeof lines==='function'?lines():lines).slice()},extra||{});M.npcs.push(n);return n;};
+  lines:()=>(typeof lines==='function'?lines():lines).slice()},extra||{});
+ if(PG_HOLA[id]){let torn=0;const frases=Array.isArray(lines)?lines:[];Object.assign(n,{teach:1,pg:1,cartell:'TEORIA',lines:()=>pgTeoria(n.id,PG_HOLA[id],frases[torn++%frases.length])()});}
+ M.npcs.push(n);return n;};
 /* ---- al carrer ---- */
 function puigGent(M){
  const posa=(...a)=>pgPosa(M,...a);
@@ -20891,6 +20902,11 @@ function puigGent(M){
  posa('gebre','SENTINELLA GEBRE',19,12,0,['Aturau-vos! El {r}Palau de Gel{/r} és tancat.',
   'Les portes només s\'obriran quan arribi el moment. Encara no és hora.',
   'Diuen que a dins fa tant de fred que les paraules es gelen a mig dir.']);
+ /* el sentinella diu què cal fer abans */
+ M.npcs[M.npcs.length-1].lines=()=>{const n=pgCount(),N=PG_MESTRES.length;return n>=N?
+  ['Aturau-vos!... Oh! Ja domines la {r}vocal neutra{/r}.','Quan el {r}Palau de Gel{/r} obri les portes, podràs entrar-hi.','Encara no és l\'hora, però falta poc.']:
+  ['Aturau-vos! El {r}Palau de Gel{/r} és tancat.','Només hi entrarà qui conegui els secrets de la {r}vocal neutra{/r}.','Vuit veïns te\'ls ensenyaran: duen el cartell de {r}TEORIA{/r} damunt el cap.','En duus '+n+' de '+N+'.'];};
+ M.npcs[M.npcs.length-1].after=()=>{if(!state.got.pg_gym){state.got.pg_gym=1;putSave();}};
  posa('estela','CANTAIRE ESTELA',9,41,0,()=>[mvAmbSo('campanetes','Ding, ding, dong! La, la, laaa...'),
   'Aquesta nit cantam davall l\'{r}avet{/r}. Vendràs a escoltar-nos?',
   'Si cant massa fort, la neu de les branques me cau damunt el cap!']);
@@ -20908,12 +20924,12 @@ function puigGent(M){
   M.O.push({x:16,y:25,w:1,h:1,img:'',spr,ox:-1,oy:-7,sp:8});M.T[25][16]='B';M.signs['16,25']=['El braser de la castanyera. Fa una escalforeta que dóna gust!'];
   M.llums.push([16*16+8,25*16+2,28,'255,150,60',.45,.15]);
   M.over.push((c,cx,cy,t)=>{const x=16*16+8-cx,y=25*16-6-cy;if(x<-20||x>VW+20||y<-30||y>VH+40)return;mvBoires(c,x,y,t,'232,232,244',4,20,4,110);});}
- fixNpcs(M.npcs);
+ fixNpcs(M.npcs);M.top.push((c,cx,cy,t)=>fcCartells(c,M,cx,cy,t));
  return M;
 }
 /* ---- els botiguers, per dins ---- */
 function puigBotiguers(D){
- const a=(M,...r)=>{pgPosa(M,...r);fixNpcs(M.npcs);};
+ const a=(M,...r)=>{const n=pgPosa(M,...r);n.cyt=3;fixNpcs(M.npcs);M.top.push((c,cx,cy,t)=>fcCartells(c,M,cx,cy,t));};
  a(D.puig_pastisseria,'caterina','PASTISSERA CATERINA',6,3,0,[mvAmbSo('pastam','Benvinguts a la pastisseria! Avui pastam ensaïmades.'),
    'La {r}pasta{/r} ha de reposar. Jo també, però no puc!',
    'De {r}pasta{/r} surt {r}pastisser{/r}, i de pastisser, {r}pastisseria{/r}. La A es queda a totes tres.'],{also:['6,4']});
@@ -21197,7 +21213,7 @@ function interact(){
  if(WM.id==='firal'&&fcUsa(fx,fy))return;
  if(WM.id==='mv_tron'&&casUsa(fx,fy))return;
  const s=WM.signs[fx+','+fy];
- if(s){sfx('ok');wOpen('',s);return;}
+ if(s){if(s[0]==='EL PALAU DE GEL'&&!state.got.pg_gym){state.got.pg_gym=1;putSave();}sfx('ok');wOpen('',s);return;}
 
 }
 /* ---- Dibuix ---- */
@@ -23968,9 +23984,131 @@ Object.assign(QEX,{
   Object.assign(tnAcc('memòria','memoria'),{e:"Esdrúixola: la o, amb accent obert."}),
   {q:"Als mots aguts, la majoria de les «o» duen accent obert o tancat?",w:['tancat','accent tancat','el tancat'],ci:1,e:"Als aguts, la o sol dur accent tancat: ó."}]
 });
+/* ===================== PUIG NEVAT: LA VOCAL NEUTRA (teoria, exercicis i mestres) ===================== */
+const QNEU=[
+ {id:'v_so',s:'El so [ə]',t:'LA VOCAL NEUTRA [ə]',
+  tx:"És com sonen la a i la e àtones en el català oriental. Per això «Pauet» (de Pau) i «peuet» (de peu) sonen exactament igual.\nPer no confondre-les quan escrivim, cal tenir en compte unes quantes regles.",
+  ex:['Pauet (de Pau)','peuet (de peu)'],
+  says:["La {r}vocal neutra{/r}, que s'escriu {r}[ə]{/r}, és com sonen la {r}a{/r} i la {r}e{/r} quan són {r}àtones{/r}.",
+   "Passa en tot el català oriental, o sigui que també a ses Illes.",
+   "Escolta: {r}Pauet{/r}, que és un Pau petit, i {r}peuet{/r}, un peu petit. Sonen exactament igual!",
+   "Per escriure bé i no confondre-les hi ha unes quantes regles. Les aniràs aprenent una a una."]},
+ {id:'v_lexema',s:'El primitiu',t:'AL LEXEMA: EL PRIMITIU',
+  tx:"Les vocals neutres del lexema s'escriuen amb A o E segons si el primitiu, o un altre mot de la família, té una a o una e tònica al mateix lloc.",
+  ex:['teula → teulada','taula → taulell'],
+  says:["Quan la vocal neutra és al {r}lexema{/r}, cerca un mot de la mateixa família on aquella vocal sigui {r}tònica{/r}.",
+   "{r}Teulada{/r} ve de {r}teula{/r}. A «teula» la e sona ben clara: idò, amb {r}e{/r}!",
+   "{r}Taulell{/r} ve de {r}taula{/r}. A «taula» la a sona ben clara: idò, amb {r}a{/r}!",
+   "El mot d'on surt s'anomena {r}primitiu{/r}, i el que en surt, {r}derivat{/r}."]},
+ {id:'v_verbs',s:'Els verbs',t:'AL LEXEMA DELS VERBS',
+  tx:"Als verbs, ens pot ajudar fixar-nos en la primera persona del singular del present d'indicatiu: allà la vocal és tònica.",
+  ex:['pagarem → jo pago','pegarem → jo pego'],
+  says:["Amb els {r}verbs{/r} tenim un truc molt bo: pensa en la {r}primera persona del present{/r}, la de «jo».",
+   "{r}Pagarem{/r}, amb a o amb e? Jo {r}pago{/r}. La a sona clara: p{r}a{/r}garem.",
+   "{r}Pegarem{/r}? Jo {r}pego{/r}. La e sona clara: p{r}e{/r}garem.",
+   "A la forma de «jo» aquesta vocal porta la força, i ja no hi ha cap dubte."]},
+ {id:'v_final',s:'A final de mot',t:'A FINAL DE MOT: E O A',
+  tx:"Normalment, els noms i adjectius que acaben en vocal neutra s'escriuen amb E si són masculins i amb A si són femenins.",
+  ex:['un home digne, un sobre negre','una dona culta, una taula ampla'],
+  says:["Al {r}final{/r} dels noms i adjectius, la regla és ben senzilla.",
+   "Els {r}masculins{/r}, amb {r}e{/r}: un hom{r}e{/r} dign{r}e{/r}, un sobr{r}e{/r} negr{r}e{/r}.",
+   "Els {r}femenins{/r}, amb {r}a{/r}: una don{r}a{/r} cult{r}a{/r}, una taul{r}a{/r} ampl{r}a{/r}.",
+   "Això és el normal... però hi ha excepcions! Ja les sabràs."]},
+ {id:'v_masc',s:'Masculins en A',t:'NOMS MASCULINS EN A',
+  tx:"No segueixen la norma:\n-arca: monarca, patriarca...\n-cida: homicida, insecticida...\n-ista: artista, dentista, esportista, futbolista...\nI també: agrícola, dia, diploma, drama, idioma, poema, titella...",
+  ex:['un dentista, un artista','el dia, l\'idioma, el poema'],
+  says:["Hi ha paraules {r}masculines{/r} que acaben en {r}a{/r}. Sí, sí: en a!",
+   "Les acabades en {r}-arca{/r} i {r}-cida{/r}: monarca, patriarca, homicida, insecticida.",
+   "Les acabades en {r}-ista{/r}: artista, dentista, esportista, futbolista.",
+   "I unes quantes més: agrícola, dia, diploma, drama, idioma, poema, titella..."]},
+ {id:'v_fem',s:'Femenins en E',t:'NOMS FEMENINS EN E',
+  tx:"No segueixen la norma: base, catàstrofe, classe, espècie, faringe, fase, febre, frase, higiene, imatge, jove, mare, piràmide, sèrie, síndrome, superfície, torre...",
+  ex:['una classe, una frase','la mare, la torre'],
+  says:["Ara al revés: paraules {r}femenines{/r} que acaben en {r}e{/r}.",
+   "{r}Base{/r}, {r}classe{/r}, {r}fase{/r}, {r}frase{/r}, {r}febre{/r}, {r}mare{/r}, {r}torre{/r}...",
+   "També {r}catàstrofe{/r}, {r}espècie{/r}, {r}faringe{/r}, {r}higiene{/r}, {r}imatge{/r}, {r}jove{/r}...",
+   "...{r}piràmide{/r}, {r}sèrie{/r}, {r}síndrome{/r} i {r}superfície{/r}. Aquestes s'han de recordar!"]},
+ {id:'v_adj',s:'Invariables',t:'ADJECTIUS INVARIABLES',
+  tx:"No canvien segons el gènere:\n-ble: amable, doble, feble, noble, terrible...\nI també: alegre, bilingüe, cèlebre, enorme, ferotge, golafre, jove, lliure, rude, salvatge, simple, solemne, tènue, terrestre, uniforme, xerraire, ximple...",
+  ex:['un nin alegre, una nina alegre','un moix salvatge, una moixa salvatge'],
+  says:["Alguns adjectius tenen {r}una sola terminació{/r}: són iguals en masculí i en femení.",
+   "Els acabats en {r}-ble{/r}: amable, doble, feble, noble, terrible.",
+   "I d'altres: alegre, enorme, ferotge, golafre, jove, lliure, salvatge, simple, xerraire...",
+   "Per això diem un nin {r}alegre{/r} i una nina {r}alegre{/r}. Amb {r}e{/r} tots dos!"]},
+ {id:'v_desin',s:'Les desinències',t:'DESINÈNCIES VERBALS',
+  tx:"Al final de la forma verbal s'escriu A: parla, diria, sortia, escoltava.\nExcepcions: els infinitius en -re (escriure, viure, treure) i obre, omple, vine i corre.\nSi després hi ha una altra lletra, s'escriu E: parles, dirien, sortíeu, escoltàvem, córrer.",
+  ex:['ella parla, tu parles','escriure, obre, vine'],
+  says:["Si un verb {r}acaba{/r} en vocal neutra, va amb {r}a{/r}: parl{r}a{/r}, diri{r}a{/r}, sorti{r}a{/r}, escoltav{r}a{/r}.",
+   "Excepcions: els infinitius en {r}-re{/r}, com escriure, viure o treure...",
+   "...i les formes {r}obre{/r}, {r}omple{/r}, {r}vine{/r} i {r}corre{/r}.",
+   "Però si darrere hi ha {r}una altra lletra{/r}, va amb {r}e{/r}: parl{r}es{/r}, diri{r}en{/r}, sortí{r}eu{/r}, córr{r}er{/r}."]}
+];
+const pgEx=(q,w,e)=>({q,w:Array.isArray(w)?w:[w],ci:1,e});
+Object.assign(QEX,{
+ v_so:[
+  pgEx("Quines dues vocals sonen com la vocal neutra quan són àtones? Escriu-les.",['a i e','e i a','la a i la e','la e i la a','a, e','e, a','a e','e a','a/e','e/a'],"La a i la e àtones."),
+  pgEx("La vocal neutra surt a les síl·labes tòniques o àtones?",['àtones','atones','a les àtones','les àtones','àtona','a les síl·labes àtones'],"Només a les síl·labes àtones."),
+  pgEx("Cert o fals? «Pauet» i «peuet» sonen exactament igual.",'cert',"Cert: la a i la e àtones sonen igual."),
+  pgEx("Un peu petit és un p_uet. Escriu la paraula sencera.",'peuet',"De peu, peuet."),
+  pgEx("I un Pau petit és en P_uet. Escriu-lo sencer.",'Pauet',"De Pau, Pauet.")],
+ v_lexema:[
+  pgEx("De «taula» surt t_ulell. Escriu la paraula sencera.",'taulell',"De taula, amb a: taulell."),
+  pgEx("De «teula» surt t_ulada. Escriu la paraula sencera.",'teulada',"De teula, amb e: teulada."),
+  pgEx("De «ferro» surt f_rrer. Escriu la paraula sencera.",'ferrer',"A «ferro» la e és tònica: ferrer."),
+  pgEx("De «carn» surt c_rnisser. Escriu la paraula sencera.",'carnisser',"A «carn» la a és tònica: carnisser."),
+  pgEx("A «teula → teulada», quina paraula és el primitiu?",['teula','«teula»'],"Teula és el primitiu i teulada, el derivat.")],
+ v_verbs:[
+  pgEx("Pensa en la forma de «jo» i completa: c_ntarem. Escriu la paraula.",'cantarem',"Jo canto: cantarem."),
+  pgEx("Completa: t_ncarem. Escriu la paraula sencera.",'tancarem',"Jo tanco: tancarem."),
+  pgEx("Completa: n_darem. Escriu la paraula sencera.",'nedarem',"Jo nedo: nedarem."),
+  pgEx("Completa: p_nsarem. Escriu la paraula sencera.",'pensarem',"Jo penso: pensarem."),
+  pgEx("Completa: s_mbrarem. Escriu la paraula sencera.",'sembrarem',"Jo sembro: sembrarem.")],
+ v_final:[
+  pgEx("Completa: «un moix negr_». Escriu l'adjectiu sencer.",'negre',"Masculí: amb e, negre."),
+  pgEx("Completa: «una cas_ ampl_». Escriu les dues paraules.",'casa ampla',"Femení: amb a, casa ampla."),
+  pgEx("Completa: «un home dign_». Escriu l'adjectiu.",'digne',"Masculí: digne."),
+  pgEx("Completa: «una dona cult_». Escriu l'adjectiu.",'culta',"Femení: culta."),
+  pgEx("Completa: «un sobr_». Escriu el nom sencer.",'sobre',"Masculí: un sobre.")],
+ v_masc:[
+  pgEx("Completa: «en Joan és dentist_». Escriu la paraula.",'dentista',"Acabat en -ista: dentista."),
+  pgEx("Completa: «un bon idiom_». Escriu la paraula.",'idioma',"Masculí en a: idioma."),
+  pgEx("Completa: «un sobr_ negr_». Escriu les dues paraules.",'sobre negre',"Aquests sí que segueixen la norma: sobre negre."),
+  pgEx("Completa: «un insecticid_». Escriu la paraula.",'insecticida',"Acabat en -cida: insecticida."),
+  pgEx("Completa: «el monarc_». Escriu la paraula.",'monarca',"Acabat en -arca: monarca.")],
+ v_fem:[
+  pgEx("Completa: «la mar_ d'en Pep». Escriu la paraula.",'mare',"Femení en e: mare."),
+  pgEx("Completa: «una taul_ rodon_». Escriu les dues paraules.",'taula rodona',"Aquests sí que segueixen la norma: taula rodona."),
+  pgEx("Completa: «una fras_ curta». Escriu la paraula.",'frase',"Femení en e: frase."),
+  pgEx("Completa: «la torr_ del castell». Escriu la paraula.",'torre',"Femení en e: torre."),
+  pgEx("Completa: «una imatg_ bonica». Escriu la paraula.",'imatge',"Femení en e: imatge.")],
+ v_adj:[
+  pgEx("Completa: «una nina alegr_». Escriu l'adjectiu.",'alegre',"Alegre és invariable."),
+  pgEx("Completa: «una padrina amabl_». Escriu l'adjectiu.",'amable',"Els acabats en -ble no canvien."),
+  pgEx("Completa: «una moixa negr_». Escriu l'adjectiu.",'negra',"Negre sí que canvia: moixa negra."),
+  pgEx("Completa: «una fera salvatg_». Escriu l'adjectiu.",'salvatge',"Salvatge és invariable."),
+  pgEx("Cert o fals? «L'adjectiu jove canvia segons si és masculí o femení.»",'fals',"Fals: un nin jove i una nina jove.")],
+ v_desin:[
+  pgEx("Completa: «Ella parl_ molt». Escriu el verb.",'parla',"Al final: a."),
+  pgEx("Completa: «Tu parl_s molt». Escriu el verb.",'parles',"Amb una lletra darrere: e."),
+  pgEx("Completa: «Na Marta obr_ la porta». Escriu el verb.",'obre',"És una excepció: obre."),
+  pgEx("Completa: «Volien escriur_». Escriu l'infinitiu.",'escriure',"Infinitius en -re: escriure."),
+  pgEx("Completa: «Ells diri_n la veritat». Escriu el verb.",'dirien',"Amb una lletra darrere: e.")]
+});
+/* els vuit mestres: qui sigui que vagis a veure, la lliçó va per ordre */
+const PG_MESTRES=[['pg_caterina','Pastisseria'],['pg_macia','Carnisseria'],['pg_antonia','Ferreria'],['pg_sergi','Gelateria'],
+ ['pg_amelia','Amèlia'],['pg_emelia','Emèlia'],['pg_ariadna','La cartera'],['pg_gaspar','Padrí Gaspar']];
+const pgCount=()=>PG_MESTRES.filter(([k])=>((state.got||{}).taught||{})[k]).length;
+const pgTeoria=(id,hola,despres)=>()=>{const g=state.got;
+ if((g.taught||{})[id])return [despres,'La lliçó ja te l\'he donada, '+state.name+'. També la tens al {r}QUADERN{/r}.'];
+ if(!g.pg_gym)return [hola,'Ja has anat al {r}Palau de Gel{/r}? Ves-hi primer i després torna: t\'explicaré una cosa.'];
+ const f=QNEU.find(x=>!qHas(x.id));return f?[hola].concat(f.says):[despres];};
+/* llista del menú */
+function pgList(){const g=state.got||{};if(!(g.vm||{}).puig||!g.pg_gym||pgCount()>=PG_MESTRES.length)return '';
+ const li=([k,n])=>'<li'+((g.taught||{})[k]?' class="ok"':'')+'>'+n+'</li>';
+ return '<div class="fc2"><ul class="dtl"><li class="h">MESTRES</li>'+PG_MESTRES.slice(0,4).map(li).join('')+'</ul><ul class="dtl"><li class="h">&nbsp;</li>'+PG_MESTRES.slice(4).map(li).join('')+'</ul></div>';}
 /* >>quadA */
 /* qui explica què: el DescripTeam, la descripció; la resta, l'adjectiu */
-const qList=n=>n.tn?QACC:n.va?QVAR:n.dt?QDESC:QUAD;
+const qList=n=>n.pg?QNEU:n.tn?QACC:n.va?QVAR:n.dt?QDESC:QUAD;
 const exClean=s=>s.trim().replace(/[’‘´`]/g,"'").replace(/\s+/g,' ').replace(/[.!]+$/,'').trim();
 function fitxaOf(n){
  const g=state.got,L=qList(n),v=(g.taught||{})[n.id];
@@ -24008,6 +24146,8 @@ function teachExercise(n){
  if(n.dt&&!g.detNora)return;
  if(n.va&&!g.fc_carpa)return;
  if(n.tn&&!g.tn_rei)return;
+ if(n.pg&&!g.pg_gym)return;
+ if(!n.dt&&!n.va&&!n.tn&&!n.pg&&!adjObert(g))return;
  const f=qList(n).find(x=>!qHas(x.id));if(!f)return;const need=4;
  wOpen(n.name,['Ara cinc exercicis, a veure si ho has entès!'],()=>{
   runExercise(n,f,(ok,tot)=>{
@@ -24035,7 +24175,8 @@ const QINDEX=[
  {t:"L'adjectiu",list:QUAD,qui:'els habitants de la vila',vis:()=>true},
  {t:'La descripció',list:QDESC,qui:'els membres del DescripTeam',vis:()=>!!(state.got||{}).detNora||dCount()>0},
  {t:'La variació lingüística',list:QVAR,qui:'els animadors de la fira',vis:()=>!!(state.got||{}).fc_carpa||qdDone(QVAR)>0},
- {t:"L'accentuació",list:QACC,qui:'els consellers del rei',vis:()=>!!(state.got||{}).tn_rei||qdDone(QACC)>0}];
+ {t:"L'accentuació",list:QACC,qui:'els consellers del rei',vis:()=>!!(state.got||{}).tn_rei||qdDone(QACC)>0},
+ {t:'La vocal neutra',list:QNEU,qui:'els veïns de Puig Nevat',vis:()=>!!((state.got||{}).vm||{}).puig||qdDone(QNEU)>0}];
 const qTops=()=>QINDEX.map((q,k)=>k).filter(k=>QINDEX[k].vis());
 const qdDone=L=>L.filter(f=>qHas(f.id)).length;
 function quadIndexPaint(){
@@ -24082,12 +24223,16 @@ function quadKey(k){
  else if(back)quadBack();
 }
 function learnFitxa(id){
- const ac=QACC.some(x=>x.id===id),va=QVAR.some(x=>x.id===id),desc=QDESC.some(x=>x.id===id),L=ac?QACC:va?QVAR:desc?QDESC:QUAD,f=L.find(x=>x.id===id);if(!f||qHas(id))return false;
+ const pg=QNEU.some(x=>x.id===id),ac=QACC.some(x=>x.id===id),va=QVAR.some(x=>x.id===id),desc=QDESC.some(x=>x.id===id),L=pg?QNEU:ac?QACC:va?QVAR:desc?QDESC:QUAD,f=L.find(x=>x.id===id);if(!f||qHas(id))return false;
  const g=state.got;if(!g.quad)g.quad={};g.quad[id]=1;const first=!g.quadern;g.quadern=1;
  const lines=[];if(first)lines.push('Has rebut: {r}QUADERN{/r}!','Hi apuntaràs la teoria que aprenguis dels habitants.');
  lines.push('Has après: {r}'+f.t+'{/r}!');
  const got="S'ha afegit al QUADERN. ("+qdDone(L)+'/'+L.length+')';
- if(ac){
+ if(pg){
+  if(qdDone(L)<L.length)lines.push(got);
+  else{lines.push('Has completat la {r}VOCAL NEUTRA{/r} al QUADERN!');lines.push('Ja estàs a punt per al {r}Palau de Gel{/r}... quan obri les portes!');}
+ }
+ else if(ac){
   if(qdDone(L)<L.length)lines.push(got);
   else{lines.push('Has completat l\'{r}ACCENTUACIÓ{/r} al QUADERN!');lines.push('Ja has après les set lliçons. Torna al {r}gran castell{/r} quan vulguis.');}
  }
@@ -24102,7 +24247,8 @@ function learnFitxa(id){
  else if(qFull()){g.quadFull=1;lines.push('Has completat el QUADERN!','He après molt, crec que aniré a veure si ja han obert el gimnàs.');}else lines.push(got);
  putSave();sfx('item');wOpen('',lines);return true;
 }
-const tLines=(id,intro)=>()=>{const g=state.got;if((g.taught||{})[id])return ['Ja t\'he explicat el que sabia, '+state.name+'. Repassa-ho al teu QUADERN!'];const f=QUAD.find(x=>!qHas(x.id));return f?[intro,'Deixa\'m que t\'expliqui una cosa sobre l\'adjectiu.'].concat(f.says):[intro];};
+const adjObert=g=>!!(g.gymTried||g.gymInfo||g.t_gym1||g.t_gymL);
+const tLines=(id,intro)=>()=>{const g=state.got;if(!(g.taught||{})[id]&&!adjObert(g))return [intro,'Ja has passat pel {r}gimnàs{/r}? Ves-hi primer i després torna: t\'explicaré una cosa.'];if((g.taught||{})[id])return ['Ja t\'he explicat el que sabia, '+state.name+'. Repassa-ho al teu QUADERN!'];const f=QUAD.find(x=>!qHas(x.id));return f?[intro,'Deixa\'m que t\'expliqui una cosa sobre l\'adjectiu.'].concat(f.says):[intro];};
 function learnNext(npcId){const g=state.got;if(!g.taught)g.taught={};if(g.taught[npcId])return;g.taught[npcId]=1;const f=QUAD.find(x=>!qHas(x.id));if(f)learnFitxa(f.id);}
 /* <<quadB */
 const IC_QUAD='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="4.5" y="2.5" width="16" height="19" rx="1.5" fill="#4f7fd9" stroke="#1d2f5a"/><rect x="7.5" y="4.5" width="11" height="15" fill="#fbf6e6" stroke="#1d2f5a"/><path d="M9 8h8M9 11h8M9 14h8M9 17h5" stroke="#8fb2e0"/><path d="M5.5 5h3M5.5 9h3M5.5 13h3M5.5 17h3" stroke="#e5e8f0" stroke-width="1.6"/></svg>';
@@ -24165,8 +24311,8 @@ const IC_CARD='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="2.
 const IC_SAVE='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="#3a5fa8" stroke="#1d2f5a"/><rect x="7.5" y="3.5" width="9" height="6" fill="#d9dce6" stroke="#1d2f5a"/><rect x="13" y="4.5" width="2" height="4" fill="#3a5fa8"/><rect x="6.5" y="12.5" width="11" height="8" fill="#f7f5ee" stroke="#1d2f5a"/><path d="M8.5 15h7M8.5 17.5h5" stroke="#8a8ea0"/></svg>';
 const IC_EXIT='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="2.5" width="11" height="19" fill="#a8723a" stroke="#4a3418"/><rect x="5.5" y="4.5" width="7" height="6" fill="#c48a50"/><rect x="5.5" y="12.5" width="7" height="7" fill="#c48a50"/><rect x="11" y="11" width="2" height="2" fill="#ffd54a"/><path d="M15 12h6.5M19 9.5L21.5 12L19 14.5" fill="none" stroke="#e5484d" stroke-width="2"/></svg>';
 function smIcon(id){return id==='bag'?BAGSVG:id==='team'?'<img alt="" src="'+lmUrl((teamOf()[0]||{}).id||'llibret')+'">':id==='map'?IC_MAP:id==='card'?IC_CARD:id==='save'?IC_SAVE:id==='dex'?IC_DEX:id==='quad'?IC_QUAD:IC_EXIT;}
-function objText(){const d=detObj();if(d)return d;const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?(g.quadFull?(g.t_gymL?'Has aconseguit la MEDALLA ADJECTIU!':(/^gym/.test(WM.id)?(!g.gymInfo?'Parla amb la recepcionista.':!g.t_gym1?'Supera la prova del 1r pis.':!g.t_gym2?'Supera la prova del 2n pis.':!g.t_gym3?'Supera la prova del 3r pis.':'Puja al terrat i venç la líder.'):(g.gymInfo?'Entra al gimnàs i supera les proves.':'Torna al gimnàs.'))):(g.gymTried||g.quadern)?'Aprèn tot el que puguis sobre l\'adjectiu! ('+qCount()+'/'+QUAD.length+')':'Ves al gimnàs de la Vila Adjectiu.'):'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
-function smenuRender(){const ob=$('#smobj');ob.innerHTML='<small>OBJECTIU</small>'+objText()+dtList()+firaList()+tnList();ob.classList.remove('hidden');const m=$('#smenu');m.innerHTML='';const its=smItems();if(smSel>=its.length)smSel=0;its.forEach((it,k)=>{const d=document.createElement('div');const c=it.c;d.innerHTML='<i>'+smIcon(it.id)+'</i><span>'+it.t+'</span>';if(k===smSel)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(smSel===k)smenuChoose();else{smSel=k;sfx('move');smenuRender();}});m.appendChild(d);});}
+function objText(){const d=detObj();if(d)return d;const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?(!(g.gymTried||g.gymInfo||g.t_gym1||g.t_gymL)&&!/^gym/.test(WM.id)?'Ves al gimnàs de la Vila Adjectiu.':g.quadFull?(g.t_gymL?'Has aconseguit la MEDALLA ADJECTIU!':(/^gym/.test(WM.id)?(!g.gymInfo?'Parla amb la recepcionista.':!g.t_gym1?'Supera la prova del 1r pis.':!g.t_gym2?'Supera la prova del 2n pis.':!g.t_gym3?'Supera la prova del 3r pis.':'Puja al terrat i venç la líder.'):(g.gymInfo?'Entra al gimnàs i supera les proves.':'Torna al gimnàs.'))):(g.gymTried||g.quadern)?'Aprèn tot el que puguis sobre l\'adjectiu! ('+qCount()+'/'+QUAD.length+')':'Ves al gimnàs de la Vila Adjectiu.'):'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
+function smenuRender(){const ob=$('#smobj');ob.innerHTML='<small>OBJECTIU</small>'+objText()+dtList()+firaList()+tnList()+pgList();ob.classList.remove('hidden');const m=$('#smenu');m.innerHTML='';const its=smItems();if(smSel>=its.length)smSel=0;its.forEach((it,k)=>{const d=document.createElement('div');const c=it.c;d.innerHTML='<i>'+smIcon(it.id)+'</i><span>'+it.t+'</span>';if(k===smSel)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(smSel===k)smenuChoose();else{smSel=k;sfx('move');smenuRender();}});m.appendChild(d);});}
 function carnetOpen(){if(W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open||W.p.moving||W.door)return;
  const c=$('#carnet');c.innerHTML='<div class="c_cd"><div class="c_hd">CARNET LLETRAMON</div><div class="c_ph"></div><div class="c_fl"><div><small>NOM</small><b></b></div><div><small>CURS</small><b></b></div><div><small>LOCALITAT</small><b>Poble Tinta</b></div></div><div class="c_st">EDICIÓ LLENGUA CATALANA</div><div class="c_bk"></div></div><div class="c_bar"><button type="button" data-a="flip">GIRAR (ENTER)</button><button type="button" data-a="close">TORNAR (ESC)</button></div>';
  carnetBack(c.querySelector('.c_bk'));c.querySelector('[data-a=flip]').addEventListener('click',e=>{e.stopPropagation();carnetFlip();});c.querySelector('[data-a=close]').addEventListener('click',e=>{e.stopPropagation();carnetClose();});
