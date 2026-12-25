@@ -23452,12 +23452,12 @@ function neoTerra(){
  for(let i=0;i<520;i++){const x=(r()*W)|0,y=(r()*H)|0;if(!neoCarrer((x/16)|0,(y/16)|0))continue;const c=['74,232,255','208,122,255','255,106,192','255,210,58'][(r()*4)|0],l=6+r()*18;for(let j=0;j<l;j+=2)R(g,x+((j>>1)&1),y+j,1,1,'rgba('+c+','+(.45*(1-j/l)).toFixed(2)+')');}
  /* circuits de llum per les voreres */
  for(let i=0;i<60;i++){let x=((r()*NEOW)|0)*16+8,y=((r()*NEOH)|0)*16+8;if(neoCarrer(x>>4,y>>4)||neoPlaca(x>>4,y>>4))continue;const c=r()<.5?'#2a7aa8':'#6a4aa8',dx=r()<.5?-1:1,dy=r()<.5?-1:1;R(g,x-2,y-2,4,4,c);R(g,x,y,dx*14,1,c);R(g,x+dx*14,y,1,dy*10,c);R(g,x+dx*14-1,y+dy*10-1,3,3,c);}
- /* el cel i la ciutat llunyana, al nord */
- {const C=['#0a0a2a','#121044','#1e155a','#2e1c6a','#4a2478','#722c80'];C.forEach((c,i)=>R(g,0,i*7,W,8,c));
-  for(let i=0;i<90;i++)R(g,(r()*W)|0,(r()*26)|0,1,1,r()<.3?'#ffffff':'#8a90d0');
-  disc(g,110,14,9,9,'#f4f0ff');disc(g,114,11,8,8,'#1e155a');
-  for(let x=0;x<W;){const w=10+((r()*20)|0),h=10+((r()*30)|0),y=46-h;R(g,x,y,w-1,h,'#161a48');R(g,x,y,w-1,1,'#4a5aa8');for(let yy=y+3;yy<44;yy+=4)for(let xx=x+2;xx<x+w-3;xx+=3)if(r()<.3)R(g,xx,yy,1,2,r()<.5?'#ffe27a':'#6af0ff');x+=w;}
-  R(g,0,42,W,6,'#0c1030');R(g,0,42,W,1,'#4ae8ff');}
+ /* al nord, la muralla de la Porta Digital: el carrer en surt per un túnel */
+ {R(g,0,0,W,46,'#2a3158');for(let x=0;x<W;x+=32){R(g,x+1,6,30,34,'#343e6c');R(g,x+1,6,30,2,'#5a68a0');R(g,x+1,6,2,34,'#46528a');R(g,x+8,14,16,3,'#141a32');R(g,x+10,15,12,1,(x>>5)&1?'#4ae8ff':'#d07aff');for(const [a,b] of[[4,9],[26,9],[4,35],[26,35]])R(g,x+a,b,2,2,'#8a96c0');}
+  R(g,0,0,W,5,'#8a96c0');R(g,0,0,W,1,'#e8eef8');R(g,0,4,W,1,'#4ae8ff');R(g,0,40,W,6,'#20264a');R(g,0,40,W,2,'#d07aff');R(g,0,46,W,3,'rgba(0,0,20,.4)');
+  /* la boca del túnel */
+  const X=27*16;R(g,X-10,0,52,48,'#c8d4ee');R(g,X-7,0,46,48,'#5a688c');R(g,X,0,32,48,'#141a32');R(g,X,0,3,48,'#8a96c0');R(g,X+29,0,3,48,'#8a96c0');R(g,X+3,0,2,48,'#4ae8ff');R(g,X+27,0,2,48,'#d07aff');
+  for(let y=4;y<48;y+=12){R(g,X+15,y,2,8,'#ffd23a');R(g,X-5,y,3,6,'#4ae8ff');R(g,X+34,y,3,6,'#d07aff');}}
  return bg;
 }
 function buildNeo(){
@@ -23484,7 +23484,6 @@ function buildNeo(){
  llum(28*16,46*16,60,'208,122,255');
  /* ---- l'entrada ---- */
  obj(25,3,1,1,neoBot('blau'),['BIP! «Benvingut a {r}Neorelat{/r}, la ciutat de les històries.»'],{sp:20,oy:-4});
- obj(30,3,2,1,tcCartell('NEORELAT ↓','CIRCUITS ↑'),['NEORELAT','La ciutat més moderna de totes.','Al capdavall, la {r}Torre del Narrador{/r}.'],{sp:30});
  {const a=neoArc('NEORELAT','lila'),w=a[0].width;O.push({x:25,y:4,w:6,h:1,img:'',spr:a,sp:12,ox:Math.round((96-w)/2),oy:-30,z:9});rect(25,4,1,1,'B');rect(30,4,1,1,'B');}
  /* els barris */
  obj(17,16,4,1,neoArc('PLANTEJAMENT','blau'),['BARRI DEL PLANTEJAMENT','«Aquí comença tot.»'],{sp:12,solid:false,oy:-28});rect(17,16,1,1,'B');rect(20,16,1,1,'B');
@@ -23524,6 +23523,10 @@ function neoVida(M,portes){
   /* la plaça respira: anelles que s'eixamplen */
   for(let k=0;k<3;k++){const u=((t+k*40)%120)/120;c.strokeStyle='rgba(150,240,255,'+(.55*(1-u)).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(28*16-cx,30*16-cy,16+u*96,10+u*60,0,0,7);c.stroke();}
  });
+ /* la llinda del túnel tapa el cap de qui hi passa */
+ M.over.push((c,cx,cy,t)=>{const x=26*16-cx,y=-cy;if(y<-20)return;c.fillStyle='#c8d4ee';c.fillRect(x-2,y,68,15);c.fillStyle='#0a0e24';c.fillRect(x,y+1,64,12);c.fillStyle=(t/30|0)&1?'#4ae8ff':'#d07aff';c.fillRect(x-2,y+14,68,2);
+  tcText({set fillStyle(v){c.fillStyle=v;},fillRect:(a,b,w,h)=>c.fillRect(a,b,w,h)},Math.round(x+32-(tcW('PORTA DIGITAL')>>1)),y+4,'PORTA DIGITAL','#ffffff');
+  for(let i=0;i<8;i++){c.fillStyle=((t/8|0)+i)%3?'#38425e':'#6affc0';c.fillRect(x+4+i*8,y+17,2,2);}});
  M.over.push((c,cx,cy,t)=>{
   const R2=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h);},vis=(x,y,m)=>x-cx>-m&&x-cx<VW+m&&y-cy>-m&&y-cy<VH+m,MW=NEOW*16;
   /* cotxes voladors amb el seu deixant i l'ombra a terra */
@@ -23726,7 +23729,7 @@ function neoPorta(M){
  let estat=-1;
  M.under.push(()=>{const o=state.got.tc_porta?1:0;if(o===estat)return;estat=o;porta.spr=o?oberta:tancada;
   for(let y=76;y<=80;y++)for(const x of[19,20]){const k=x+','+y;M.T[y][x]=o?'.':'B';if(o)delete M.signs[k];else if(orig[k])M.signs[k]=orig[k];}
-  for(const x of[19,20]){const k=x+',76';if(o)M.warps[k]={to:'neo',x:x+8,y:1,dir:0,walk:1};else delete M.warps[k];}
+  for(const x of[19,20]){const k=x+',76';if(o)M.warps[k]={to:'neo',x:x+8,y:2,dir:0,walk:1};else delete M.warps[k];}
  });
  return M;
 }
