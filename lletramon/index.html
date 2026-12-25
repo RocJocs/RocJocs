@@ -1112,6 +1112,9 @@ function sfx(name){
   case 'cry_dronet':{[0,.12,.24].forEach((o,i)=>tone('square',880+i*220,t+o,.08,.05,D,990+i*240));tone('sawtooth',190,t,.4,.04,D,230);break;}
   case 'cry_xatet':{[1046,1568,1318,2093].forEach((f,i)=>tone('sine',f,t+i*.09,.1,.09,D,f*1.05));break;}
   case 'cry_pilet':{tone('sawtooth',160,t,.45,.06,D,960);noiseHit(t+.34,.14,.07,D,4200);tone('square',1318,t+.46,.12,.05,D,1760);break;}
+  case 'bt_entra':{[0,.07,.14,.21,.28,.35].forEach((o,i)=>tone('triangle',392*Math.pow(1.19,i),t+o,.1,.06,D,470*Math.pow(1.19,i)));noiseHit(t+.5,.25,.09,D,3600);tone('sine',1568,t+.52,.3,.08,D,2093);tone('sine',130,t+.82,.14,.12,D,60);break;}
+  case 'bt_torna':{tone('sine',1760,t,.5,.08,D,330);tone('triangle',880,t+.06,.5,.05,D,165);[0,.1,.2].forEach((o,i)=>tone('sine',2093-i*260,t+.3+o,.08,.04,D,2600-i*260));break;}
+  case 'bt_cau':{noiseHit(t,.1,.1,D,1800);[0,.16,.32].forEach(o=>tone('square',260,t+o,.07,.05,D,180));tone('sawtooth',520,t+.5,.75,.07,D,70);noiseHit(t+1.15,.3,.11,D,300);tone('sine',90,t+1.15,.25,.14,D,45);break;}
   case 'cry_llunet':{[659,880,784,1047].forEach((f,i)=>tone('sine',f,t+i*.12,.22,.1,D,f*1.01));tone('triangle',330,t,.5,.06,D,440);break;}
   case 'cry_llibret':{tone('triangle',260,t,.16,.12,D,520);tone('square',300,t,.16,.04,D,600);noiseHit(t,.1,.07,D,5000);tone('triangle',520,t+.18,.12,.1,D,330);tone('triangle',690,t+.3,.2,.1,D,880);noiseHit(t+.3,.08,.05,D,6000);break;}
   case 'cry_tintet':{tone('sine',500,t,.12,.2,D,1000);tone('sine',1000,t+.14,.1,.16,D,420);tone('sine',420,t+.28,.22,.2,D,160);tone('triangle',840,t+.14,.08,.05,D);noiseHit(t+.3,.08,.04,D,3000);break;}
@@ -25490,6 +25493,80 @@ function btAttack(by,onHit){
 }
 /* ===== FI COMBATS ===== */
 /* si tens més d'un lletramon, abans de cada combat (i de cada tanda) tries quin surt */
+/* ===== ENTRADES, RELLEUS I DERROTES DELS LLETRAMON ===== */
+const BTA_LL=['A','À','B','Ç','E','È','É','I','L·L','M','N','O','Ò','R','S','X','?','!'];
+const BTA_COL={o:['#ffffff','#ffd23a','#ff8a5a','#ff5a7a'],p:['#ffffff','#8af4ff','#6aff9a','#ffe27a']};
+function btaLlenc(){
+ let c=$('#btent');if(!c){c=document.createElement('canvas');c.id='btent';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6';$('#bt').appendChild(c);}
+ const bt=$('#bt'),w=bt.clientWidth,h=bt.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}return c;
+}
+/* fa córrer una animació: l'element del lletramon amb els seus fotogrames i les lletres al llenç */
+function btaFes(side,ms,frames,pinta,final){
+ const im=$(side==='p'?'#btp_lm':'#bto_lm'),c=btaLlenc(),g=c.getContext('2d');
+ const rb=$('#bt').getBoundingClientRect(),r=im.getBoundingClientRect();
+ const P={x:r.left-rb.left+r.width/2,y:r.top-rb.top+r.height/2,s:im.offsetWidth||r.width,u:Math.max(2,Math.round(c.width/115)),
+  cx:side==='p'?0:c.width,cy:side==='p'?c.height*.62:c.height*.12,cols:BTA_COL[side]};
+ im.style.transition='none';
+ const a=im.animate(frames(P),{duration:ms,fill:'forwards',easing:'linear'});
+ return new Promise(done=>{const t0=performance.now();let acabat=false;
+  const fi=()=>{if(acabat)return;acabat=true;final(im);a.cancel();void im.offsetWidth;im.style.transition='';g.clearRect(0,0,c.width,c.height);done();};
+  const pas=now=>{if(acabat)return;const u=Math.min(1,(now-t0)/ms);g.clearRect(0,0,c.width,c.height);if(!(btStg&&btStg.calm))pinta(g,u,P);if(u<1)requestAnimationFrame(pas);else fi();};
+  requestAnimationFrame(pas);setTimeout(fi,ms+400);});
+}
+const btaQ=(g,x,y,m,col,al)=>{if(al<=0)return;g.globalAlpha=Math.min(1,al);g.fillStyle='#1c1830';g.fillRect(Math.round(x-m/2)-1,Math.round(y-m/2)-1,m+2,m+2);g.fillStyle=col;g.fillRect(Math.round(x-m/2),Math.round(y-m/2),m,m);g.globalAlpha=1;};
+const btaLletra=(g,ch,x,y,m,col,al,gir)=>{if(al<=0)return;g.save();g.globalAlpha=Math.min(1,al);g.translate(x,y);g.rotate(gir||0);g.font='bold '+Math.round(m)+'px monospace';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=Math.max(3,m/4);g.strokeStyle='#1c1830';g.strokeText(ch,0,0);g.fillStyle=col;g.fillText(ch,0,0);g.restore();};
+const btaEstel=(g,x,y,r,col,al)=>{if(al<=0)return;g.globalAlpha=Math.min(1,al);g.fillStyle=col;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,d=i%2?r*.35:r;g[i?'lineTo':'moveTo'](x+Math.cos(a)*d,y+Math.sin(a)*d);}g.closePath();g.fill();g.globalAlpha=1;};
+const btaAnell=(g,x,y,rx,w,col,al)=>{if(al<=0)return;g.globalAlpha=Math.min(1,al);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.ellipse(x,y,rx,rx*.72,0,0,Math.PI*2);g.stroke();g.globalAlpha=1;};
+const BTA_BLANC='brightness(0) invert(1)';
+/* entra: un remolí de lletres que es tanca i el lletramon surt de la llum */
+function btEntra(side){
+ sfx('bt_entra');
+ return btaFes(side,1050,()=>[
+  {offset:0,opacity:0,transform:'scale(.1)',filter:BTA_BLANC},{offset:.42,opacity:0,transform:'scale(.1)',filter:BTA_BLANC},
+  {offset:.5,opacity:1,transform:'scale(.55)',filter:BTA_BLANC},{offset:.64,opacity:1,transform:'scale(1.22)',filter:BTA_BLANC},
+  {offset:.74,opacity:1,transform:'translateY(0) scale(.94,1.08)',filter:'brightness(1.6)'},{offset:.84,opacity:1,transform:'translateY(6%) scale(1.14,.86)',filter:'none'},
+  {offset:.92,opacity:1,transform:'translateY(-4%) scale(.96,1.05)',filter:'none'},{offset:1,opacity:1,transform:'translateY(0) scale(1)',filter:'none'}],
+ (g,u,P)=>{const S=P.s;
+  if(u<.52){const k=u/.5;for(let i=0;i<14;i++){const q=Math.min(1,Math.max(0,k*1.25-i*.018)),a=i*.449+q*5,d=S*1.15*(1-q*q);btaLletra(g,BTA_LL[(i*5)%BTA_LL.length],P.x+Math.cos(a)*d,P.y+Math.sin(a)*d*.75,S*.26*(1-q*.4),P.cols[i%4],Math.min(1,k*5)*(q<.97?1:0),a);}
+   for(let i=0;i<3;i++)btaAnell(g,P.x,P.y,S*(.75-i*.18)*(1-k)+4,P.u,P.cols[1],k*.8);
+   btaEstel(g,P.x,P.y,S*.3*k*k,'#ffffff',k);}
+  else{const v=(u-.52)/.48;btaEstel(g,P.x,P.y,S*.62*(1-v*2.2),'#ffffff',1-v*2.2);btaAnell(g,P.x,P.y,S*(.2+v*1.1),P.u*3*(1-v)+1,P.cols[1],1-v*1.4);btaAnell(g,P.x,P.y,S*(.1+v*.8),P.u,'#ffffff',1-v*1.6);
+   for(let i=0;i<18;i++){const a=i*.349+.1,d=S*(.3+(.5+(i%3)*.18)*Math.min(1,v*1.7));btaQ(g,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d*.75+S*.35*v*v,P.u*(i%3?2:3),P.cols[i%4],1.4-v*1.6);}
+   if(v>.35){const w=(v-.35)/.65;for(let i=0;i<10;i++){const s=i%2?1:-1,d=S*(.15+(i>>1)*.09)*(.5+w);btaQ(g,P.x+s*d,P.y+S*.42-Math.sin(w*Math.PI)*P.u*(2+i%3),P.u*2,'#e8e4d8',1-w);}}}},
+ im=>{im.classList.remove('faint');im.classList.add('on');});
+}
+/* torna: es torna llum i les lletres se'l duen cap al seu entrenador */
+function btTorna(side){
+ sfx('bt_torna');
+ return btaFes(side,850,P=>{const dx=(P.cx-P.x)*.55,dy=(P.cy-P.y)*.55;return[
+  {offset:0,opacity:1,transform:'translate(0,0) scale(1)',filter:'none'},{offset:.14,opacity:1,transform:'translate(0,-5%) scale(1.1)',filter:'brightness(1.8)'},
+  {offset:.28,opacity:1,transform:'translate(0,0) scale(1.04,.96)',filter:BTA_BLANC},{offset:.5,opacity:1,transform:'translate(0,0) scale(.55,1.15)',filter:BTA_BLANC},
+  {offset:.9,opacity:.4,transform:'translate('+dx+'px,'+dy+'px) scale(.08)',filter:BTA_BLANC},{offset:1,opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.05)',filter:BTA_BLANC}];},
+ (g,u,P)=>{const S=P.s;if(u<.4)btaAnell(g,P.x,P.y,S*(.8-u*1.6),P.u*2,P.cols[1],u*3);
+  for(let i=0;i<22;i++){const q=(u-.22-i*.022)/.34;if(q<0||q>1)continue;const a=i*2.4,x0=P.x+Math.cos(a)*S*.36,y0=P.y+Math.sin(a)*S*.36,e=q*q,x=x0+(P.cx-x0)*e,y=y0+(P.cy-y0)*e+Math.sin(q*Math.PI)*((i%5)-2)*S*.14;
+   if(i%2)btaLletra(g,BTA_LL[(i*7)%BTA_LL.length],x,y,S*.22*(1-q*.4),P.cols[i%4],1.2-q,q*4);else btaQ(g,x,y,P.u*3,P.cols[i%4],1.2-q);}},
+ im=>im.classList.remove('on','faint'));
+}
+/* es debilita: tremola, veu estrelletes, cau i deixa anar les lletres */
+function btCau(side){
+ sfx('bt_cau');
+ const dir=side==='p'?-1:1,fr=(o,x,y,r,sx,sy,f,al)=>({offset:o,opacity:al===undefined?1:al,transform:'translate('+x+'%,'+y+'%) rotate('+r*dir+'deg) scale('+sx+','+sy+')',filter:f});
+ return btaFes(side,1550,()=>[
+  fr(0,0,0,0,1,1,'none'),fr(.05,-9,0,-6,1,1,'brightness(2.4)'),fr(.1,8,0,6,1,1,'none'),fr(.15,-7,0,-5,1,1,'brightness(2.4)'),fr(.2,6,0,4,1,1,'none'),fr(.26,0,0,0,1,1,'saturate(.6)'),
+  fr(.36,-3,0,-8,1,1,'saturate(.5)'),fr(.46,3,0,8,1,1,'saturate(.4)'),fr(.56,0,-7,0,.96,1.06,'saturate(.3)'),
+  fr(.72,4,16,20,1.04,.8,'grayscale(1) brightness(.85)'),fr(.84,6,30,28,1.2,.5,'grayscale(1) brightness(.7)',.85),fr(1,6,42,30,1.3,.12,'grayscale(1) brightness(.5)',0)],
+ (g,u,P)=>{const S=P.s;
+  if(u<.22)for(let i=0;i<3;i++){const a=i*2.1+Math.floor(u*30);btaEstel(g,P.x+Math.cos(a)*S*.3,P.y+Math.sin(a)*S*.25,S*.17,i?'#ffd23a':'#ffffff',1);}
+  if(u>.2&&u<.74){const v=(u-.2)/.54;for(let i=0;i<4;i++){const a=v*11+i*1.571;btaEstel(g,P.x+Math.cos(a)*S*.38,P.y-S*.42+Math.sin(a)*S*.1,S*.09,i%2?'#ffd23a':'#fff6c0',v<.85?1:(1-v)*6);}}
+  if(u>.55){const v=(u-.55)/.45;for(let i=0;i<12;i++){const a=i*.524,d=S*(.15+v*(.45+(i%3)*.14));btaLletra(g,BTA_LL[(i*3)%BTA_LL.length],P.x+Math.cos(a)*d,P.y-Math.abs(Math.sin(a))*S*.35*Math.sin(v*Math.PI)+S*.42*v*v,S*.2,i%2?'#c8c4d8':P.cols[1],1.25-v*1.25,v*3*(i%2?1:-1));}
+   if(v>.4){const w=(v-.4)/.6;for(let i=0;i<14;i++){const s=i%2?1:-1,d=S*(.1+(i>>1)*.075)*(.6+w);btaQ(g,P.x+s*d,P.y+S*.46-Math.sin(w*Math.PI)*P.u*(2+i%4),P.u*(2+i%2),i%3?'#d8d4c8':'#aaa49a',1-w);}}}},
+ im=>{im.classList.add('faint');});
+}
+/* ja és a l'escenari: un botet per respondre quan el criden */
+function btBot(side){
+ const im=$(side==='p'?'#btp_lm':'#bto_lm');im.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(0) scale(1.1,.88)'},{transform:'translateY(-18%) scale(.95,1.08)'},{transform:'translateY(0) scale(1.06,.94)'},{transform:'translateY(0) scale(1)'}],{duration:520});
+ return sleep(520);
+}
 async function btPickLm(tm){
  const qe=$('#btq');qe.textContent='Quin lletramon vols treure?';qe.classList.remove('hidden');
  const p=btAsk(tm.map(t=>({t:LM[t.id].n,tf:true}))),a=$('#bta');a.classList.add('team');if(tm.length>2)a.classList.add(tm.length===3?'t3':'t4');
@@ -25520,12 +25597,12 @@ async function battleRun(n,practice){
  for(let r=0;r<rounds.length&&!fail;r++){
   const qs=rounds[r].qs;let opHP=qs.length;
   if(r)setOpp(rounds[r].lm);
-  $('#bto_lm').classList.add('on');$('#bto_box').classList.add('on');sfx('cry_'+opp.id);
-  await btSay(art+'{r}'+n.name+'{/r} treu {r}'+theirs.n+'{/r}!');
-  if(tm.length>1){const t=await btPickLm(tm);setMine(t);}
+  $('#bto_box').classList.add('on');const _eo=btEntra('o');setTimeout(()=>sfx('cry_'+opp.id),520);
+  await btSay(art+'{r}'+n.name+'{/r} treu {r}'+theirs.n+'{/r}!');await _eo;
+  if(tm.length>1){const t=await btPickLm(tm),nou=t.id!==mine0.id;if(r&&nou){const v=btTorna('p');await btSay('Torna, {r}'+mine.n+'{/r}!');await v;}if(!r||nou)setMine(t);}
   if(!r){$('#btp_tr').classList.add('out');await sleep(450);}
-  $('#btp_lm').classList.add('on');$('#btp_box').classList.add('on');sfx('cry_'+mine0.id);
-  await btSay('Endavant, {r}'+mine.n+'{/r}!');
+  $('#btp_box').classList.add('on');const _ja=$('#btp_lm').classList.contains('on'),_ep=_ja?btBot('p'):btEntra('p');setTimeout(()=>sfx('cry_'+mine0.id),_ja?100:520);
+  await btSay('Endavant, {r}'+mine.n+'{/r}!');await _ep;
   for(let i=0;i<qs.length;i++){
    const q=qs[i],last=r===rounds.length-1&&i===qs.length-1;
    const qe=$('#btq');qe.textContent=q.q;qe.classList.remove('hidden');
@@ -25557,11 +25634,11 @@ async function battleRun(n,practice){
   $('#bt').classList.remove('faces');
   $('#btq').classList.add('hidden');$('#btimg').classList.add('hidden');
   /* entre tandes: el lletramon rival cau i en surt un altre */
-  if(!fail&&r<rounds.length-1){btHP('bto_box',0);await sleep(500);$('#bto_lm').classList.add('faint');sfx('item');await btSay('{r}'+theirs.n+'{/r} ja no pot més!');$('#bto_box').classList.remove('on');}
+  if(!fail&&r<rounds.length-1){btHP('bto_box',0);await sleep(500);const _co=btCau('o');await btSay('{r}'+theirs.n+'{/r} ja no pot més!');await _co;sfx('item');$('#bto_box').classList.remove('on');}
  }
  const pass=!fail&&ok>=n.need&&(maxE===null||bad<=maxE);
- if(pass){btHP('bto_box',0);await sleep(500);$('#bto_lm').classList.add('faint');sfx('item');await btSay('Has encertat {r}'+ok+' de '+nq+'{/r}! '+theirs.n+' ja no pot més. {r}Has guanyat!{/r}');}
- else{btHP('btp_box',0);await sleep(500);$('#btp_lm').classList.add('faint');sfx('back');if(n.strict)await btSay('En aquesta prova no se pot fallar cap resposta!');if(maxE!==null&&bad>maxE)await btSay((maxE===1?'Aquí només se pot fallar {r}una{/r} resposta... ':'Aquí només se poden fallar {r}'+(maxE===2?'dues':maxE)+'{/r} respostes... ')+mine.n+' ja no pot més.');else await btSay('Només has encertat {r}'+ok+' de '+nq+'{/r}... '+mine.n+' ja no pot més.');}
+ if(pass){btHP('bto_box',0);await sleep(500);await btCau('o');sfx('item');await btSay('Has encertat {r}'+ok+' de '+nq+'{/r}! '+theirs.n+' ja no pot més. {r}Has guanyat!{/r}');}
+ else{btHP('btp_box',0);await sleep(500);await btCau('p');if(n.strict)await btSay('En aquesta prova no se pot fallar cap resposta!');if(maxE!==null&&bad>maxE)await btSay((maxE===1?'Aquí només se pot fallar {r}una{/r} resposta... ':'Aquí només se poden fallar {r}'+(maxE===2?'dues':maxE)+'{/r} respostes... ')+mine.n+' ja no pot més.');else await btSay('Només has encertat {r}'+ok+' de '+nq+'{/r}... '+mine.n+' ja no pot més.');}
  if(pass){
   const a=practice?null:awardXp(n);
   if(practice)await btSay('Això ha estat un repàs: aquesta vegada no hi ha punts d\'experiència.');
