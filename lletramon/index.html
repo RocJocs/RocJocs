@@ -1042,7 +1042,7 @@ function gtrV(f,t,d,v,dest){
 }
 function timp(t,v,dest){tone('sine',105,t,.4,v,dest,42);noiseHit(t,.08,v*.35,dest,0,500);}
 function playV(V,f,t,d,dest){
- if(V.type==='celesta')neuCelesta(f,t,d,V.v,dest);else if(V.type==='llaut')mvLaut(f,t,d,V.v,dest);else if(V.type==='xeremia')mvXeremia(f,t,d,V.v,dest);else if(V.type==='theremin')hwTheremin(f,t,d,V.v,dest);else if(V.type==='xylo')hwXylo(f,t,d,V.v,dest);else if(V.type==='organ')hwOrgan(f,t,d,V.v,dest);
+ if(V.type==='egtr')neoGuitar(f,t,d,V.v,dest);else if(V.type==='celesta')neuCelesta(f,t,d,V.v,dest);else if(V.type==='llaut')mvLaut(f,t,d,V.v,dest);else if(V.type==='xeremia')mvXeremia(f,t,d,V.v,dest);else if(V.type==='theremin')hwTheremin(f,t,d,V.v,dest);else if(V.type==='xylo')hwXylo(f,t,d,V.v,dest);else if(V.type==='organ')hwOrgan(f,t,d,V.v,dest);
  else if(V.type==='synth')synthL(f,t,d,V.v,dest);else if(V.type==='gtr')gtrV(f,t,d,V.v,dest);else if(V.type==='brass')brass(f,t,d,V.v,dest);else if(V.type==='flute')flute(f,t,d,V.v,dest);else if(V.type==='pad')padv(f,t,d,V.v,dest);else tone(V.type,f,t,d,V.v,dest);
 }
 function beep(f=440,d=.05,v=.035){
@@ -1468,20 +1468,41 @@ function tcPerc(S,when){
  buildTrack=function(name){const B=fet(name);if(name==='tec'&&!B.capes){B.capes=1;B.voices[1].ev=parseSeq(prog.map(baix).join(' ')).ev;B.voices[1].gate=.75;B.voices[1].capa='baix';['arp','flauta','doble','neu'].forEach((c,i)=>{B.voices[5+i].capa=c;});}return B;};
 }
 /* ===================== MÚSICA DE NEORELAT (original) ===================== */
-/* electrònica nocturna: bombo suau, palmes de sintetitzador i un platet ràpid */
+/* rock elèctric: guitarra solista amb distorsió i vibrato, guitarra rítmica, baix a corxeres i bateria */
+let NEO_DIST=null;
+function neoGuitar(f,t,d,v,dest){
+ const c=AU.ctx;if(!NEO_DIST){NEO_DIST=new Float32Array(513);for(let i=0;i<513;i++){const x=i/256-1;NEO_DIST[i]=Math.tanh(7*x);}}
+ const pre=c.createGain(),ws=c.createWaveShaper(),hp=c.createBiquadFilter(),mid=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain(),end=t+d+.08;g.gain.value=0;
+ pre.gain.value=.7;ws.curve=NEO_DIST;hp.type='highpass';hp.frequency.value=140;mid.type='peaking';mid.frequency.value=1100;mid.Q.value=.9;mid.gain.value=6;lp.type='lowpass';lp.frequency.value=3400;
+ const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.6;lg.gain.setValueAtTime(0,t);if(d>.3){lg.gain.setValueAtTime(0,t+.18);lg.gain.linearRampToValueAtTime(f*.012,t+.34);}lfo.connect(lg);
+ for(const det of[1,1.006]){const o=c.createOscillator();o.type=det===1?'sawtooth':'square';
+  /* la nota hi arriba estirant la corda */
+  o.frequency.setValueAtTime(f*det*(d>.3?.944:1),t);o.frequency.exponentialRampToValueAtTime(f*det,t+.06);lg.connect(o.frequency);o.connect(pre);o.start(t);o.stop(end);}
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(v*.6,t+Math.max(.04,d));g.gain.exponentialRampToValueAtTime(.0001,end);
+ pre.connect(ws);ws.connect(hp);hp.connect(mid);mid.connect(lp);lp.connect(g);g.connect(dest);lfo.start(t);lfo.stop(end);
+}
+/* bateria: bombo, caixa, plats i un redoble cada quatre compassos */
 function neoPerc(S,when){
- const q=S.pstep%8,b=(S.pstep/8)|0;
- if(q===0||q===4)tone('sine',120,when,.18,.07,S.g,44);
- if(q===2||q===6)hwNoise(when,.09,.014,S.g,2600);
- hwNoise(when,q%2?.05:.02,q%2?.007:.0035,S.g,9000);
- if(b%4===3&&q===7){tone('square',1760,when,.08,.006,S.g,3520);}
+ const q=S.pstep%8,b=(S.pstep/8)|0,redoble=b%4===3&&q>=5;
+ if(q===0||q===4||(q===3&&b%2))tone('sine',150,when,.16,.11,S.g,45);
+ if(q===2||q===6){noiseHit(when,.12,.05,S.g,1500);tone('triangle',210,when,.09,.035,S.g,120);}
+ hwNoise(when,q%2?.035:.06,q%2?.008:.012,S.g,8000);
+ if(redoble){noiseHit(when,.07,.032,S.g,1200);tone('sine',260-q*22,when,.12,.05,S.g,90);}
+ if(q===0&&b%8===0)hwNoise(when,.7,.02,S.g,5000);
 }
 {
- const prog=['Am','F','C','G','Am','F','G','G','Dm','Am','F','C','Dm','F','G','Am'];
- const lead=['A5:.5 E6:.5 C6:.5 E6:.5 A6:1.5 G6:.5','F6:1 C6:1 A5:1 C6:1','E6:.5 G6:.5 C7:1 B6:1 G6:1','D6:2 G6:1 B6:1','C7:1 B6:.5 A6:.5 E6:2','F6:.5 A6:.5 C7:1 A6:1 F6:1','G6:1 D6:1 B5:1 D6:1','G6:3 R:1',
-  'F6:1 A6:1 D6:1 F6:1','E6:1 C6:1 A5:2','A5:.5 C6:.5 F6:.5 A6:.5 G6:1 F6:1','E6:1 G6:1 C6:2','D6:.5 F6:.5 A6:1 D7:1 C7:1','A6:1 F6:1 C7:1 A6:1','B6:1 G6:1 D6:1 G6:1','A6:3 R:1'];
- TRACKS.neo={bpm:108,perc:'neo',eco:1,ltype:'square',lg:.5,lv:.03,pad:.005,bv:.075,bg:.9,prog,lead,bass:bassH,extra:[{type:'celesta',v:.014,s:prog.map(arp8).join(' ')}]};
- TRACKS.neo_dins={bpm:86,eco:1,ltype:'celesta',lg:.9,lv:.034,pad:.005,bv:.055,bg:.9,prog,lead,bass:bassH,extra:[{type:'flute',v:.008,s:prog.map(c=>`${CH[c][1].replace(/\d/,d=>+d+1)}:2 ${CH[c][2].replace(/\d/,d=>+d+1)}:2`).join(' ')}]};
+ const prog=['Am','Am','F','G','Am','Am','F','G','C','G','Am','F','Dm','F','E','E'];
+ const lead=['A4:.5 C5:.5 E5:.5 A5:1 G5:.5 E5:1','R:.5 A4:.5 C5:.5 E5:.5 D5:.5 C5:.5 A4:1','F5:1.5 E5:.5 C5:.5 A4:.5 C5:1','D5:.5 G5:.5 B5:1.5 A5:.5 G5:1',
+  'A5:1.5 E5:.5 G5:.5 A5:.5 C6:1','B5:.5 A5:.5 E5:1 R:.5 E5:.5 G5:1','A5:.5 F5:.5 A5:.5 C6:1.5 A5:1','B5:2 D6:1 B5:1',
+  'E6:1.5 D6:.5 C6:1 G5:1','D6:1 B5:.5 G5:.5 B5:1 D6:1','C6:.5 E6:.5 A5:2 B5:.5 C6:.5','A5:1 F5:.5 A5:.5 C6:2',
+  'D6:.5 C6:.5 A5:.5 F5:.5 D5:.5 F5:.5 A5:1','F5:.5 A5:.5 C6:.5 F6:1.5 E6:.5 C6:.5','E6:2 D6:.5 B5:.5 G#5:1','E5:.5 G#5:.5 B5:.5 D6:.5 E6:2'];
+ /* acords de quinta, curts i amb accent */
+ const ritme=n=>c=>{const x=n[c];return`${x}:.5 ${x}:.5 ${x}:1 ${x}:.5 ${x}:.5 ${x}:1`;};
+ const baix=c=>`${RT[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.5 ${FI[c]}:.5 ${RT[c]}:.5`;
+ TRACKS.neo={bpm:138,perc:'neo',eco:1,ltype:'egtr',lg:.95,lv:.034,pad:.002,bv:.085,bg:.75,prog,lead,bass:baix,
+  extra:[{type:'egtr',v:.012,gate:.55,s:prog.map(ritme(RT)).join(' ')},{type:'egtr',v:.01,gate:.55,s:prog.map(ritme(FI)).join(' ')}]};
+ /* als interiors, la mateixa cançó amb la guitarra neta i tranquil·la */
+ TRACKS.neo_dins={bpm:96,eco:1,ltype:'llaut',lg:.95,lv:.05,pad:.005,bv:.055,bg:.9,prog,lead,bass:bassH,extra:[{type:'llaut',v:.016,s:prog.map(arp8).join(' ')}]};
 }
 function parseSeq(str){const ev=[];let t=0;str.trim().split(/\s+/).forEach(tok=>{const[p,d]=tok.split(':'),du=parseFloat(d);if(p!=='R')ev.push({t,f:nf(p),d:du});t+=du;});return{ev,len:t};}
 function buildTrack(name){
