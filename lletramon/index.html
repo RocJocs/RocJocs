@@ -22717,7 +22717,10 @@ function tcNora(){
  },350);
 }
 function tcAuto(){
- const g=state.got,P=W.p;if(!g||!WM||WM.id!=='tec'||g.tc_nora)return false;
+ const g=state.got,P=W.p;if(!g||!WM||WM.id!=='tec')return false;
+ /* una partida guardada on ara hi ha la porta o darrere la tanca torna al camí */
+ if(!P.moving&&P.ty>=76){P.tx=P.ntx=19;P.ty=P.nty=75;folReset();return false;}
+ if(g.tc_nora)return false;
  if(P.moving||W.door||W.cool>0||WD.open||W.intro||P.ty<49||P.ty>52||P.tx<25||P.tx>28)return false;
  tcNora();return true;
 }
