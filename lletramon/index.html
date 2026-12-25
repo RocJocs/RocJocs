@@ -8156,6 +8156,15 @@ const pgFlocC=(x,y,c)=>{R(x-1,y,3,1,c);R(x,y-1,1,3,c);};
   no('ivan',o,{g:1,cos:d=>{if(d!==1){R(5,15,3,3,'#4ae8ff');R(11,17,3,3,'#ffd23a');R(6,19,2,2,'#ff6ac0');}},
    cap:d=>{if(d===0){R(9,6,6,4,'rgba(106,255,192,.8)');R(8,7,1,1,'#c8d4ee');}else if(d===2)R(2,6,6,4,'rgba(106,255,192,.8)');},
    ma:(d,f)=>{const x=d===2?-1:14;if(d!==1){R(x,f===1?11:17,5,6,'#c8d4ee');R(x+1,f===1?12:18,3,3,f===2?'#ff6ac0':'#4ae8ff');R(d===2?3:13,f===1?15:20,2,2,o.skin);}}});}
+ /* el guardià de la torre: capa lila, gorra de plat i galons */
+ {const o=mvO('#e0a880','#c8c8d8','short','#2a2a68','#1a1a40',{shoes:'#10102a',mouth:'#a04a40',iris:'#3a2a6a',collar:'#ffd23a'});
+  no('bernat',o,{g:1,cos:d=>{if(d===0){R(4,15,2,8,'#7a3ab8');R(12,15,2,8,'#7a3ab8');for(let y=16;y<22;y+=2){R(8,y,2,1,'#ffd23a');}R(6,15,1,1,'#4ae8ff');}else if(d===1){R(4,14,10,10,'#7a3ab8');R(5,22,8,2,'#5a2a90');R(8,16,2,5,'#d07aff');}},
+   cap:d=>{R(3,0,12,3,'#3a2a80');R(2,3,14,1,'#ffd23a');R(4,-1,10,1,'#4a3aa0');if(d===0)R(8,1,2,2,'#6affc0');}});}
+ /* els guardians de la torre */
+ for(const [id,skin,hair,st,top,bot,x] of[['eco','#c8f0ff','#4ae8ff','bob','#d8f8ff','#6ab8d8',0],['mireia','#e8b890','#a83a2a','bun','#2a9a7a','#38425e',1],['omar','#c88a60','#1a1420','short','#7a3ab8','#2a2448',2],['bruna','#f0c8a8','#e8c04a','long','#d88a1a','#3a2a58',3]]){
+  const o=mvF(skin,hair,st,top,bot,{shoes:'#1a1a30',mouth:'#a04a50',iris:'#2a5a8a',collar:'#ffffff'});
+  no(id,o,{g:1,cos:d=>{if(d!==1){if(x===0){R(8,15,2,8,'#ffffff');R(7,16,4,1,'#4ae8ff');}else if(x===1){R(5,16,8,6,'#8a6a42');R(6,17,2,3,'#c8d4ee');R(10,17,2,2,'#ffd23a');}else if(x===2){R(6,15,6,2,'#20242e');R(7,17,4,4,'#38425e');R(8,18,2,2,'#4ae8ff');}else{R(4,18,10,5,'#f4f0e0');R(5,19,7,1,'#3a68c0');R(5,21,5,1,'#3a68c0');}}},
+   cap:d=>{if(x===0){R(2,-1,14,2,'#ffffff');R(8,-4,2,3,'#4ae8ff');}else if(x===1){if(d!==1){R(4,5,4,3,'#6affc0');R(10,5,4,3,'#6affc0');}}else if(x===2){R(2,1,14,2,'#d07aff');R(1,6,2,5,'#20242e');R(15,6,2,5,'#20242e');}else{R(3,0,12,3,'#ffd23a');R(2,3,14,1,'#c8861a');}}});}
  /* el drac petit, fugit d'un conte */
  C.ne_neo_fogueto=(d,f)=>{const v='#3ac878',cl='#7ae8a8',fo='#1a6a40',y=f===1?-1:0;
   disc(g,9,26,7,1.8,'rgba(10,10,40,.3)');
@@ -8563,7 +8572,7 @@ for(const k of['reina','boreal','iris','nil','grevol'])PALS['mv_'+k]={cos:'mv_'+
 for(const k of['sibilla','ponc','elisenda','aldonca','baro','buit'])PALS['mv_'+k]={cos:'mv_'+k};
 for(const k of['pregoner','sentinella','g_simo','g_agnes','frare','campaner','escombra','astroleg','picapedrer','llenyater','bufo','trobador','tragafoc','formatgera','terrissaire','drapera','fruitera','flequera','peixater','florista','especier','nin_espasa','nina_cercol','nina_molinet','aiguader','cavaller_agut','cavallera_plana','herald','escuder','dama','pescador','bugadera','mosso','porquera','gallinera','pages','arquera','apicultora','pelegri','pintora','falconera','mossen','monja','cantaire','copista','iluminadora','herbolaria','nin_refredat','teixidora','aprenenta_teler','forner','aprenent_forn','ferrer','manxaire','tavernera','adormit','joglaressa','jugador','jugadora','molinera','mossa_estable','ferrador','bertran','blanca','ramon','isabel','guillem','violant','arnau','cavaller_rei'])PALS['mv_'+k]={cos:'mv_'+k};
 for(let i=0;i<76;i++)PALS['fc_g'+i]={cos:'fc_g'+i};
-for(const k of['pixel','carlota','vicenc','aitana','rafel','noemi','enzo','irina','sofia','hug','damia','ursula','oleguer','lluna','nil','didac','tomas','barbet','berta','teo','segui','gloria','nura','arnau','rosa','ivan','fogueto'])PALS['ne_neo_'+k]={cos:'ne_neo_'+k};
+for(const k of['eco','mireia','omar','bruna','bernat','pixel','carlota','vicenc','aitana','rafel','noemi','enzo','irina','sofia','hug','damia','ursula','oleguer','lluna','nil','didac','tomas','barbet','berta','teo','segui','gloria','nura','arnau','rosa','ivan','fogueto'])PALS['ne_neo_'+k]={cos:'ne_neo_'+k};
 for(const k of['roger','xusca','bit'])PALS['ne_tc_'+k]={cos:'ne_tc_'+k};
 for(const k of['aina','biel','marga','pep','nofre','toni','clara','mateu','francina','joan','robot'])PALS['ne_tc_'+k]={cos:'ne_tc_'+k};
 for(const k of['amelia','emelia','ariadna','tonina','amadeu','martina','blai','jordina','ignasi','gaspar','gebre','estela','cosme','escura','caterina','macia','antonia','sergi'])PALS['ne_pg_'+k]={cos:'ne_pg_'+k};
@@ -14351,7 +14360,7 @@ const fcTeoria=(id,hola)=>()=>{const g=state.got;
 /* els cartells damunt els animadors: grocs si encara els has d'escoltar, verds i amb marca quan ja ho has après */
 function fcCartells(c,M,cx,cy,t){
  const P=W.p;
- M.npcs.forEach((n,i)=>{if(!n.va&&!n.pg&&!(n.tn&&state.got.tn_rei))return;
+ M.npcs.forEach((n,i)=>{if(!n.va&&!n.pg&&!n.ne&&!(n.tn&&state.got.tn_rei))return;
   const fet=!!((state.got.taught||{})[n.id]),w=fcPixW(n.cartell)+(fet?14:9),h=13;
   const mv=n.moving?n.prog:0,X=Math.round(n.tx*16+(mv?DX[n.dir]*mv:0)+8-w/2-cx),Y=Math.round(n.ty*16+(mv?DY[n.dir]*mv:0)-36+(n.cyt||0)-cy+Math.sin(t/13+i*1.7)*2);
   if(X+w<0||X>VW||Y+h+5<0||Y>VH)return;
@@ -23480,7 +23489,9 @@ function buildNeo(){
  for(const [x,by,w,h,col,cap] of NEO_FONS)obj(x,by-h+1,w,h,neoEdifici({w,h,col,cap,seed:x*3+by}),['Un gratacel ple de finestres. A cada una hi deu passar una història.'],{sp:31,oy:0,ox:0});
  /* ---- la Torre del Narrador ---- */
  obj(22,36,12,11,neoTorre(),null,{sp:9,oy:0,ox:0});
- {const msg=['LA TORRE DEL NARRADOR','Les portes són {r}tancades{/r}. Un llum vermell fa pampallugues.','«Sense narrador no hi ha història. Tornau més envant.»'];for(let i=0;i<12;i++)say(22+i,46,msg);}
+ for(let i=0;i<12;i++)say(22+i,46,neoTorreMsg);
+ /* el llum de la porta: vermell fins que saps contar històries */
+ over.push((c,cx,cy,t)=>{const ok=neoFet(),x=28*16-cx,y=46*16-22-cy;c.fillStyle=ok?'#6affc0':(t/20|0)&1?'#ff3a4a':'#7a1a2a';c.fillRect(x-5,y,10,4);if(ok){c.fillStyle='rgba(106,255,192,'+(.18+.08*Math.sin(t/9)).toFixed(2)+')';c.fillRect(x-14,y-4,28,30);}});
  llum(28*16,46*16,60,'208,122,255');
  /* ---- l'entrada ---- */
  obj(25,3,1,1,neoBot('blau'),['BIP! «Benvingut a {r}Neorelat{/r}, la ciutat de les històries.»'],{sp:20,oy:-4});
@@ -23736,7 +23747,9 @@ function neoPorta(M){
 /* l'objectiu dins Neorelat (i després d'haver-hi estat) */
 function neoObj(g){
  if(!((g.vm||{}).neo))return null;
- return g.neo_gym?'La Torre del Narrador és tancada. Els veïns de Neorelat arribaran prest!':'Ves al gimnàs de Neorelat: la Torre del Narrador, al sud.';
+ if(!g.neo_lore)return 'Ves al gimnàs de Neorelat: la Torre del Narrador, al sud.';
+ if(!neoFet())return 'Xerra amb els veïns de Neorelat que duen el cartell de TEORIA ('+neoCount()+'/'+NEO_MESTRES.length+').';
+ return ntObj(g);
 }
 /* ---------- Neorelat al mapa del món ---------- */
 function tmNeo(x,y){
@@ -23752,7 +23765,7 @@ function tmNeo(x,y){
 /* ===================== NEORELAT: QUI HI HA ===================== */
 /* tothom té la mateixa queixa: des que el narrador no hi és, les coses s'aturen a mitges */
 const NEO_RITME={
- pixel:t=>t%200<130?((t/22)|0)&1:2,carlota:t=>{const u=t%260;return u<120?((u/12)|0)&1:u<170?2:0;},vicenc:t=>((t/14)|0)%3,aitana:t=>t%150<50?1:0,
+ eco:t=>t%220<50?1:0,mireia:t=>t%260<80?1:0,omar:t=>t%300<60?1:0,bruna:t=>t%240<70?1:0,bernat:t=>t%280<60?1:0,pixel:t=>t%200<130?((t/22)|0)&1:2,carlota:t=>{const u=t%260;return u<120?((u/12)|0)&1:u<170?2:0;},vicenc:t=>((t/14)|0)%3,aitana:t=>t%150<50?1:0,
  rafel:t=>t%300<60?1:0,noemi:t=>{const u=t%280;return u<110?((u/18)|0)&1:0;},enzo:()=>0,irina:t=>{const u=t%320;return u<200?1+(((u/16)|0)&1):0;},
  sofia:()=>0,hug:t=>t%240<90?1:0,damia:t=>t%260<80?1:0,ursula:t=>t%200<60?1:0,oleguer:t=>{const u=t%240;return u<100?1+(((u/20)|0)&1):0;},
  lluna:t=>t%270<70?1:0,nil:t=>((t/8)|0)%3,
@@ -23765,6 +23778,13 @@ const neoBombolla=(c,X,Y,txt,col)=>{const w=tcW(txt)+8,x=Math.round(X+8-w/2),y=M
  tcText({set fillStyle(v){c.fillStyle=v;},fillRect:(a,b,w2,h)=>c.fillRect(a,b,w2,h)},x+4,y+2,txt,'#ffffff');};
 const neoHalo=(c,x,y,r,rgb,a)=>{const g2=c.createRadialGradient(x,y,1,x,y,r);g2.addColorStop(0,'rgba('+rgb+','+a+')');g2.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g2;c.fillRect(x-r,y-r,r*2,r*2);};
 const NEOFX={
+ eco(c,X,Y,n,t){neoHalo(c,X+8,Y+14,24,'140,244,255',.45);for(let i=0;i<8;i++)neoP(c,X-4,Y-4+((t/2+i*5)%34),24,1,'rgba(10,20,60,.22)');c.strokeStyle='rgba(120,240,255,.8)';c.lineWidth=1;c.beginPath();c.ellipse(X+8,Y+27,11+Math.sin(t/9)*2,4,0,0,7);c.stroke();if(t%190<6)neoP(c,X-3,Y+8,22,3,'rgba(190,250,255,.7)');if(!n.talking&&t%320<90)neoBombolla(c,X,Y-4,'BIP!','#4ae8ff');},
+ mireia(c,X,Y,n,t){for(let i=0;i<3;i++){const a=t/30+i*2.09,x=X+8+Math.cos(a)*20,y=Y+6+Math.sin(a)*8;neoHalo(c,x,y,8,'106,255,192',.45);if(i===0){neoP(c,x-3,y-3,6,6,'#ffd8b0');neoP(c,x-2,y-1,1,1,'#10142a');neoP(c,x+1,y-1,1,1,'#10142a');}else if(i===1){neoP(c,x-4,y,9,3,'#ffd23a');neoP(c,x-4,y-3,2,3,'#ffd23a');neoP(c,x,y-4,2,4,'#ffd23a');neoP(c,x+3,y-3,2,3,'#ffd23a');}else{neoP(c,x-1,y-5,3,9,'#e8eef8');neoP(c,x-3,y+2,7,2,'#c9962e');}}},
+ omar(c,X,Y,n,t){const x=X+19+Math.sin(t/21)*4,y=Y-4+Math.sin(t/13)*3;neoP(c,x,y,11,7,'#38425e');neoP(c,x+1,y+1,9,1,'#c8d4ee');neoP(c,x+3,y+2,4,4,'#0a0e24');neoP(c,x+4,y+3,2,2,'#4ae8ff');if((t/14|0)&1)neoP(c,x+9,y+1,2,2,'#ff3a4a');c.fillStyle='rgba(208,122,255,.16)';c.beginPath();c.moveTo(x+5,y+6);c.lineTo(x-9,y+30);c.lineTo(x+19,y+30);c.fill();},
+ bruna(c,X,Y,n,t){const cols=['#4ae8ff','#ff8a3a','#d07aff'],k=(t/28|0)%3;for(let i=0;i<3;i++){const x=X-9+i*13,y=Y-14+(i===1?-8:0)+Math.sin(t/12+i)*2;neoHalo(c,x+4,y+4,9,'255,210,58',k===i?.7:.2);neoP(c,x,y,9,9,cols[i]);neoP(c,x+1,y+1,7,7,'#0a0e24');fcText(c,Math.round(x+3),Math.round(y+2),String(i+1),'#ffffff',1);}c.strokeStyle='rgba(255,226,122,.6)';c.lineWidth=1;c.beginPath();c.moveTo(X,Y-10);c.lineTo(X+8,Y-18);c.lineTo(X+17,Y-10);c.stroke();},
+ bernat(c,X,Y,n,t){const x=X-7,f=(t/10|0)&1;neoP(c,x,Y+2,2,26,'#c8d4ee');neoHalo(c,x+1,Y,13,state.got.neo_lore?'106,255,192':'255,90,106',.6);neoP(c,x-2,Y-2,6,6,neoFet()?'#6affc0':f?'#ff5a6a':'#ffd23a');neoP(c,x,Y,2,2,'#ffffff');
+  for(let i=0;i<5;i++){const k=((t+i*24)%120)/120;c.globalAlpha=(1-k)*.8;fcText(c,Math.round(X+8+Math.sin(i*2+t/40)*18),Math.round(Y+22-k*42),'ABCFI'[i],'#d07aff',1);}c.globalAlpha=1;
+  if(!n.talking&&!state.got.neo_lore)neoBombolla(c,X,Y-4,'ALTO!','#ff5a6a');},
  pixel(c,X,Y,n,t){neoHalo(c,X+8,Y+12,20,'90,230,255',.25);const u=t%260;
   if(u<150){const k=u/150;c.strokeStyle='rgba(120,240,255,'+(1-k).toFixed(2)+')';c.lineWidth=1;c.beginPath();c.ellipse(X+8,Y+24,4+k*20,2+k*9,0,0,7);c.stroke();}
   if(!n.talking&&u>180)neoBombolla(c,X,Y-4,'HOLA!','#4ae8ff');},
@@ -23920,8 +23940,10 @@ function neoGent(M){
  P('nura','BALLARINA NURA',25,50,0,[S('estacio','Un, dos, tres! Un, dos, tres! I... un, dos, tres!'),
   'La coreografia contava una història d\'amor. Ara se queda al primer pas.',
   'Però jo seguesc ballant. Qualque dia trobaré el quatre.']);
+ P('bernat','GUARDIÀ BERNAT',25,47,0,neoGuardia);
+ neoMestres(M);
  M.under.push(()=>{pgPasseja(enzo);pgPasseja(sofia);});
- fixNpcs(M.npcs);
+ fixNpcs(M.npcs);M.top.push((c,cx,cy,t)=>fcCartells(c,M,cx,cy,t));
  return M;
 }
 function neoDinsGent(I){
@@ -23950,7 +23972,7 @@ function neoDinsGent(I){
  P('botiga','ivan','VENEDOR IVAN',8,6,0,[S('bip','Tenc l\'invent del dia: la màquina d\'acabar històries!'),
   'Bé, de moment només diu «i foren feliços». A totes. Fins i tot a les receptes.',
   'No s\'admeten devolucions. Ni finals alternatius.']);
- for(const k in I)fixNpcs(I[k].npcs);
+ for(const k in I){const m=I[k];neoMestres(m);fixNpcs(m.npcs);m.top.push((c,cx,cy,t)=>fcCartells(c,m,cx,cy,t));}
  return I;
 }
 /* ===================== NEORELAT: LA PANORÀMICA DELS TELESCOPIS ===================== */
@@ -24042,6 +24064,543 @@ function neoPanDibuixa(c){
  if(t<22){const rr=t/22*150;c.fillStyle='#05050f';c.beginPath();c.rect(0,0,240,160);c.arc(120,80,rr,0,7,true);c.fill();}
  c.restore();
 }
+/* ===================== LA TORRE DEL NARRADOR PER DINS: VESTÍBUL, TRES PLANTES, ASCENSOR I CIM ===================== */
+const NT_PROVES=[['mons','El taller de mons'],['mira','La sala de les mirades'],['trama','El pont de la trama']];
+const ntN=()=>NT_PROVES.filter(([k])=>(state.got||{})['nt_'+k]).length;
+const NT_PIS={neo_vest:0,neo_p1:1,neo_p2:2,neo_p3:3,neo_cim:4},NT_NOM=['VESTIBUL','TALLER DE MONS','LES MIRADES','LA TRAMA','EL CIM'];
+const NTL={prev:'neo',t0:null,de:0,a:0};
+const ntTxt=(c,x,y,s,col)=>tcText({set fillStyle(v){c.fillStyle=v;},fillRect:(a,b,w,h)=>c.fillRect(a,b,w,h)},Math.round(x),Math.round(y),s,col);
+const ntB=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h);};
+const ntGlow=(c,x,y,r,rgb,a)=>{const g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);};
+
+/* —— l'ascensor de vidre: la ciutat que queda avall —— */
+function ntLiftDraw(c,t){
+ if(NTL.t0===null)return;const u=(performance.now()-NTL.t0)/3000;if(u>=1){NTL.t0=null;return;}
+ const Wc=c.canvas.width,H=c.canvas.height,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,alt=NTL.de+(NTL.a-NTL.de)*e,cx=Wc>>1;
+ const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#07061c');sky.addColorStop(1,alt>2.5?'#2a1a5a':'#4a2a78');c.fillStyle=sky;c.fillRect(0,0,Wc,H);
+ for(let i=0;i<60;i++)ntB(c,(i*53)%Wc,(i*31+alt*14)%H,1,1,(t+i*7)%50<9?'#6a6ac0':'#ffffff');
+ ntGlow(c,Wc-44,26+alt*4,22,'200,220,255',.5);disc(c,Wc-44,Math.round(26+alt*4),9,9,'#eef4ff');disc(c,Wc-40,Math.round(23+alt*4),8,8,'#2a1a5a');
+ /* tres capes de gratacels que baixen a velocitats distintes */
+ [[14,'#1c1650','#6a5ab0',30],[30,'#141040','#8af4ff',48],[56,'#0c0a2c','#ffe27a',76]].forEach(([sp,col,llum,hh],k)=>{
+  for(let i=0;i<9;i++){const bw=22+((i*13+k*7)%20),x=((i*37+k*19)%(Wc+40))-30,h=hh+((i*29+k*11)%44),y=H-h+alt*sp+k*4;if(y>H)continue;
+   ntB(c,x,y,bw,h+alt*sp,col);ntB(c,x,y,bw,1,k===1?'#d07aff':llum);for(let yy=y+4;yy<H;yy+=6)for(let xx=x+3;xx<x+bw-3;xx+=5)if((xx*7+Math.round(yy-y)*3+i)%5<2)ntB(c,xx,yy,2,3,llum);}});
+ for(let i=0;i<4;i++){const x=(t*(1.4+i*.5)+i*97)%(Wc+40)-20,y=30+i*27+alt*(10+i*4);if(y<H){const d=i&1,X=d?Wc-x:x;ntB(c,X,y,10,3,i&1?'#ff6ac0':'#4ae8ff');ntB(c,X+2,y-2,5,2,'#eef4ff');ntB(c,d?X+10:X-12,y+1,12,1,'rgba(140,244,255,.5)');}}
+ /* la cabina de vidre */
+ const bx=cx-44,by=26;ntB(c,cx-30,0,2,by,'#8a96c0');ntB(c,cx+28,0,2,by,'#8a96c0');
+ c.fillStyle='rgba(160,220,255,.12)';c.fillRect(bx,by,88,104);ntB(c,bx-3,by-6,94,7,'#c8d4ee');ntB(c,bx-3,by+104,94,8,'#c8d4ee');ntB(c,bx,by-4,88,2,'#4ae8ff');ntB(c,bx,by+107,88,2,'#d07aff');
+ for(const x of[bx-2,bx+28,bx+58,bx+87])ntB(c,x,by,2,104,'rgba(220,240,255,.8)');
+ c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.moveTo(bx+6,by);c.lineTo(bx+20,by);c.lineTo(bx+2,by+52);c.lineTo(bx,by+34);c.fill();
+ try{const s=heroSheet()[0][0],b=Math.round(Math.sin(t/7));c.imageSmoothingEnabled=false;c.drawImage(s,cx-18,by+104-44+b,36,44);}catch(_){}
+ for(let i=0;i<12;i++){const y=(i*23+(NTL.a>NTL.de?t*3:-t*3))%104;ntB(c,bx+6+(i*29)%76,by+((y+104)%104),1,5,'rgba(190,240,255,.55)');}
+ /* el comptador de plantes */
+ const pis=Math.round(alt),txt=NT_NOM[pis],w=Math.max(tcW(txt),tcW('PLANTA '+pis))+14;ntB(c,cx-(w>>1)-1,3,w+2,21,'#4ae8ff');ntB(c,cx-(w>>1),4,w,19,'#0a0e24');
+ ntTxt(c,cx-(tcW('PLANTA '+pis)>>1),7,'PLANTA '+pis,'#ffd23a');ntTxt(c,cx-(tcW(txt)>>1),15,txt,'#ffffff');
+ for(let i=0;i<5;i++)ntB(c,bx+22+i*10,by+117,7,4,i<=alt+.01?'#6affc0':'#38425e');
+ if(u<.08||u>.92){c.fillStyle='rgba(10,6,28,'+(u<.08?1-u/.08:(u-.92)/.08).toFixed(2)+')';c.fillRect(0,0,Wc,H);}
+}
+function ntLiftTick(id){
+ const a=NT_PIS[id];if(NTL.prev===id)return;const de=NT_PIS[NTL.prev];NTL.prev=id;
+ if(de===undefined||de===a)return;NTL.de=de;NTL.a=a;NTL.t0=performance.now();W.intro=true;W.held=[];
+ mvSo([['sine',140,0,2.4,.05,a>de?520:60],['triangle',523,.05,.2,.07],['triangle',784,.18,.25,.07]]);
+ setTimeout(()=>mvSo([['sine',1318,0,.25,.09],['sine',1760,.2,.5,.08]]),2500);
+ setTimeout(()=>{W.intro=false;W.cool=8;},3050);
+}
+
+/* —— dibuixos de les sales —— */
+function ntParet(g,w,fy,c1,neon){R(g,0,0,w,fy,'#141040');for(let x=0;x<w;x+=30){R(g,x+1,3,28,fy-9,c1);R(g,x+1,3,28,1,'#8a96e0');R(g,x+15,7,1,fy-18,'#141040');R(g,x+5,fy-12,7,2,neon);}
+ R(g,0,0,w,2,neon);R(g,0,fy-5,w,5,'#c8d4ee');R(g,0,fy-3,w,1,neon);}
+function ntTerra(g,w,H,fy,a,b,linia){for(let y=fy;y<H;y+=16)for(let x=0;x<w;x+=16){R(g,x,y,16,16,((x+y)>>4)&1?a:b);R(g,x,y,16,1,linia);R(g,x,y,1,16,linia);R(g,x+2,y+2,6,1,'rgba(255,255,255,.18)');R(g,x+2,y+4,3,1,'rgba(255,255,255,.1)');}
+ g.fillStyle='rgba(0,0,30,.35)';g.fillRect(0,fy,w,5);}
+/* la porta de l'ascensor al fons */
+function ntAscensor(g,cx,neon){R(g,cx-20,6,40,42,'#c8d4ee');R(g,cx-18,8,36,40,'#38425e');R(g,cx-16,12,32,36,'#0a0e24');R(g,cx-15,13,14,35,'#46528a');R(g,cx+1,13,14,35,'#46528a');R(g,cx-13,15,3,31,'rgba(180,230,255,.4)');R(g,cx+3,15,3,31,'rgba(180,230,255,.4)');R(g,cx-1,12,2,36,neon);R(g,cx-12,2,24,7,'#0a0e24');}
+function ntLlumAsc(c,X,Y,obert,t){ntB(c,X-9,Y,18,4,obert?'#6affc0':((t/20|0)&1)?'#ff3a4a':'#7a1a2a');if(obert){ntGlow(c,X,Y+22,26,'106,255,192',.35+.12*Math.sin(t/9));for(let i=0;i<3;i++){const k=((t+i*14)%42)/42;ntB(c,X-3+i*0,Y+40-k*26,6,1,'rgba(180,255,220,'+(1-k).toFixed(2)+')');ntB(c,X-1,Y+39-k*26,2,1,'#ffffff');}}
+ else{ntB(c,X-4,Y+24,8,7,'#ffd23a');ntB(c,X-2,Y+20,4,4,'#c8d4ee');ntB(c,X-1,Y+26,2,3,'#3a2a10');}}
+/* prestatge, peanya amb holograma i consola */
+const ntPeanya=col=>mvOl(20,20,g=>{R(g,2,12,16,7,'#38425e');R(g,2,12,16,2,'#c8d4ee');R(g,4,16,12,1,col);disc(g,10,11,7,2,col);disc(g,10,11,4,1,'#ffffff');},'#0a0e24');
+const ntConsola=col=>mvOl(48,28,g=>{R(g,2,12,44,15,'#46528a');R(g,2,12,44,3,'#c8d4ee');R(g,6,2,36,11,'#0a1428');for(let i=0;i<4;i++)R(g,9,4+i*2,8+((i*11)%22),1,i%2?'#ffffff':col);for(let x=6;x<42;x+=6){R(g,x,18,4,3,col);R(g,x,18,4,1,'#ffffff');}},'#0a0e24');
+function ntHolo(c,X,Y,tipus,t,col){
+ const y=Y+Math.sin(t/14+X)*2;ntGlow(c,X,y,17,col,.34);c.save();c.globalAlpha=.75+.2*Math.sin(t/5+X);const C='rgb('+col+')';
+ c.strokeStyle=C;c.lineWidth=1;c.beginPath();c.moveTo(X-9,Y+14);c.lineTo(X-6,y+6);c.moveTo(X+9,Y+14);c.lineTo(X+6,y+6);c.stroke();
+ if(tipus===0){ntB(c,X-4,y-4,8,9,C);ntB(c,X-3,y-10,6,6,C);ntB(c,X-4,y-13,2,3,'#ffd23a');ntB(c,X-1,y-12,2,2,'#ffd23a');ntB(c,X+2,y-13,2,3,'#ffd23a');ntB(c,X+5,y-6,2,11,'#ffffff');}
+ else if(tipus===1){ntB(c,X-6,y-2,12,7,C);ntB(c,X-3,y-9,6,7,C);ntB(c,X-6,y-12,2,5,C);ntB(c,X+4,y-12,2,5,C);ntB(c,X-2,y-7,1,2,'#ff3a4a');ntB(c,X+1,y-7,1,2,'#ff3a4a');}
+ else if(tipus===2){disc(c,X,Math.round(y-2),7,7,C);ntB(c,X-10,y-3,21,1,'#ffffff');for(let i=0;i<5;i++)ntB(c,X-5+i*2,y-5+((i*3)%6),2,2,'#ffffff');}
+ else{ntB(c,X-7,y-7,6,12,C);ntB(c,X+1,y-7,6,12,C);ntB(c,X-1,y-8,2,14,'#ffffff');for(let i=0;i<4;i++){ntB(c,X-6,y-5+i*3,4,1,'#ffffff');ntB(c,X+2,y-5+i*3,4,1,'#ffffff');}}
+ for(let i=-12;i<8;i+=3)ntB(c,X-8,y+((i+t/3)%20)-6,16,1,'rgba(10,14,40,.35)');
+ c.restore();
+}
+/* partícules de lletres que pugen */
+function ntLletres(c,cx,cy,w,H,t,n,col){c.save();for(let i=0;i<n;i++){const k=((t*(.35+(i%4)*.12)+i*47)%(H-30))/(H-30),x=(i*61+Math.sin(t/31+i)*9)%w,y=H-12-k*(H-40);c.globalAlpha=Math.sin(k*3.14)*.6;fcText(c,Math.round(x-cx),Math.round(y-cy),'ABCEFILNORSTV'[i%13],col[i%col.length],1);}c.restore();}
+
+/* ============================================================ ELS MAPES ============================================================ */
+function ntSales(){
+ const M={};
+ const sala=(id,o)=>{
+  const w=o.w||15,h=o.h||11,wr=3;
+  const T=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>y<wr?'W':(y===h-1||x===0||x===w-1)?'X':'.'));
+  const O=[],signs={},warps={},under=[],over=[],top=[],llums=[];
+  const Wd=w*16,H=h*16,fy=wr*16,bg=cv(Wd,H),g=bg.getContext('2d');
+  const say=(x,y,msg,ww)=>{for(let i=0;i<(ww||1);i++)signs[(x+i)+','+y]=msg;};
+  const obj=(x,y,ww,hh,spr,msg,q)=>{q=q||{};const s=Array.isArray(spr)?spr[0]:spr;const ob={x,y,w:ww,h:hh,img:'',spr,ox:q.ox!==undefined?q.ox:Math.round((ww*16-s.width)/2),oy:q.oy!==undefined?q.oy:hh*16-s.height,sp:q.sp,z:q.z};O.push(ob);
+   for(let j=0;j<hh;j++)for(let i=0;i<ww;i++){T[y+j][x+i]='B';if(msg)say(x+i,y+j,msg);}return ob;};
+  o.make({g,W:Wd,H,fy,T,obj,say,llums,under,over,top});
+  for(const x of[0,Wd-16]){R(g,x,fy,16,H-fy,'#1c2458');R(g,x+(x?0:14),fy,2,H-fy,o.neon);for(let y=fy+6;y<H-16;y+=20){R(g,x+5,y,6,10,'#38425e');R(g,x+6,y+1,4,2,o.neon);}}
+  R(g,0,H-16,Wd,16,'#1c2458');R(g,14,H-16,Wd-28,2,o.neon);
+  const x0=7*16;R(g,x0,H-16,16,16,'#0a0e24');R(g,x0+2,H-14,12,12,'#38425e');R(g,x0+3,H-12,10,2,o.neon);R(g,x0+5,H-8,6,2,'#c8d4ee');
+  T[h-1][7]='M';warps['7,'+(h-1)]=o.surt;
+  top.push((c,cx,cy,t)=>{c.save();c.globalCompositeOperation='lighter';for(const [x,y,r,cc] of llums)ntGlow(c,x-cx,y-cy,r,cc,(.2+.05*Math.sin(t/9+x)).toFixed(3));
+    c.globalAlpha=.3+.3*Math.sin(t/10);ntB(c,x0-cx,H-18-cy,16,2,o.neon);c.restore();ntLletres(c,cx,cy,Wd,H,t,o.lletres||10,['#4ae8ff','#d07aff','#ffd23a']);});
+  M[id]={id,title:o.title,inside:true,w,h,T,B:[],O,signs,npcs:[],warps,bg,under,over,top,lights:[],amb:null};
+ };
+ const npc=(id,nid,name,tx,ty,lines,extra)=>{const R0=M[id],n=neoPosa(R0,nid,name,tx,ty,0,lines,extra);return n;};
+ /* la porta de l'ascensor del fons: puja quan has superat la planta */
+ const puja=(id,to,need,msg)=>{const V=M[id];for(const x of[7]){V.T[2][x]='D';delete V.signs[x+',2'];V.warps[x+',2']={to,x:7,y:NT_PIS[to]===4?10:9,dir:1,need,who:'',msg};}
+  V.over.push((c,cx,cy,t)=>ntLlumAsc(c,120-cx,3-cy,!!(state.got||{})[need],t));};
+
+ /* ======= EL VESTÍBUL ======= */
+ sala('neo_vest',{title:'VESTÍBUL DE LA TORRE',neon:'#4ae8ff',surt:{to:'neo',x:27,y:47,dir:0},lletres:16,
+ make:a=>{const{g,W:Wd,H,fy,obj,say,llums,under,over}=a;
+  ntParet(g,Wd,fy,'#262c68','#4ae8ff');ntTerra(g,Wd,H,fy,'#2a3158','#343c6c','#5a68a0');
+  /* el gran medalló del terra i la catifa de llum */
+  const E=(x,y,rx,ry,col)=>{for(let j=-ry;j<=ry;j++){const hw=Math.round(rx*Math.sqrt(1-(j/ry)**2));R(g,x-hw,y+j,hw*2,1,col);}};
+  E(120,112,52,30,'#4ae8ff');E(120,112,49,28,'#1c2458');E(120,112,36,20,'#d07aff');E(120,112,33,18,'#242c68');fcText(g,115,108,'N','#ffd23a',2);
+  R(g,104,48,32,30,'#3a2a78');R(g,106,48,2,30,'#ffd23a');R(g,132,48,2,30,'#ffd23a');
+  ntAscensor(g,120,'#4ae8ff');
+  /* dos finestrals */
+  for(const x of[24,184]){R(g,x-2,6,36,38,'#c8d4ee');R(g,x,8,32,34,'#141250');for(let i=0;i<6;i++){const bx=x+i*5,hh=10+((i*13+x)%18);R(g,bx,42-hh,5,hh,'#2a2470');for(let y=44-hh;y<40;y+=3)if((i+y)%3)R(g,bx+1,y,1,1,'#ffe27a');}R(g,x+15,8,1,34,'#8a96c0');R(g,x,24,32,1,'#8a96c0');}
+  under.push((c,cx,cy,t)=>{ntLiftTick('neo_vest');
+   /* els anells que giren al voltant del medalló */
+   for(let i=0;i<16;i++){const an=t/50+i*Math.PI/8,x=120+Math.cos(an)*43,y=112+Math.sin(an)*24;ntB(c,x-cx,y-cy,2,2,i%2?'#4ae8ff':'#ffffff');}
+   for(let y=50;y<76;y+=7){const k=((t/3|0)+y)%26;ntB(c,109-cx,50+k-cy,22,1,'rgba(140,244,255,.5)');}});
+  /* el llibre gegant que escriu tot sol el que fas */
+  obj(2,5,3,2,mvOl(56,30,c=>{R(c,3,18,50,11,'#5a3a22');R(c,3,18,50,2,'#c9905a');R(c,4,8,23,14,'#f4f0e0');R(c,29,8,23,14,'#f4f0e0');R(c,27,6,2,18,'#8a3a3a');for(let i=0;i<4;i++){R(c,7,11+i*3,17,1,'#b8b0a0');R(c,32,11+i*3,17,1,'#b8b0a0');}},'#1a1024'),
+    ['EL LLIBRE VIU',()=>'«'+(state.name||'?')+(state.char===1?', una al·lota valenta':', un al·lot valent')+', va entrar a la torre amb el seu lletramon.»',
+     ()=>ntN()<NT_PROVES.length?'«Encara li quedaven '+(NT_PROVES.length-ntN())+' plantes per superar...»':'«Havia superat totes les plantes. Només quedava pujar al cim.»'],{oy:0});
+  over.push((c,cx,cy,t)=>{const n=((t/5)|0)%34;for(let i=0;i<Math.min(n,17);i++)ntB(c,39+i-cx,88-cy+((i*5)%3===0),1,1,'#2a1a5a');for(let i=17;i<n;i++)ntB(c,64+i-17-cx,88-cy+((i*7)%3===0),1,1,'#2a1a5a');
+   const px=n<17?39+n:64+n-17,py=86;ntB(c,px-cx,py-7-cy,1,8,'#ffd23a');ntB(c,px+1-cx,py-10-cy,2,5,'#ffffff');ntGlow(c,px-cx,py-cy,9,'255,220,120',.6);
+   for(let i=0;i<5;i++){const k=((t+i*19)%95)/95;c.globalAlpha=1-k;fcText(c,Math.round(56+Math.sin(i*2+t/23)*20-cx),Math.round(78-k*26-cy),'IIEAO'[i],'#ffe27a',1);}c.globalAlpha=1;});
+  for(const [x,y,tp,col] of[[11,5,0,'106,255,192'],[13,6,1,'255,106,192'],[11,8,2,'74,232,255']]){obj(x,y,1,1,ntPeanya('rgb('+col+')'),[['Holograma d\'un heroi. Fa una reverència cada vegada que el mires.'],['Holograma d\'un drac. Fa cara de voler ser l\'antagonista.'],['Holograma d\'un planeta: un bon espai per a una història.']][tp],{ox:-2,oy:-4});
+    over.push((c,cx,cy,t)=>ntHolo(c,x*16+8-cx,y*16-8-cy,tp,t,col));}
+  for(const x of[1,13])obj(x,9,1,1,neoArbre(x<7?'blau':'lila'),['Un arbre de llum. Les fulles murmuren títols de contes.'],{sp:16});
+  say(1,2,['Un finestral. La ciutat espera que qualcú la torni a contar.'],3);say(11,2,['Un finestral. Els cotxes voladors fan voltes sense arribar enlloc.'],3);
+  llums.push([120,112,56,'120,200,255'],[48,88,34,'255,220,140'],[120,44,38,'106,255,192']);
+ }});
+ {const V=M.neo_vest;V.T[2][7]='D';delete V.signs['7,2'];V.warps['7,2']={to:'neo_p1',x:7,y:9,dir:1};
+  /* l'ascensor duu a la primera planta que et falta (o al cim) */
+  V.under.push(()=>{const i=NT_PROVES.findIndex(([k])=>!(state.got||{})['nt_'+k]);const to=i<0?'neo_cim':'neo_p'+(i+1);const w=V.warps['7,2'];w.to=to;w.y=i<0?10:9;});
+  V.over.push((c,cx,cy,t)=>ntLlumAsc(c,120-cx,3-cy,true,t));
+  npc('neo_vest','eco','RECEPCIÓ ECO',10,5,ntEco);}
+
+ /* ======= 1. EL TALLER DE MONS ======= */
+ sala('neo_p1',{title:'PLANTA 1: EL TALLER DE MONS',neon:'#6affc0',surt:{to:'neo_vest',x:7,y:3,dir:0},
+ make:a=>{const{g,W:Wd,H,fy,obj,say,llums,under,over}=a;
+  ntParet(g,Wd,fy,'#1c4a58','#6affc0');ntTerra(g,Wd,H,fy,'#1c3448','#244258','#3a7a80');
+  ntAscensor(g,120,'#6affc0');
+  for(const x of[20,172]){R(g,x,8,48,34,'#0a1428');R(g,x,8,48,2,'#6affc0');for(let i=0;i<3;i++){R(g,x+4+i*15,14,11,22,'#1c3a58');R(g,x+7+i*15,18,5,5,'#8affd0');R(g,x+5+i*15,24,9,9,'#8affd0');}}
+  /* cintes que duen peces de personatges */
+  for(const y of[96,128]){R(g,24,y,192,14,'#0a0e24');R(g,24,y,192,2,'#8a96c0');R(g,24,y+12,192,2,'#8a96c0');}
+  under.push((c,cx,cy,t)=>{ntLiftTick('neo_p1');for(const [y,s] of[[96,1],[128,-1]]){for(let x=0;x<192;x+=12)ntB(c,24+((x+s*t*.6)%192+192)%192-cx,y+3-cy,2,8,'#38425e');
+     for(let i=0;i<4;i++){const x=24+((i*50+s*t*.6)%184+184)%184,k=(i+(y>100?2:0))%4;const Y=y+2-cy,X=x-cx;
+      if(k===0){ntB(c,X,Y+2,8,6,'#ffd8b0');ntB(c,X+2,Y+4,1,1,'#10142a');ntB(c,X+5,Y+4,1,1,'#10142a');ntB(c,X,Y,8,2,'#8a4a2a');}
+      else if(k===1){ntB(c,X,Y+5,9,3,'#ffd23a');ntB(c,X,Y+2,2,3,'#ffd23a');ntB(c,X+3,Y+1,3,4,'#ffd23a');ntB(c,X+7,Y+2,2,3,'#ffd23a');}
+      else if(k===2){ntB(c,X+3,Y,3,8,'#c8d4ee');ntB(c,X+1,Y+6,7,2,'#c9962e');}
+      else{disc(c,Math.round(X+4),Math.round(Y+4),4,4,'#4ae8ff');ntB(c,X+2,Y+3,4,2,'#6affc0');}}}});
+  obj(2,3,3,1,ntConsola('#6affc0'),['Consola de {r}personatges{/r}. «Protagonista, antagonista o secundari?»']);
+  obj(10,3,3,1,ntConsola('#ffd23a'),['Consola de {r}mons{/r}. «Tria el temps i l\'espai de la història.»']);
+  for(const [x,y,tp,col] of[[1,5,0,'106,255,192'],[13,5,1,'255,106,192'],[1,9,2,'74,232,255'],[13,9,3,'255,210,58']]){obj(x,y,1,1,ntPeanya('rgb('+col+')'),['Un motlle de llum. Aquí es proven les peces d\'una història.'],{ox:-2,oy:-4});over.push((c,cx,cy,t)=>ntHolo(c,x*16+8-cx,y*16-8-cy,tp,t,col));}
+  /* els braços robot que solden */
+  over.push((c,cx,cy,t)=>{for(const [bx,f] of[[76,0],[164,40]]){const an=Math.sin((t+f)/23)*.7,x=bx+Math.sin(an)*20,y=62+Math.cos(an)*14;c.strokeStyle='#c8d4ee';c.lineWidth=3;c.beginPath();c.moveTo(bx-cx,46-cy);c.lineTo((bx+x)/2+8-cx,58-cy);c.lineTo(x-cx,y-cy);c.stroke();disc(c,Math.round(bx-cx),Math.round(46-cy),3,3,'#8a96c0');ntB(c,x-2-cx,y-cy,5,4,'#ffd23a');
+    if((t+f)%60<18){ntGlow(c,x-cx,y+5-cy,11,'200,255,230',.8);for(let i=0;i<7;i++){const k=((t*3+i*9)%18);ntB(c,x+Math.cos(i*1.9)*k*.8-cx,y+5+Math.sin(i*2.7)*k*.5+k*k*.02-cy,1,1,i%2?'#ffffff':'#ffd23a');}}}});
+  llums.push([120,44,34,'106,255,192'],[52,56,30,'106,255,192'],[188,56,30,'255,210,58']);
+ }});
+ puja('neo_p1','neo_p2','nt_mons',()=>['L\'ascensor està bloquejat.','Supera la prova del {r}taller de mons{/r}.']);
+ npc('neo_p1','mireia','ARTESANA MIREIA',7,5,ntMireia,{after(){ntOfereix(this,'mons');}});
+
+ /* ======= 2. LA SALA DE LES MIRADES ======= */
+ sala('neo_p2',{title:'PLANTA 2: LA SALA DE LES MIRADES',neon:'#d07aff',surt:{to:'neo_vest',x:7,y:3,dir:0},
+ make:a=>{const{g,W:Wd,H,fy,obj,say,llums,under,over}=a;
+  ntParet(g,Wd,fy,'#3a2470','#d07aff');ntTerra(g,Wd,H,fy,'#261a50','#30225e','#6a48a8');
+  ntAscensor(g,120,'#d07aff');
+  for(const x of[20,60,148,188]){R(g,x,8,32,32,'#c8d4ee');R(g,x+2,10,28,28,'#0a0e24');}
+  under.push((c,cx,cy,t)=>{ntLiftTick('neo_p2');
+   /* la mateixa escena, vista per quatre pantalles */
+   const f=((t/8)|0)&1;[[22,0],[62,1],[150,2],[190,3]].forEach(([x,v])=>{const X=x-cx,Y=10-cy;ntB(c,X,Y,28,28,['#2a1a5a','#14345a','#4a1a48','#0a3a3a'][v]);
+     const fig=(px,py,s,col)=>{ntB(c,X+px,Y+py+f*(s>1?1:0),3*s,4*s,col);ntB(c,X+px+s/2,Y+py-2*s,2*s,2*s,'#ffd8b0');};
+     if(v===0){ntB(c,X+4,Y+20,6,8,'#ffd8b0');ntB(c,X+18,Y+20,6,8,'#ffd8b0');fig(10,9,2,'#ff6ac0');}
+     else if(v===1){fig(5,14,1,'#6affc0');fig(17,12,2,'#ffd23a');ntB(c,X,Y,6,28,'rgba(0,0,20,.55)');}
+     else if(v===2){fig(6,14,2,'#ffd23a');fig(17,14,2,'#4ae8ff');ntB(c,X+2,Y+2,10,7,'#ffffff');ntB(c,X+16,Y+2,10,7,'#ffffff');ntB(c,X+4,Y+4,6,1,'#ff5a8a');ntB(c,X+18,Y+4,6,1,'#4a82d8');}
+     else{fig(8,17,1,'#ffd23a');fig(17,17,1,'#4ae8ff');ntB(c,X+1,Y+1,5,1,'#ff3a4a');if((t/20|0)&1)ntB(c,X+23,Y+2,3,3,'#ff3a4a');}
+     ntB(c,X,Y+((t+v*9)%28),28,1,'rgba(255,255,255,.18)');});
+   /* l'ull del terra */
+   const bl=t%160<7?1:0;for(let j=-18;j<=18;j++){const hw=Math.round(46*(1-(j/18)**2));ntB(c,120-hw-cx,112+j-cy,hw*2,1,'rgba(208,122,255,.16)');}
+   if(!bl){const ox=Math.sin(t/37)*12;disc(c,Math.round(120+ox-cx),112-cy,12,12,'#6a48c8');disc(c,Math.round(120+ox-cx),112-cy,6,6,'#0a0e24');ntB(c,122+ox-cx,108-cy,3,3,'#ffffff');}else ntB(c,76-cx,112-cy,88,2,'#d07aff');});
+  const cam=mvOl(22,28,c=>{R(c,10,14,2,13,'#8a96c0');R(c,5,26,12,2,'#c8d4ee');R(c,3,3,16,11,'#38425e');R(c,3,3,16,2,'#c8d4ee');disc(c,11,9,4,4,'#0a0e24');disc(c,11,9,2,2,'#4ae8ff');},'#0a0e24');
+  [[2,4,1,'PROTAGONISTA: ho conta en primera persona i és el principal.'],[12,4,-1,'TESTIMONI: ho conta en primera persona, però no és el principal.'],[2,8,1,'OMNISCIENT: ho sap tot, fins i tot el que pensen.'],[12,8,-1,'OBSERVADOR: només conta el que veu i sent.']].forEach(([x,y,d,m],i)=>{obj(x,y,1,1,cam,['Una càmera de narrar.',m],{ox:-3,oy:-12});
+    over.push((c,cx,cy,t)=>{const X=x*16+8-cx,Y=y*16-3-cy,an=(d>0?0:3.14)+Math.sin((t+i*40)/45)*.45;c.fillStyle='rgba('+['255,106,192','106,255,192','255,210,58','74,232,255'][i]+',.13)';c.beginPath();c.moveTo(X,Y);c.lineTo(X+Math.cos(an-.2)*64,Y+Math.sin(an-.2)*64);c.lineTo(X+Math.cos(an+.2)*64,Y+Math.sin(an+.2)*64);c.fill();if((t+i*30)%90<45)ntB(c,X-8,Y-7,2,2,'#ff3a4a');});});
+  llums.push([120,112,50,'208,122,255'],[60,40,34,'170,150,255'],[180,40,34,'170,150,255']);
+ }});
+ puja('neo_p2','neo_p3','nt_mira',()=>['L\'ascensor està bloquejat.','Supera la prova de {r}les mirades{/r}.']);
+ npc('neo_p2','omar','OPERADOR OMAR',7,5,ntOmar,{after(){ntOfereix(this,'mira');}});
+
+ /* ======= 3. EL PONT DE LA TRAMA ======= */
+ sala('neo_p3',{title:'PLANTA 3: EL PONT DE LA TRAMA',neon:'#ffd23a',surt:{to:'neo_vest',x:7,y:3,dir:0},
+ make:a=>{const{g,W:Wd,H,fy,T,obj,say,llums,under,over}=a;
+  ntParet(g,Wd,fy,'#3a2a58','#ffd23a');ntTerra(g,Wd,H,fy,'#2a2448','#342c56','#7a6a50');
+  ntAscensor(g,120,'#ffd23a');
+  [['PLANTEJAMENT','#4ae8ff',40],['NUS','#ff8a3a',84],['DESENLLAÇ','#d07aff',198]].forEach(([s,col,x])=>{const w=tcW(s)+8;R(g,x-(w>>1)-1,15,w+2,13,col);R(g,x-(w>>1),16,w,11,'#0a0e24');tcText(g,x-(w>>1)+4,19,s,'#ffffff');});
+  /* dos abismes a cada banda del pont central */
+  for(const x of[32,144]){R(g,x-2,78,68,52,'#ffd23a');R(g,x,80,64,48,'#05031a');for(let i=0;i<40;i++)R(g,x+((i*29)%62),82+((i*17)%44),1,1,i%3?'#ffffff':'#8a7ac8');for(let i=0;i<6;i++){const bx=x+i*11,hh=8+((i*13+x)%20);R(g,bx,128-hh,9,hh,'#14103a');for(let y=130-hh;y<126;y+=4)R(g,bx+2,y,1,2,'#ffe27a');}}
+  for(let y=5;y<8;y++)for(const x0 of[2,9])for(let x=x0;x<x0+4;x++)T[y][x]='B';
+  under.push((c,cx,cy,t)=>{ntLiftTick('neo_p3');for(const [x,s] of[[32,1],[144,-1]]){const cols=['#4ae8ff','#ff8a3a','#d07aff'];for(let i=0;i<3;i++){const k=((t*.5*s+i*22)%64+64)%64;ntB(c,x+k-cx,88+i*16+Math.sin(t/9+i)*3-cy,10,3,cols[i]);ntB(c,x+k-(s>0?8:-10)-cx,89+i*16+Math.sin(t/9+i)*3-cy,8,1,'rgba(255,255,255,.4)');}}
+    for(let y=146;y>50;y-=12){const on=((t/8|0)+y/12)%4<1;ntB(c,104-cx,y-cy,32,3,on?'#ffe27a':'rgba(255,210,58,.3)');}});
+  say(2,5,['Molt avall es veu la ciutat. Millor no badar!'],4);say(2,7,['Molt avall es veu la ciutat. Millor no badar!'],4);say(9,5,['Entre els llums passen idees soltes cercant una història.'],4);say(9,7,['Entre els llums passen idees soltes cercant una història.'],4);
+  obj(2,3,3,1,ntConsola('#ffd23a'),['Consola de la trama: «Primer es presenta, després s\'embolica i al final es resol.»']);
+  obj(10,3,3,1,ntConsola('#ff8a3a'),['Un mapa d\'una història: puja, puja... i just abans d\'acabar, el gran embolic.']);
+  for(const [x,y,c] of[[1,4,'or'],[13,4,'rosa'],[1,9,'blau'],[13,9,'lila']])obj(x,y,1,1,neoArbre(c),['Un arbre amb fulles numerades: 1, 2, 3...'],{sp:14});
+  llums.push([120,100,44,'255,210,58'],[64,104,36,'90,230,255'],[176,104,36,'208,122,255']);
+ }});
+ puja('neo_p3','neo_cim','nt_trama',()=>['L\'ascensor està bloquejat.','Supera la prova del {r}pont de la trama{/r}.']);
+ npc('neo_p3','bruna','ARQUITECTA BRUNA',5,4,ntBruna,{after(){ntOfereix(this,'trama');}});
+
+ /* ======= EL CIM ======= */
+ sala('neo_cim',{title:'EL CIM DE LA TORRE',h:12,neon:'#ff6ac0',surt:{to:'neo_vest',x:7,y:3,dir:0},lletres:26,
+ make:a=>{const{g,W:Wd,H,fy,T,obj,say,llums,under,over}=a;
+  ntTerra(g,Wd,H,fy,'#1c1640','#241c4e','#6a48a8');
+  const E=(x,y,rx,ry,col)=>{for(let j=-ry;j<=ry;j++){const hw=Math.round(rx*Math.sqrt(1-(j/ry)**2));R(g,x-hw,y+j,hw*2,1,col);}};
+  E(120,92,62,34,'#ff6ac0');E(120,92,59,32,'#2a1a50');E(120,92,44,23,'#d07aff');E(120,92,42,21,'#32205c');
+  under.push((c,cx,cy,t)=>{ntLiftTick('neo_cim');
+   /* la paret és tota de vidre: la ciutat de nit */
+   const gr=c.createLinearGradient(0,-cy,0,48-cy);gr.addColorStop(0,'#07061c');gr.addColorStop(1,'#3a2270');c.fillStyle=gr;c.fillRect(-cx,-cy,240,48);
+   for(let i=0;i<34;i++)ntB(c,(i*71)%240-cx,(i*13)%22-cy,1,1,(t+i*9)%60<8?'#4a4a90':'#ffffff');
+   for(let x=0;x<240;x+=3){const y=8+Math.sin(x/27+t/34)*4+Math.sin(x/11-t/51)*2;ntB(c,x-cx,y-cy,3,5,'rgba('+['106,255,192','74,232,255','208,122,255'][((x+t)/70|0)%3]+',.18)');}
+   for(let i=0;i<20;i++){const x=i*12,h=12+((i*29)%24);ntB(c,x-cx,48-h-cy,11,h,i%2?'#14103a':'#1c1650');ntB(c,x-cx,48-h-cy,11,1,i%3?'#4ae8ff':'#d07aff');for(let y=51-h;y<46;y+=4)for(let j=2;j<9;j+=3)if((i*7+y+j+(t/90|0))%5<2)ntB(c,x+j-cx,y-cy,1,2,'#ffe27a');}
+   for(let i=0;i<3;i++){const x=(t*(.6+i*.3)+i*90)%270-15;ntB(c,(i&1?240-x:x)-cx,14+i*9-cy,8,2,i&1?'#ff6ac0':'#4ae8ff');}
+   for(let x=0;x<=240;x+=40)ntB(c,x-1-cx,-cy,2,48,'#c8d4ee');ntB(c,-cx,46-cy,240,3,'#c8d4ee');ntB(c,-cx,44-cy,240,1,'#ff6ac0');
+   for(let i=0;i<24;i++){const an=-t/70+i*Math.PI/12,x=120+Math.cos(an)*53,y=92+Math.sin(an)*29;ntB(c,x-cx,y-cy,2,2,i%3?'#ff6ac0':'#ffffff');}});
+  /* la cadira del Gran Narrador, amb l'ombra que hi gira */
+  obj(6,3,3,2,mvOl(44,46,c=>{R(c,8,2,28,30,'#5a2a90');R(c,11,5,22,24,'#7a3ab8');R(c,8,2,28,2,'#ffd23a');for(const x of[6,35]){R(c,x,0,3,34,'#c9962e');disc(c,x+1,2,3,3,'#ffd23a');}R(c,2,26,40,8,'#4a1a78');R(c,2,26,40,2,'#d07aff');R(c,6,34,32,9,'#38206a');for(const x of[8,32])R(c,x,42,5,4,'#c9962e');},'#0a0620'),
+    ['La cadira del {r}Gran Narrador{/r}. Una ombra hi fa voltes.','«Encara no... La darrera pàgina no està escrita.»','«Torna prest, lector. Contarem aquesta història junts... o la contaré jo tot sol.»'],{oy:-20});
+  over.push((c,cx,cy,t)=>{const X=120-cx,Y=44-cy+Math.sin(t/19)*3;for(let i=0;i<16;i++){const an=t/17+i*.4,r=5+i*.8;c.globalAlpha=.5-i*.02;disc(c,Math.round(X+Math.cos(an)*r),Math.round(Y+Math.sin(an)*r*.6+4),5,4,i%3?'#1a0a34':'#4a1a78');}c.globalAlpha=1;
+    if(t%200>12){ntGlow(c,X,Y,13,'255,106,192',.55);ntB(c,X-6,Y-1,4,2,'#ffffff');ntB(c,X+3,Y-1,4,2,'#ffffff');}
+    /* les pàgines que volen al voltant */
+    for(let i=0;i<9;i++){const an=t/60+i*.7,x=X+Math.cos(an)*(48+i*3),y=Y+24+Math.sin(an)*(20+i)+Math.sin(t/11+i)*3,w=Math.max(1,Math.abs(Math.round(Math.sin(t/8+i)*7)));c.globalAlpha=Math.sin(an)<0?.55:1;ntB(c,x-w/2,y,w,9,'#f4f0e0');ntB(c,x-w/2+1,y+2,Math.max(0,w-2),1,'#8a80a0');ntB(c,x-w/2+1,y+5,Math.max(0,w-2),1,'#8a80a0');}c.globalAlpha=1;});
+  for(const [x,y] of[[2,4],[12,4],[2,8],[12,8]]){obj(x,y,1,1,ntPeanya('#ff6ac0'),['Un focus de llum que enfoca la cadira.'],{ox:-2,oy:-4});over.push((c,cx,cy,t)=>{const X=x*16+8-cx,Y=y*16+8-cy;c.fillStyle='rgba(255,106,192,'+(.09+.04*Math.sin(t/8+x)).toFixed(3)+')';c.beginPath();c.moveTo(X-3,Y);c.lineTo(120-10-cx,48-cy);c.lineTo(120+10-cx,48-cy);c.lineTo(X+3,Y);c.fill();});}
+  say(1,2,['Des d\'aquí es veu tota Neorelat, aturada a mitges.'],5);say(9,2,['Des d\'aquí es veu tota Neorelat, aturada a mitges.'],5);
+  llums.push([120,60,48,'255,106,192'],[120,100,50,'170,120,255']);
+ }});
+ /* l'ascensor per sobre de tot, a cada planta */
+ for(const id in M){M[id].top.push((c,cx,cy,t)=>ntLiftDraw(c,t));fixNpcs(M[id].npcs);}
+ return M;
+}
+/* la porta de la torre s'obre quan coneixes tota la teoria */
+function ntPorta(M){
+ const msg={};for(const x of[27,28])msg[x]=M.signs[x+',46'];let estat=-1;
+ M.under.push(()=>{NTL.prev='neo';const o=neoFet()?1:0;if(o===estat)return;estat=o;
+  for(const x of[27,28]){const k=x+',46';M.T[46][x]=o?'D':'B';if(o){delete M.signs[k];M.warps[k]={to:'neo_vest',x:7,y:9,dir:1};}else{M.signs[k]=msg[x];delete M.warps[k];}}});
+ return M;
+}
+
+/* —— el que diuen —— */
+const ntEco=()=>{const g=state.got;mvSo([['sine',1175,0,.2,.06],['sine',1760,.1,.3,.05]]);
+ if(!g.nt_eco){g.nt_eco=1;try{putSave();}catch(e){}
+  return ['BIP... Benvingud'+(state.char===1?'a':'o')+', '+state.name+'. Som {r}Eco{/r}, la recepció de la torre... o el que en queda.',
+   'El Gran Narrador és al cim. Per arribar-hi has de refer la seva història, planta a planta.',
+   'Planta 1: el {r}taller de mons{/r}. Planta 2: la sala de les {r}mirades{/r}. Planta 3: el {r}pont de la trama{/r}.',
+   'A cada planta lluitarà un lletramon {r}diferent{/r}. L\'{r}ascensor{/r} del fons et durà a la primera que et falta.'];}
+ const n=ntN();if(n>=NT_PROVES.length)return ['Les tres plantes tornen a funcionar! L\'ascensor et durà {r}al cim{/r}.'];
+ return ['Plantes recuperades: {r}'+n+'{/r} de '+NT_PROVES.length+'.','L\'ascensor del fons et durà a la que et toca.'];};
+const ntMireia=()=>(state.got||{}).nt_mons?['Els meus personatges tornen a tenir ànima. Gràcies!']:['Som na {r}Mireia{/r}. Aquí es fabriquen els personatges de Neorelat.','Sense narrador s\'han mesclat totes les peces. Ajuda\'m a classificar-los!','Dotze personatges i només pots fallar-ne {r}tres{/r}.'];
+const ntOmar=()=>(state.got||{}).nt_mira?['Ara cada càmera sap qui és. Quin gust!']:['Som n\'{r}Omar{/r}, l\'operador. Tenc escenes i no sé qui les conta!','Mira bé la frase i tria la {r}mirada{/r}: protagonista, testimoni, omniscient o observador.','Dotze escenes i només pots fallar-ne {r}tres{/r}.'];
+const ntBruna=()=>(state.got||{}).nt_trama?['El pont aguanta! La trama torna a tenir principi i final.']:['Som na {r}Bruna{/r}, arquitecta de trames. El pont s\'ha romput!','Toca els fragments {r}en ordre{/r}: plantejament, nus i desenllaç.','Quatre històries, dotze passes i només pots fallar-ne {r}tres{/r}.'];
+/* l'objectiu i la llista del menú */
+function ntObj(g){
+ if(!g.nt_eco)return 'Entra a la Torre del Narrador.';
+ if(ntN()<NT_PROVES.length)return 'Supera les tres plantes de la torre. ('+ntN()+'/'+NT_PROVES.length+')';
+ return 'Puja al cim de la torre. El Gran Narrador t\'hi esperarà prest!';
+}
+function ntList(){const g=state.got||{};if(!g.nt_eco||ntN()>=NT_PROVES.length||!/^neo/.test((typeof WM!=='undefined'&&WM&&WM.id)||''))return '';
+ return '<div class="fc2"><ul class="dtl"><li class="h">PLANTES DE LA TORRE</li>'+NT_PROVES.map(([k,n])=>'<li'+(g['nt_'+k]?' class="ok"':'')+'>'+n+'</li>').join('')+'</ul></div>';}
+/* ===================== LA TORRE DEL NARRADOR: LES TRES PROVES AMB ELS LLETRAMONS ===================== */
+const NT_N=12,NT_MAX=3,NT_LV={mons:37,mira:38,trama:39};
+const NT_PNOM={mons:'LA PROVA DEL TALLER DE MONS',mira:'LA PROVA DE LES MIRADES',trama:'LA PROVA DEL PONT DE LA TRAMA'};
+const NT_INTRO={mons:'Classifica cada {r}personatge{/r}. Dotze hologrames i, com a màxim, {r}tres{/r} errades.',
+ mira:'Qui conta l\'escena? Enfoca amb la {r}càmera{/r} bona. Dotze escenes i, com a màxim, {r}tres{/r} errades.',
+ trama:'Toca els fragments {r}en ordre{/r}: plantejament, nus i desenllaç. Dotze passes i, com a màxim, {r}tres{/r} errades.'};
+/* —— els textos —— */
+const NT_PAPER=[['Na Lia és qui viu quasi tota l\'aventura i pren les decisions.',0],['En Grom fa tot el que pot perquè la Lia no trobi el mapa.',1],['El forner dona un pa a la protagonista i no surt més.',2],
+ ['L\'amiga que acompanya l\'heroi i l\'ajuda quan ho necessita.',2],['La història gira al voltant d\'en Marc i del que vol aconseguir.',0],['La reina d\'ombres vol evitar que el cavaller salvi el regne.',1],
+ ['El guarda que obre una porta a en Marc al capítol tres.',2],['El lladre que persegueix na Júlia per llevar-li la clau.',1]];
+const NT_PSICO=[['En Pau és rondinaire a la primera pàgina i també a la darrera.',0],['Na Mar era molt tímida, però aprèn a parlar davant tothom.',1],['El rei egoista descobreix l\'amistat i es torna generós.',1],
+ ['La bruixa és dolenta en totes les situacions, sempre.',0],['Després del viatge, en Toni ja no veu el món igual.',1],['El cavaller és valent al principi, al mig i al final.',0],['Na Neus aprèn dels seus errors i canvia de manera de fer.',1]];
+const NT_CARAC=[['«En Biel era molt mandrós.»',0],['«En Biel va apagar el despertador cinc vegades i va seguir dormint.»',1],['«Na Rita era alta, rossa i molt simpàtica.»',0],
+ ['«Tothom deia que amb na Rita mai no t\'avorries.»',1],['«Na Coloma va donar el seu abric a un desconegut.»',1],['«El capità era un home cruel i desconfiat.»',0],['«Abans d\'obrir, en Jan va mirar tres vegades per l\'espiell.»',1]];
+const NT_MIR={p:['«Vaig agafar l\'espasa i vaig davallar tota sola a la cova.»','«Aquell estiu vaig perdre el meu ca, i el vaig cercar setmanes.»','«Jo era l\'únic que podia salvar la ciutat, i tenia por.»','«Quan vaig obrir la carta, em tremolaven les mans.»','«Vaig córrer fins que les cames no em varen aguantar.»'],
+ t:['«La meva germana va guanyar la cursa. Jo la mirava des de la grada.»','«El capità va saltar primer; jo només l\'observava des de la barca.»','«Aquesta és la història del meu padrí, tal com ell me la va contar.»','«Vaig veure com el meu veí construïa el coet que el faria famós.»','«En Sherlo resolia el cas mentre jo li duia el te i prenia notes.»'],
+ o:['«Na Clara somreia, però per dins pensava a fugir aquella nit.»','«El rei no sabia que, al cap d\'un any, ho perdria tot.»','«Tots dos s\'estimaven en secret, i cap no ho imaginava.»','«En Lluc va sentir una por antiga. Mala idea, va pensar.»','«Ella creia que era sola, però tres ulls la vigilaven sense fer renou.»'],
+ b:['«L\'home va entrar, va deixar el capell i es va asseure.»','«La nina va obrir la caixa. Va mirar dedins i la va tancar.»','«Els dos homes parlaren baix. Després un va partir.»','«Plovia. Una dona esperava davant la porta amb una maleta.»','«El jove va llegir la nota, la va estripar i va sortir.»']};
+const NT_HIST=[
+ ['Na Laia viu a un poble sense llum des que el far es va apagar.','Puja la muntanya, supera trampes i cerca la peça perduda.','El far torna a brillar i tothom li fa una festa.'],
+ ['En Nil troba una ampolla amb un mapa a la platja.','Navega entre tempestes mentre uns pirates el persegueixen.','Troba el tresor i el reparteix amb el poble.'],
+ ['Un drac petit viu tot sol dins una cova i no té amics.','Intenta fer amistats, però tothom fuig quan el veu.','Apaga un incendi i el poble l\'acull per sempre.'],
+ ['Na Berta rep un robot espenyat el dia del seu aniversari.','Cerca peces per tota la ciutat i s\'enfronta al ferroveller.','El robot s\'encén i la saluda pel seu nom.'],
+ ['Una nit, al regne desapareixen totes les paraules.','La princesa travessa el bosc mut i resol tres enigmes.','Les paraules tornen i el regne recupera la veu.'],
+ ['En Joan s\'apunta a la cursa encara que no sap nedar.','Entrena cada dia, vol abandonar i torna a intentar-ho.','Arriba a la meta el darrer, però content.'],
+ ['L\'astronauta Aina rep un senyal d\'un planeta buit.','La nau s\'avaria i ha d\'explorar coves plenes de perills.','Torna a casa amb un nou amic extraterrestre.']];
+const NT_PART=['PLANTEJAMENT','NUS','DESENLLAÇ'];
+const NT_MN=[['p','PROTAGONISTA'],['t','TESTIMONI'],['o','OMNISCIENT'],['b','OBSERVADOR']];
+const NT_WHY={p:'Parla en primera persona i és el personatge principal.',t:'Parla en primera persona, però conta el que fa un altre.',o:'Tercera persona, i sap el que pensen o el que passarà.',b:'Tercera persona: només el que es pot veure i sentir.'};
+function ntPreguntes(k){
+ const tria=(L,n)=>btShuf(L.slice()).slice(0,n);
+ if(k==='mons')return btShuf(tria(NT_PAPER,4).map(x=>({txt:x[0],ops:['PROTAGONISTA','ANTAGONISTA','SECUNDARI'],a:x[1],q:'Quin paper té?',why:['És el personatge central.','Vol evitar que el protagonista ho aconsegueixi.','Hi participa poc o fa d\'aliat.'][x[1]]}))
+  .concat(tria(NT_PSICO,4).map(x=>({txt:x[0],ops:['PLA','RODÓ'],a:x[1],q:'Personatge pla o rodó?',why:x[1]?'Canvia i evoluciona: és rodó.':'No canvia en tota la història: és pla.'})),
+  tria(NT_CARAC,4).map(x=>({txt:x[0],ops:['DIRECTA','INDIRECTA'],a:x[1],q:'Caracterització...?',why:x[1]?'Ho has de deduir pels actes o pel que en diuen.':'El narrador diu tal qual com és.'}))));
+ if(k==='mira'){let q=[];for(const [l] of NT_MN)q=q.concat(tria(NT_MIR[l],3).map(t=>({txt:t,l})));return pgSenseTres(q,x=>x.l);}
+ return tria(NT_HIST,4).map(h=>{let o=[0,1,2];for(let i=0;i<20;i++){o=btShuf(o);if(o.join('')!=='012')break;}return {h,o};});
+}
+
+/* —— l'estat i el bucle —— */
+let NTS=null;
+function ntLoop(){const S=NTS;if(!S)return;S.raf=requestAnimationFrame(ntLoop);ntDraw(S,performance.now());}
+function ntDraw(S,now){
+ const dt=Math.min(.05,(now-S.last)/1000);S.last=now;
+ for(let i=S.anims.length-1;i>=0;i--){const a=S.anims[i],u=pvCl((now-a.t0)/a.ms);a.fn(u);if(u>=1){S.anims.splice(i,1);a.res();}}
+ const g=S.g,t=now/1000;g.save();g.clearRect(0,0,360,240);
+ if(now<S.shake)g.translate(Math.round(Math.sin(now/13)*2.5),Math.round(Math.cos(now/17)*1.5));
+ g.drawImage(S.fons,0,0);
+ ({mons:ntDibMons,mira:ntDibMira,trama:ntDibTrama})[S.k](g,S,t,now);
+ for(let i=S.parts.length-1;i>=0;i--){const p=S.parts[i],age=now-p.t0;if(age>p.life){S.parts.splice(i,1);continue;}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=1-pvCl(age/p.life)**2;R(g,Math.round(p.x),Math.round(p.y),p.s,p.s,p.c);}
+ g.globalAlpha=1;
+ /* lletres de llum que pugen */
+ for(let i=0;i<20;i++){const k=((t*(14+(i%4)*5)+i*53)%170)/170,x=(i*67+Math.sin(t+i)*8)%360,y=176-k*170;g.globalAlpha=Math.sin(k*3.14)*.45;fcText(g,x|0,y|0,'AEILNORSTV'[i%10],['#4ae8ff','#d07aff','#ffd23a'][i%3],1);}
+ g.globalAlpha=1;
+ if(S.segell)ntSegell(g,S,t,now);
+ g.restore();
+}
+function ntSegell(g,S,t,now){const u=pvCl((now-S.segell)/700),x=180,y=92,r=Math.round(6+u*14);g.save();g.globalAlpha=.8*u;for(let i=0;i<12;i++){const a=t*.8+i*Math.PI/6;g.fillStyle=i%2?'#8af4ff':'#ffffff';g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a-.09)*70,y+Math.sin(a-.09)*70);g.lineTo(x+Math.cos(a+.09)*70,y+Math.sin(a+.09)*70);g.fill();}g.restore();
+ const c={mons:['#1a9070','#a8f0d8'],mira:['#7a4ad0','#d8c0ff'],trama:['#c8861a','#ffe0a0']}[S.k];disc(g,x,y,r+4,r+4,'#20264a');disc(g,x,y,r+2,r+2,'#e8f8ff');disc(g,x,y,r-2,r-2,c[0]);disc(g,x-r*.3,y-r*.35,r*.35,r*.3,c[1]);fcText(g,x-3,y-4,'N','#ffffff',2);
+ mvEstrelleta(g,x+r,y-r,'#ffffff',(Math.sin(t*6)+1)/2);mvEstrelleta(g,x-r-3,y+r*.4,'#ffffff',(Math.cos(t*5)+1)/2);}
+/* un fons de ciutat de nit vista a través del vidre */
+function ntFons(seed,fy,neon,a,b){const c=cv(360,240),g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,fy);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,360,fy);
+ const r=mulberry(seed);for(let i=0;i<50;i++)R(g,(r()*360)|0,(r()*60)|0,1,1,'#ffffff');
+ for(let x=0;x<360;){const w=14+((r()*22)|0),h=30+((r()*70)|0);R(g,x,fy-h,w-2,h,'#16104a');R(g,x,fy-h,w-2,1,neon);for(let y=fy-h+4;y<fy-4;y+=6)for(let xx=x+3;xx<x+w-5;xx+=5)if(r()<.38)R(g,xx,y,2,3,r()<.7?'#ffe27a':'#8af4ff');x+=w;}
+ for(let x=0;x<=360;x+=72){R(g,x-1,0,3,fy,'#8a96c0');R(g,x-1,0,1,fy,'#e8eef8');}
+ for(let y=fy;y<240;y+=11){R(g,0,y,360,11,((y-fy)/11)%2?'#242c62':'#2c346e');R(g,0,y,360,1,'#5a68a8');}
+ for(let x=-60;x<420;x+=46)lnR(g,180+(x-180)*.55,fy,x,240,1,'#4a58a0');
+ R(g,0,fy-4,360,4,'#c8d4ee');R(g,0,fy-2,360,1,neon);
+ return [c,g];}
+
+/* —— 1. el taller: hologrames de personatges —— */
+const ntFonsMons=()=>{const [c,g]=ntFons(17,146,'#6affc0','#061a2a','#145060');
+ for(const x of[14,318]){R(g,x,70,28,76,'#38425e');R(g,x,70,28,4,'#c8d4ee');for(let y=80;y<138;y+=10){R(g,x+5,y,18,6,'#0a1428');R(g,x+7,y+2,4,2,'#6affc0');R(g,x+15,y+2,5,2,'#ffd23a');}}
+ disc(g,182,150,46,11,'#c8d4ee');disc(g,182,149,42,9,'#38425e');disc(g,182,148,32,6,'#6affc0');disc(g,182,148,22,4,'#ffffff');
+ R(g,160,0,44,10,'#c8d4ee');R(g,164,10,36,4,'#6affc0');return c;};
+function ntFigura(g,x,y,v,col,t){
+ const b=Math.round(Math.sin(t*4));disc(g,x,y-48+b,9,9,col);R(g,x-9,y-38+b,18,22,col);R(g,x-13,y-36+b,4,17,col);R(g,x+9,y-36+b,4,17,col);R(g,x-8,y-16+b,6,16,col);R(g,x+2,y-16+b,6,16,col);
+ R(g,x-4,y-50+b,2,3,'#0a0e24');R(g,x+3,y-50+b,2,3,'#0a0e24');
+ if(v===0){neuTri(g,x-9,y-56+b,x-3,y-56+b,x-7,y-65+b,'#ffd23a');neuTri(g,x-3,y-56+b,x+4,y-56+b,x,y-67+b,'#ffd23a');neuTri(g,x+3,y-56+b,x+9,y-56+b,x+7,y-65+b,'#ffd23a');R(g,x+13,y-52+b,3,30,'#ffffff');}
+ else if(v===1){neuTri(g,x-11,y-52+b,x-3,y-55+b,x-12,y-68+b,col);neuTri(g,x+11,y-52+b,x+3,y-55+b,x+12,y-68+b,col);neuTri(g,x-20,y-4,x-9,y-36+b,x-2,y-6,col);neuTri(g,x+20,y-4,x+9,y-36+b,x+2,y-6,col);}
+ else if(v===2){R(g,x-11,y-58+b,22,5,col);disc(g,x,y-58+b,7,5,col);R(g,x+12,y-24+b,10,9,'#ffffff');}
+ else{disc(g,x,y-58+b,6,6,col);R(g,x-12,y-30+b,24,3,'#ffffff');}
+}
+function ntDibMons(g,S,t,now){
+ pvGemmes(g,S,t);
+ const h=S.holo;if(h&&h.a>0){const col=h.st===1?'#ffe27a':h.st===2?'#ff5a6a':['#6affc0','#4ae8ff','#d07aff','#ff9ae0'][h.v],gl=h.st===2?Math.round(Math.sin(now/19)*5):0;
+  g.globalAlpha=h.a*.16;g.fillStyle=col;g.beginPath();g.moveTo(166,14);g.lineTo(198,14);g.lineTo(226,148);g.lineTo(138,148);g.fill();
+  g.globalAlpha=h.a*(h.st===1?1:.82);ntFigura(g,182+gl,146+Math.round(h.dy),h.v,col,t);
+  if(h.st!==1){g.globalAlpha=h.a*.4;for(let y=74;y<146;y+=4)R(g,150,y+((t*9|0)%4),64,1,'#0a1a30');}
+  g.globalAlpha=1;for(let i=0;i<8;i++){const a=t*1.6+i*.785;R(g,Math.round(182+Math.cos(a)*40),Math.round(148+Math.sin(a)*9),2,2,i%2?'#ffffff':col);}}
+ pvLm(g,S,t);pgBalaDib(g,S,now);
+}
+async function ntTornMons(S,q,i){
+ pvPregunta(q.txt+' '+q.q);
+ S.holo={v:i%4,a:0,dy:-20,st:0};mvSo([['sine',440,0,.35,.06,1320],['triangle',880,.1,.2,.04]]);
+ await pvAnim(S,420,u=>{S.holo.a=u;S.holo.dy=(1-pvOut(u))*-20;});
+ const L=q.ops.length===3?[[62,88],[154,112],[270,80]]:[[108,70],[186,70]];
+ const btns=q.ops.map((o,j)=>pvBtn(L[j][0],154,L[j][1],19,o,'nto'));
+ const k=await pvEspera(S,btns,'Toca la resposta bona.'),good=k===q.a,x0=S.lx,y0=S.base;
+ S.quiet=true;mvSo([['square',294,0,.1,.07],['square',440,.07,.12,.07]]);
+ await pvAnim(S,240,u=>{S.ly=y0-Math.sin(u*Math.PI)*22;});S.ly=y0;S.quiet=false;
+ await pvBala(S,x0+10,y0-28,182,104,'#bff4ff',260,30);
+ if(good){S.holo.st=1;btns[k].classList.add('be');sfx('yes');pvPols(S,182,100,30,['#ffe27a','#ffffff','#6affc0'],110,110,800);mvSo([['triangle',784,0,.2,.09],['triangle',1175,.12,.4,.09]]);await pvAnim(S,360,u=>{S.holo.dy=-Math.sin(u*Math.PI)*16;});}
+ else{S.holo.st=2;btns[k].classList.add('mal');btns[q.a].classList.add('be');sfx('back');S.shake=performance.now()+300;S.cop=performance.now()+600;await sleep(520);}
+ return{good,ok:q.why,ko:'Era {r}'+q.ops[q.a]+'{/r}. '+q.why};
+}
+async function ntSegMons(S){pvNet();await pvAnim(S,220,u=>{S.holo.a=1-u;S.holo.dy=u*24;});S.holo=null;}
+
+/* —— 2. les mirades —— */
+const ntFonsMira=()=>{const [c,g]=ntFons(29,140,'#d07aff','#12062a','#3a1a6a');
+ R(g,70,62,220,74,'#c8d4ee');R(g,73,65,214,68,'#0a0e24');R(g,176,136,8,8,'#8a96c0');R(g,150,142,60,3,'#c8d4ee');return c;};
+function ntDibMira(g,S,t,now){
+ pvGemmes(g,S,t);
+ const e=S.esc;if(e){const Y=65;R(g,73,Y,214,68,['#1c1850','#10324a','#3a1440','#0a3236'][e.v]);R(g,73,Y+52,214,16,'#141a32');
+  for(let i=0;i<22;i++)R(g,73+((i*53+t*6)%212|0),Y+((i*17)%34),1,1,'#8a96e0');
+  const fig=(x,v,col,s)=>{g.save();g.translate(x,Y+60);g.scale(s,s);ntFigura(g,0,0,v,col,t+x);g.restore();};
+  if(e.st===0){fig(128,3,'#8a96c0',.7);fig(232,2,'#6a78a8',.7);fcText(g,172,Y+22,'?','#ffd23a',4);}
+  else if(e.l==='p'){fig(180,0,'#ffd23a',.8);R(g,73,Y,30,68,'rgba(0,0,0,.5)');R(g,257,Y,30,68,'rgba(0,0,0,.5)');}
+  else if(e.l==='t'){fig(214,0,'#ffd23a',.8);fig(100,2,'#4ae8ff',.62);for(let x=112;x<196;x+=9)R(g,x+((t*12|0)%9),Y+26,4,1,'#4ae8ff');}
+  else if(e.l==='o'){fig(130,0,'#ffd23a',.66);fig(234,2,'#4ae8ff',.66);for(const x of[130,234]){disc(g,x+22,Y+10,15,8,'#ffffff');disc(g,x+10,Y+19,3,2,'#ffffff');fcText(g,x+17,Y+8,x<180?'!!':'??','#d07aff',1);}}
+  else{fig(140,0,'#8af4ff',.66);fig(222,2,'#8af4ff',.66);for(const [x,y,w,h] of[[80,70,16,2],[80,70,2,12],[264,70,16,2],[278,70,2,12],[80,128,16,2],[80,118,2,12],[264,128,16,2],[278,118,2,12]])R(g,x,y,w,h,'#ffffff');if((t*2|0)&1)disc(g,267,77,3,3,'#ff3a4a');}
+  g.globalAlpha=.22;R(g,73,Y+((t*24|0)%66),214,2,'#ffffff');g.globalAlpha=1;
+  if(now<e.gl){for(let i=0;i<22;i++)R(g,73+Math.random()*190,Y+Math.random()*64,8+Math.random()*24,2,i%2?'#ff5a6a':'#4ae8ff');}}
+ for(let i=0;i<4;i++){const x=[52,126,234,308][i],on=S.foc===i;if(on){g.globalAlpha=.3;g.fillStyle=['#ff6ac0','#6affc0','#ffd23a','#4ae8ff'][i];g.beginPath();g.moveTo(x,148);g.lineTo(150,66);g.lineTo(210,66);g.fill();g.globalAlpha=1;}
+  R(g,x-9,146,18,11,'#38425e');R(g,x-9,146,18,2,'#c8d4ee');disc(g,x,152,4,4,on?'#ffffff':'#4ae8ff');}
+ pvLm(g,S,t);pgBalaDib(g,S,now);
+}
+async function ntTornMira(S,q,i){
+ pvPregunta(q.txt);
+ S.esc={v:i%4,st:0,l:q.l,gl:performance.now()+260};S.foc=-1;mvSo([['square',180,0,.08,.05],['square',900,.06,.05,.04],['sine',660,.12,.25,.05]]);
+ const btns=NT_MN.map(([l,n],j)=>pvBtn([8,95,182,269][j],158,83,17,n,'ntc'));
+ const k=await pvEspera(S,btns,'Quin narrador és? Tria la càmera.'),good=NT_MN[k][0]===q.l,bo=NT_MN.findIndex(x=>x[0]===q.l);
+ S.foc=k;mvSo([['triangle',520,0,.12,.07],['triangle',780,.1,.14,.07]]);await pvAnim(S,300,()=>{});
+ S.esc.gl=performance.now()+200;S.esc.st=1;S.foc=bo;
+ if(good){btns[k].classList.add('be');sfx('yes');pvPols(S,180,100,30,['#ffe27a','#ffffff','#d07aff'],120,80,800);mvSo([['triangle',784,0,.2,.09],['triangle',1175,.12,.4,.09]]);}
+ else{btns[k].classList.add('mal');btns[bo].classList.add('be');sfx('back');S.shake=performance.now()+300;S.cop=performance.now()+600;}
+ await sleep(850);
+ return{good,ok:NT_WHY[q.l],ko:'Era {r}'+NT_MN[bo][1]+'{/r}. '+NT_WHY[q.l]};
+}
+async function ntSegMira(S){pvNet();S.esc.gl=performance.now()+200;await sleep(180);S.esc=null;S.foc=-1;}
+
+/* —— 3. el pont de la trama —— */
+const ntFonsTrama=()=>{const [c,g]=ntFons(43,128,'#ffd23a','#160a2a','#5a2a5a');
+ const gr=g.createLinearGradient(0,128,0,200);gr.addColorStop(0,'#1a1040');gr.addColorStop(1,'#04020c');g.fillStyle=gr;g.fillRect(0,132,360,108);
+ for(let i=0;i<70;i++)R(g,(i*67)%360,136+((i*29)%60),1,1,i%3?'#8a7ac8':'#ffffff');
+ for(const x of[0,330]){R(g,x,142,30,98,'#38425e');R(g,x,142,30,5,'#c8d4ee');R(g,x,147,30,2,'#ffd23a');}
+ return c;};
+function ntDibTrama(g,S,t,now){
+ pvGemmes(g,S,t);
+ for(let i=0;i<NT_N;i++){const x=30+i*25,r=S.res[i],y=144+(r===undefined?Math.round(Math.sin(t*2+i)*2):0);
+  if(r===undefined){g.globalAlpha=.3;R(g,x,y,23,7,'#8a96c0');g.globalAlpha=1;R(g,x,y,23,1,'#c8d4ee');}
+  else{const col=r?['#4ae8ff','#ff8a3a','#d07aff'][i%3]:'#8a3a4a';g.globalAlpha=.3;R(g,x-1,y-3,25,13,col);g.globalAlpha=1;R(g,x,y,23,7,col);R(g,x,y,23,2,r?'#ffffff':'#c86a7a');if(!r){lnR(g,x+8,y,x+12,y+7,1,'#1a0a14');lnR(g,x+16,y+1,x+13,y+6,1,'#1a0a14');}}}
+ pvLm(g,S,t);pgBalaDib(g,S,now);
+}
+async function ntTornTrama(S,q,i,marca){
+ const errs=[];
+ pvPregunta('Història '+(i+1)+' de 4: toca els fragments en ordre.');
+ const btns=q.o.map((p,j)=>pvBtn(116,52+j*27,238,24,q.h[p],'ntf'));
+ mvSo([['square',220,0,.08,.05],['square',330,.1,.08,.05],['square',440,.2,.1,.05]]);
+ let lliures=btns.slice();
+ for(let pas=0;pas<3;pas++){
+  const k=await pvEspera(S,lliures,'Quin fragment és el '+NT_PART[pas]+'?');
+  const b=lliures[k],bo=btns[q.o.indexOf(pas)],good=b===bo,n=S.res.length;
+  marca(good);
+  bo.classList.add(good?'be':'falta');bo.firstChild.textContent=(pas+1)+'. '+q.h[pas];lliures=lliures.filter(x=>x!==bo);
+  const tx=30+n*25+11,x0=S.lx;
+  if(good){sfx('yes');mvSo([['triangle',523*Math.pow(2,(n%8)/12),0,.3,.09]]);S.quiet=true;await pvAnim(S,330,u=>{S.lx=x0+(tx-x0)*u;S.ly=S.base-Math.sin(u*Math.PI)*24;});S.quiet=false;pvPols(S,tx,146,10,['#ffffff','#ffe27a'],50,60,500);}
+  else{b.classList.add('mal');sfx('back');S.shake=performance.now()+240;S.cop=performance.now()+600;errs.push('El {r}'+NT_PART[pas]+'{/r} era: «'+q.h[pas]+'»');S.quiet=true;await pvAnim(S,420,u=>{S.lx=x0+(tx-x0)*u;S.ly=S.base+Math.sin(u*Math.PI)*12;});S.quiet=false;setTimeout(()=>b.classList.remove('mal'),500);}
+  await sleep(260);
+ }
+ await sleep(450);
+ return errs;
+}
+
+/* —— la interfície i la prova —— */
+function ntCss(){
+ pvCss();if(document.getElementById('ntcss'))return;const s=document.createElement('style');s.id='ntcss';
+ s.textContent=['#bt.prova-mons .ibox#btp_box,#bt.prova-mira .ibox#btp_box,#bt.prova-trama .ibox#btp_box{right:auto;left:1.5cqw;top:13cqw;width:27cqw}',
+  '#bt.prova-mons #btq,#bt.prova-mira #btq{font-size:1.95cqw}',
+  '#pvui .nto,#pvui .ntc{font-size:1.75cqw;background:rgba(240,250,255,.93);color:#10163a;border-color:#4ae8ff;white-space:nowrap}',
+  '#pvui .ntc{font-size:1.6cqw}',
+  '#pvui .ntf{font-size:1.6cqw;line-height:1.25;background:rgba(240,246,255,.93);color:#10163a;border-color:#8a96e0;white-space:normal;text-align:left;justify-content:flex-start;padding:0 1cqw}',
+  '#pvui .nto.sel,#pvui .ntc.sel,#pvui .ntf.sel{background:#fff0b0;border-color:#ff9a1a}',
+  '#pvui .be{background:#c8ffd8!important;border-color:#1a9a5a!important}',
+  '#pvui .mal{background:#ffd0d0!important;border-color:#c8202c!important}',
+  '#pvui .falta{background:#fff0a0!important;border-color:#c89a1a!important}'].join('\n');
+ document.head.appendChild(s);
+}
+function ntPrepara(S){
+ ntCss();const bt=$('#bt');
+ bt.classList.remove('hw','faces','evo','evfull');bt.classList.add('cv','prova','prova-'+S.k);
+ for(const id of['bto_box','btp_box','bto_lm','btp_lm'])$('#'+id).classList.remove('on','faint','big');
+ for(const id of['bto_tr','btp_tr'])$('#'+id).classList.remove('in','out');
+ $('#btq').classList.add('hidden');$('#btq').classList.remove('wide');$('#btimg').classList.add('hidden');$('#btt').textContent='';$('#btmore').style.visibility='hidden';$('#bta').style.display='none';
+ btStg=null;$('#btfxc').getContext('2d').clearRect(0,0,360,240);
+ {const h=$('#btp_box .hp');if(!h.querySelector('.gh')){const i=document.createElement('i');i.className='gh';h.insertBefore(i,h.firstChild);}}
+ S.g=$('#btbg').getContext('2d');S.g.imageSmoothingEnabled=false;
+ S.fons={mons:ntFonsMons,mira:ntFonsMira,trama:ntFonsTrama}[S.k]();
+ pvUi().innerHTML='';bt.classList.remove('hidden');
+}
+async function ntRun(k,n,practice){
+ const tm=teamOf();if(!tm.length){wOpen(n.name,['Primer necessites un lletramon a l\'equip!']);return;}
+ n.talking=true;W.intro=true;W.held=[];setMusic(fileKey('battle')?'battle':'run');
+ const S=NTS={k,n,parts:[],anims:[],res:[],last:performance.now(),lm:null,lx:0,ly:0,la:0,ls:48,cop:0,shake:0,holo:null,esc:null,foc:-1};
+ W.bt=true;await btFlash();await btCover();
+ ntPrepara(S);ntLoop();
+ await sleep(80);await btUncover();
+ await btSay('{r}'+NT_PNOM[k]+'{/r}');
+ await btSay(NT_INTRO[k]);
+ const usats=Array.isArray(state.got.nt_usats)?state.got.nt_usats:(state.got.nt_usats=[]);
+ const baseId=t=>EVO_FROM[t.id]||t.id;
+ let cands=practice?tm:tm.filter(t=>!usats.includes(baseId(t)));
+ if(!cands.length){cands=tm;await btSay('Tot l\'equip ja ha fet una planta: aquesta vegada en pots repetir un.');}
+ else if(!practice&&usats.length&&tm.length>1)await btSay('Cada planta l\'ha de fer un lletramon {r}diferent{/r}.');
+ let t=cands[0];
+ if(cands.length>1){const p=btPickLm(cands);$('#btq').textContent='Quin lletramon fa aquesta prova?';t=await p;}
+ /* el lletramon entra */
+ S.lm=mkLM(t.id);S.ls=k==='trama'?(EVO_FROM[t.id]?44:38):EVO_FROM[t.id]?58:50;
+ S.base={mons:148,mira:134,trama:146}[k];const x1={mons:40,mira:322,trama:22}[k];S.lx=-40;S.ly=S.base;S.la=1;
+ $('#btp_box b').textContent=LM[t.id].n;$('#btp_box .r1>span').textContent='Nv'+t.lv;btHP('btp_box',1);btXP(lmFrac(t),true);$('#btp_box').classList.add('on');
+ sfx('cry_'+t.id);sfx('open');await pvAnim(S,460,u=>{S.lx=-30+(x1+30)*pvOut(u);S.ly=S.base-Math.abs(Math.sin(u*Math.PI*2))*14*(1-u*.5);if(u>=1)S.ly=S.base;});
+ const nom=LM[t.id].n;await btSay('Endavant, {r}'+nom+'{/r}!');
+ const qs=ntPreguntes(k),f0=lmFrac(t);let ok=0,bad=0;
+ const marca=good=>{S.res.push(good);if(good){ok++;btXP(f0+(1-f0)*ok/NT_N);}else{bad++;btHP('btp_box',Math.max(0,1-bad/(NT_MAX+1)));}};
+ for(let i=0;i<qs.length;i++){
+  if(k==='trama'){
+   S.lx=22;const errs=await ntTornTrama(S,qs[i],i,marca);
+   $('#btq').classList.add('hidden');
+   if(!errs.length)await btSay('{r}Perfecte!{/r} La història té principi, nus i final.');else for(const e of errs)await btSay('Ups! '+e);
+   if(bad>NT_MAX)break;
+   if(errs.length)await btSay(bad<NT_MAX?'{r}Alerta!{/r} Ja duus '+bad+' errades.':'{r}Alerta!{/r} Ja no pots fallar més.');
+   pvNet();
+  }else{
+   const r=await(k==='mons'?ntTornMons:ntTornMira)(S,qs[i],i);
+   marca(r.good);$('#btq').classList.add('hidden');
+   await btSay(r.good?'{r}Correcte!{/r} '+r.ok:'Ups! '+r.ko);
+   if(bad>NT_MAX)break;
+   if(!r.good)await btSay(bad<NT_MAX?'{r}Alerta!{/r} '+nom+' ha rebut un cop.':'{r}Alerta!{/r} Ja no pots fallar més.');
+   await(k==='mons'?ntSegMons:ntSegMira)(S);
+  }
+ }
+ const pass=bad<=NT_MAX;
+ if(pass){
+  pvNet();const x=S.lx,base=S.ly;S.quiet=true;await pvAnim(S,620,u=>{S.ly=base-Math.abs(Math.sin(u*Math.PI*2))*16;});S.quiet=false;
+  S.segell=performance.now();sfx('item');mvSo([['triangle',523,0,.3,.1],['triangle',659,.14,.3,.1],['triangle',784,.28,.3,.1],['triangle',1047,.42,.7,.12]]);
+  pvPols(S,180,96,40,['#ffe27a','#ffffff','#4ae8ff'],120,90,1100);
+  await btSay('Has encertat {r}'+ok+' de '+NT_N+'{/r}. {r}Prova superada!{/r}');
+  if(practice)await btSay('Això ha estat un repàs: aquesta vegada no hi ha punts d\'experiència.');
+  else{
+   state.got['nt_'+k]=1;if(!usats.includes(baseId(t)))usats.push(baseId(t));if(ntN()>=NT_PROVES.length)state.got.nt_tro=1;
+   const x0=lmXp(t),lv0=t.lv,goal=Math.max(xpTot(Math.min(100,NT_LV[k]+1)),xpTot(Math.min(100,lv0+1))),gain=lv0>=100?0:goal-x0;
+   if(gain>0){t.xp=goal;t.lv=lmLvOf(goal);}
+   const altres=tm.filter(x=>x!==t).map(x=>awardOne(x,{lm:{lv:NT_LV[k]}}));
+   try{putSave();}catch(e){}
+   if(gain>0){
+    await btSay(nom+' ha guanyat {r}'+gain+'{/r} punts d\'experiència!');
+    if(t.lv>lv0){btXP(1);await sleep(950);btXP(0,true);$('#btp_box .r1>span').textContent='Nv'+t.lv;sfx('item');btXP(lmFrac(t));await btSay(nom+' puja al nivell {r}'+t.lv+'{/r}!');}
+    else{btXP(lmFrac(t));await sleep(900);}
+   }
+   for(const o of altres){if(o.gain<=0)continue;if(o.lv1>o.lv0)sfx('item');await btSay(LM[o.t.id].n+' també ha guanyat {r}'+o.gain+'{/r} punts!'+(o.lv1>o.lv0?' Puja al nivell {r}'+o.lv1+'{/r}!':''));}
+  }
+ }else{
+  pvNet();await pvCau(S);
+  await btSay('{r}'+nom+'{/r} ja no pot més...');
+  await btSay('Aquí només se pot fallar {r}tres{/r} vegades. Pots tornar a fer la prova quan vulguis.');
+ }
+ await btCover();
+ cancelAnimationFrame(S.raf);NTS=null;pvUi().innerHTML='';
+ $('#bt').classList.remove('prova','prova-'+k,'cv');$('#btp_box').classList.remove('on');$('#btq').classList.add('hidden');
+ if(pass&&!practice)await evoAll();
+ $('#bt').classList.add('hidden');W.bt=false;
+ await sleep(80);await btUncover();
+ setMusic(mapTrack());
+ const fi=()=>{n.talking=false;n.dir=n.dir0;W.intro=false;};
+ if(practice)return wOpen(n.name,pass?['Molt bé, '+state.name+'! Segueixes dominant-ho.']:['No passa res! Pots tornar-hi quan vulguis.'],fi);
+ if(!pass)return wOpen(n.name,['No te desanimis! Repassa el teu {r}QUADERN{/r} i torna-ho a provar.'],fi);
+ wOpen(n.name,['Magnífic! El llum de l\'{r}ascensor{/r} s\'ha posat verd.',ntN()>=NT_PROVES.length?'Ja has recuperat les {r}tres{/r} plantes. Puja al {r}cim{/r}!':'Puja per l\'ascensor del fons. Recorda: la següent planta, amb un lletramon {r}diferent{/r}.'],fi);
+}
+function ntOfereix(n,k){
+ const fet=!!(state.got||{})['nt_'+k];
+ wAsk(fet?'Vols repetir la prova per practicar?':'Vols començar la prova?',yes=>{if(yes)ntRun(k,n,fet);},n.name);
+}
 function buildAdj(){
  const AW=36,AH=24+2;
  const T=Array.from({length:AH},()=>Array(AW).fill('.'));
@@ -24130,7 +24689,7 @@ function menysGent(M){M.npcs=M.npcs.filter(n=>!MENYS.has(n.id));
  M.npcs.forEach(n=>{const q=MOGUTS[n.id];if(q){n.tx=q[0];n.ty=q[1];n.homeX=q[0];n.homeY=q[1];n.px=n.py=0;}});return M;}
 function enterWorld(back){
  const sv=getSave();
- MAPS={out:buildWorld(),casa:buildInterior('casa'),accent:buildInterior('accent'),hab:buildInterior('hab'),inst:buildInterior('inst'),desp:buildInterior('desp'),llac:buildLake(),ruta:buildRoute1(),hw:buildHallow(),det:buildDet(),fira:buildFira(),firal:menysGent(tpFiraSortida(buildFirall())),carpa:buildCarpa(),tempesta:buildTempesta(),tonic:menysGent(neuPorta(tnGent(mvGent(buildTonic())))),neu:puigPorta(neuCombat(neuGent(buildNeu()))),...neuDins(),puig:puigCami(pgPalauPorta(puigGent(buildPuig()))),tec:neoPorta(tcCombat(tcGent(buildTec()))),neo:neoGent(buildNeo()),...neoDinsGent(neoDins()),...puigBotiguers(puigDins()),...pgSales(),...tnDins(mvGentDins(mvSales())),adj:buildAdj(),adjG:buildInterior('adjG'),adjP:buildInterior('adjP'),adjF:buildInterior('adjF'),adjB:buildInterior('adjB'),gymR:gymMap('gymR'),gym1:gymMap('gym1'),gym2:gymMap('gym2'),gym3:gymMap('gym3'),gymT:buildRoof()};Object.assign(MAPS,buildDetInts());decoAll(MAPS);dtPlace(MAPS);firaGate();
+ MAPS={out:buildWorld(),casa:buildInterior('casa'),accent:buildInterior('accent'),hab:buildInterior('hab'),inst:buildInterior('inst'),desp:buildInterior('desp'),llac:buildLake(),ruta:buildRoute1(),hw:buildHallow(),det:buildDet(),fira:buildFira(),firal:menysGent(tpFiraSortida(buildFirall())),carpa:buildCarpa(),tempesta:buildTempesta(),tonic:menysGent(neuPorta(tnGent(mvGent(buildTonic())))),neu:puigPorta(neuCombat(neuGent(buildNeu()))),...neuDins(),puig:puigCami(pgPalauPorta(puigGent(buildPuig()))),tec:neoPorta(tcCombat(tcGent(buildTec()))),neo:ntPorta(neoGent(buildNeo())),...neoDinsGent(neoDins()),...ntSales(),...puigBotiguers(puigDins()),...pgSales(),...tnDins(mvGentDins(mvSales())),adj:buildAdj(),adjG:buildInterior('adjG'),adjP:buildInterior('adjP'),adjF:buildInterior('adjF'),adjB:buildInterior('adjB'),gymR:gymMap('gymR'),gym1:gymMap('gym1'),gym2:gymMap('gym2'),gym3:gymMap('gym3'),gymT:buildRoof()};Object.assign(MAPS,buildDetInts());decoAll(MAPS);dtPlace(MAPS);firaGate();
  let id='out',tx=5,ty=8,dir=0;if(!back){id='hab';tx=4;ty=4;dir=0;}
  if(back&&sv&&Number.isInteger(sv.x)&&Number.isInteger(sv.y)){
   const m=MAPS[sv.map]?sv.map:'out',M=MAPS[m];[sv.x,sv.y]=skNear(M,sv.x,sv.y);
@@ -24321,7 +24880,7 @@ function interact(){
  if(WM.id==='mv_tron'&&casUsa(fx,fy))return;
  if(WM.id==='puig_tron'&&pgUsa(fx,fy))return;
  const s=WM.signs[fx+','+fy];
- if(s){if(s[0]==='LA TORRE DEL NARRADOR'&&!state.got.neo_gym){state.got.neo_gym=1;putSave();}if(s[0]==='EL PALAU DE GEL'&&!state.got.pg_gym){state.got.pg_gym=1;putSave();}sfx('ok');wOpen('',s);return;}
+ if(s){if(s[0]==='EL PALAU DE GEL'&&!state.got.pg_gym){state.got.pg_gym=1;putSave();}sfx('ok');wOpen('',s);return;}
 
 }
 /* ---- Dibuix ---- */
@@ -27479,9 +28038,173 @@ const pgTeoria=(id,hola,despres)=>()=>{const g=state.got;
 function pgList(){const g=state.got||{};if(!(g.vm||{}).puig||!g.pg_gym||pgCount()>=PG_MESTRES.length)return '';
  const li=([k,n])=>'<li'+((g.taught||{})[k]?' class="ok"':'')+'>'+n+'</li>';
  return '<div class="fc2"><ul class="dtl"><li class="h">MESTRES</li>'+PG_MESTRES.slice(0,4).map(li).join('')+'</ul><ul class="dtl"><li class="h">&nbsp;</li>'+PG_MESTRES.slice(4).map(li).join('')+'</ul></div>';}
+/* ===================== NEORELAT: LA NARRACIÓ LITERÀRIA (teoria, exercicis, mestres i guardià) ===================== */
+const QNAR=[
+ {id:'n_narr',s:'La narració',t:'LA NARRACIÓ I EL NARRADOR',
+  tx:"A la narració, un narrador relata uns fets protagonitzats per uns personatges en un temps i un espai. Pot ser literària o no literària.\nEl narrador és la veu imaginària que explica la història. No s'ha de confondre amb l'autor, que és la persona real que l'ha escrita.",
+  ex:['narrador: la veu que conta','autor: la persona real que escriu'],
+  says:["A una {r}narració{/r}, un {r}narrador{/r} conta uns {r}fets{/r} que viuen uns {r}personatges{/r}, en un {r}temps{/r} i un {r}espai{/r}.",
+   "Una narració pot ser {r}literària{/r}, com un conte, o {r}no literària{/r}, com una notícia.",
+   "El {r}narrador{/r} és la veu imaginària que explica la història.",
+   "No el confonguis amb l'{r}autor{/r}, que és la persona real que l'ha escrita!",
+   "L'autor tria quina veu contarà la història: home o dona, jove o adult, si participa o no en els fets..."]},
+ {id:'n_intern',s:'Narrador intern',t:'EL NARRADOR INTERN',
+  tx:"És un personatge: participa en la història i conta els fets en primera persona (veig, vaig anar, jo, meu).\n· Protagonista: el personatge principal.\n· Testimoni: un personatge que no és el principal.\n· Múltiple: diferents personatges, cadascú amb la seva manera de veure les coses.",
+  ex:['«Jo vaig obrir la porta.»','«El meu amic va obrir la porta i jo ho vaig veure.»'],
+  says:["El narrador {r}intern{/r} és un personatge: {r}participa{/r} en la història.",
+   "Conta els fets en {r}primera persona{/r}: veig, vaig anar, jo, mi, meu, nostre...",
+   "Si és el personatge principal, és un narrador {r}protagonista{/r}.",
+   "Si no és el principal i conta el que ha vist o li han contat, és un narrador {r}testimoni{/r}.",
+   "I si la història la conten diferents personatges, cadascú a la seva manera, és un narrador {r}múltiple{/r}."]},
+ {id:'n_extern',s:'Narrador extern',t:'EL NARRADOR EXTERN',
+  tx:"No participa en la història: la conta des de fora, en tercera persona (pensà, va dir).\n· Omniscient: ho sap tot (què pensen, què senten, què passarà) i pot opinar. És subjectiu.\n· Observador: només explica el que pot veure i sentir. És objectiu i no entra en la ment dels personatges.",
+  ex:['omniscient: «Tenia por, encara que no ho sabia.»','observador: «Va tancar la porta i va seure.»'],
+  says:["El narrador {r}extern{/r} {r}no participa{/r} en la història: la conta des de fora, en {r}tercera persona{/r}.",
+   "L'{r}omniscient{/r} ho sap absolutament tot: què pensen, què senten i fins i tot què passarà.",
+   "Com que pot opinar sobre el que fan, sol ser {r}subjectiu{/r}.",
+   "L'{r}observador{/r} només explica el que pot {r}veure i sentir{/r}. És {r}objectiu{/r}.",
+   "No pot entrar dins el cap dels personatges per saber què pensen."]},
+ {id:'n_paper',s:'El paper',t:'PERSONATGES: EL PAPER',
+  tx:"Els personatges són éssers de ficció que protagonitzen els fets.\n· Principals: prenen la iniciativa. El protagonista és el central; l'antagonista vol evitar que assoleixi els seus objectius.\n· Secundaris: participació limitada i subordinada al principal; sovint en són aliats.",
+  ex:['protagonista: l\'heroïna','antagonista: qui li vol fer la guitza'],
+  says:["Els {r}personatges{/r} no són persones: són éssers de {r}ficció{/r}, encara que s'inspirin en la realitat.",
+   "Segons el paper, els {r}principals{/r} són els que prenen la iniciativa.",
+   "El {r}protagonista{/r} és el personatge central i fa la major part de les accions.",
+   "L'{r}antagonista{/r} vol evitar que el protagonista aconsegueixi els seus objectius.",
+   "Els {r}secundaris{/r} participen menys i solen actuar com a {r}aliats{/r} dels principals."]},
+ {id:'n_psico',s:'Plans i rodons',t:'PERSONATGES PLANS I RODONS',
+  tx:"Segons la caracterització psicològica:\n· Plans: la seva manera de pensar i el caràcter es mantenen igual tota la història.\n· Rodons: canvien, evolucionen i aprenen de les experiències viscudes.",
+  ex:['pla: el dolent que sempre és dolent','rodó: el covard que acaba sent valent'],
+  says:["També classificam els personatges segons la seva {r}caracterització psicològica{/r}.",
+   "Els {r}plans{/r} pensen i es comporten igual de principi a fi.",
+   "Si són bons, sempre són bons. Si són covards, sempre són covards.",
+   "Els {r}rodons{/r} canvien al llarg del relat: {r}evolucionen{/r}.",
+   "Aprenen de les experiències que viuen, com tu!"]},
+ {id:'n_carac',s:'Caracterització',t:'CARACTERITZACIÓ DIRECTA I INDIRECTA',
+  tx:"El narrador pot caracteritzar un personatge:\n· De manera directa: explica directament com és, de caràcter o de físic.\n· De manera indirecta: el lector ho dedueix pels seus actes, pensaments o pel que en diuen els altres.",
+  ex:['directa: «En Pau era molt garrepa.»','indirecta: «En Pau va comptar les monedes tres cops.»'],
+  says:["El narrador pot presentar un personatge de dues maneres.",
+   "De manera {r}directa{/r}: et diu tal qual com és, per fora o per dins.",
+   "«Na Laia era alta i molt tímida.» Això és directe.",
+   "De manera {r}indirecta{/r}: ho has de {r}deduir{/r} tu.",
+   "Ho saps pel que fa, pel que pensa o pel que diuen d'ell els altres personatges."]},
+ {id:'n_tema',s:'Tema i argument',t:'EL TEMA I L\'ARGUMENT',
+  tx:"· Argument: el conjunt de fets que se succeeixen a l'obra, explicats de manera resumida. Respon a: quins fets es narren?\n· Tema: la idea central que ens vol transmetre l'autor, amb poques paraules, com a molt una frase. Respon a: quina idea principal hi ha?",
+  ex:['argument: un nin fuig amb una fira ambulant','tema: la recerca dels nostres desitjos'],
+  says:["Molta gent confon el {r}tema{/r} amb l'{r}argument{/r}. Tu no!",
+   "L'{r}argument{/r} és el conjunt de {r}fets{/r} de l'obra, explicats de manera {r}resumida{/r}.",
+   "Respon a la pregunta: quins fets es narren a la història?",
+   "El {r}tema{/r} és la {r}idea central{/r} que l'autor ens vol transmetre.",
+   "Es diu amb poques paraules, com a molt una frase: «l'amistat», «la recerca dels nostres desitjos»..."]},
+ {id:'n_estr',s:'L\'estructura',t:'L\'ESTRUCTURA D\'UNA NARRACIÓ',
+  tx:"La majoria de narracions tenen tres parts:\n· Plantejament: es presenten personatges, temps i espai, i es planteja un conflicte.\n· Nus: la part més extensa, amb les accions per resoldre el conflicte.\n· Desenllaç: es resol el conflicte i s'explica la situació final.",
+  ex:['plantejament → nus → desenllaç'],
+  says:["La majoria de narracions tenen {r}tres parts{/r}. Com els barris d'aquesta ciutat!",
+   "Al {r}plantejament{/r} es presenten els personatges, el temps i l'espai...",
+   "...i es planteja un {r}conflicte{/r} que s'haurà de resoldre.",
+   "El {r}nus{/r} és la part més extensa: els personatges actuen per resoldre el conflicte.",
+   "Al {r}desenllaç{/r} es resol el conflicte i sabem com acaben els protagonistes."]}
+];
+const neoEx=(q,w,e)=>({q,w:Array.isArray(w)?w:[w],ci:1,e});
+Object.assign(QEX,{
+ n_narr:[
+  neoEx("La veu imaginària que explica la història és el...",['narrador','el narrador'],"El narrador."),
+  neoEx("La persona real que ha escrit la història és l'...",['autor',"l'autor",'autora',"l'autora"],"L'autor o autora."),
+  neoEx("Cert o fals? «El narrador i l'autor són el mateix.»",'fals',"Fals: el narrador és una veu imaginària."),
+  neoEx("Qui viu els fets d'una narració? Els...",['personatges','els personatges'],"Els personatges."),
+  neoEx("Els fets passen en un temps i en un...",['espai','un espai'],"Temps i espai.")],
+ n_intern:[
+  neoEx("El narrador intern, parla en primera o en tercera persona?",['primera','en primera','primera persona','en primera persona','1a',"1r"],"En primera persona: jo, meu, vaig..."),
+  neoEx("«Jo vaig trobar el mapa i vaig salvar el poble.» Si qui parla és el personatge principal, és un narrador...",['protagonista','intern protagonista','narrador protagonista'],"Protagonista."),
+  neoEx("«El meu germà va derrotar el drac i jo ho vaig veure.» És un narrador...",['testimoni','intern testimoni','narrador testimoni'],"Testimoni: no és el principal."),
+  neoEx("La història la conten tres personatges, cadascú a la seva manera. És un narrador...",['múltiple','multiple','intern múltiple','narrador múltiple'],"Múltiple."),
+  neoEx("Cert o fals? «El narrador intern participa en la història.»",'cert',"Cert: és un personatge.")],
+ n_extern:[
+  neoEx("El narrador extern, en quina persona conta els fets?",['tercera','en tercera','tercera persona','en tercera persona','3a','3r'],"En tercera persona."),
+  neoEx("Sap tot el que pensen i senten els personatges. És un narrador...",['omniscient','extern omniscient','narrador omniscient'],"Omniscient."),
+  neoEx("Només explica el que pot veure i sentir. És un narrador...",['observador','extern observador','narrador observador'],"Observador."),
+  neoEx("El narrador observador és objectiu o subjectiu?",['objectiu','és objectiu','es objectiu'],"Objectiu: no opina."),
+  neoEx("«Na Lina va somriure, però per dins pensava que tot aniria malament.» Omniscient o observador?",['omniscient','narrador omniscient'],"Omniscient: sap què pensa.")],
+ n_paper:[
+  neoEx("El personatge central de la història és el...",['protagonista','el protagonista'],"El protagonista."),
+  neoEx("El personatge que vol evitar que el protagonista aconsegueixi el que vol és l'...",['antagonista',"l'antagonista"],"L'antagonista."),
+  neoEx("Els personatges amb una participació limitada són els...",['secundaris','els secundaris'],"Els secundaris."),
+  neoEx("Cert o fals? «Els personatges són persones reals.»",'fals',"Fals: són éssers de ficció."),
+  neoEx("L'amic que ajuda l'heroïna en la missió és un personatge principal o secundari?",['secundari','és secundari','secundaria','secundària'],"Secundari: actua com a aliat.")],
+ n_psico:[
+  neoEx("Un personatge que pensa i actua igual tota la història és pla o rodó?",['pla','és pla','es pla','plana'],"Pla."),
+  neoEx("Un personatge que canvia i aprèn al llarg del relat és pla o rodó?",['rodó','rodo','és rodó','es rodó','rodona'],"Rodó."),
+  neoEx("En Biel és covard, però al final s'enfronta al drac perquè ha après a ser valent. Pla o rodó?",['rodó','rodo','és rodó'],"Rodó: evoluciona."),
+  neoEx("La bruixa és dolenta al principi, al mig i al final. Pla o rodó?",['pla','plana','és pla'],"Pla: no canvia."),
+  neoEx("Cert o fals? «Els personatges rodons evolucionen.»",'cert',"Cert.")],
+ n_carac:[
+  neoEx("«En Toni era un home molt generós.» Caracterització directa o indirecta?",['directa','és directa','es directa'],"Directa: el narrador ho diu."),
+  neoEx("«En Toni va repartir el seu berenar entre tots.» Directa o indirecta?",['indirecta','és indirecta','es indirecta'],"Indirecta: ho deduïm pels actes."),
+  neoEx("«Aina tenia els cabells rulls i els ulls verds.» Directa o indirecta?",['directa','és directa'],"Directa: descriu el físic."),
+  neoEx("«Els veïns deien que la senyora Rosa no callava mai.» Directa o indirecta?",['indirecta','és indirecta'],"Indirecta: ho sabem pel que diuen els altres."),
+  neoEx("Cert o fals? «A la caracterització indirecta, el lector ha de deduir com és el personatge.»",'cert',"Cert.")],
+ n_tema:[
+  neoEx("El conjunt de fets de l'obra, explicats de manera resumida, és l'...",['argument',"l'argument"],"L'argument."),
+  neoEx("La idea central que ens vol transmetre l'autor és el...",['tema','el tema'],"El tema."),
+  neoEx("«L'amistat» és un tema o un argument?",['tema','un tema','és un tema'],"Un tema: poques paraules."),
+  neoEx("«Na Mar perd el ca i el cerca per tot el poble fins que el troba al forn.» Tema o argument?",['argument','un argument',"l'argument"],"Argument: resumeix els fets."),
+  neoEx("Cert o fals? «El tema s'explica amb molts de detalls, en diversos paràgrafs.»",'fals',"Fals: amb poques paraules, com a molt una frase.")],
+ n_estr:[
+  neoEx("La part on es presenten els personatges i es planteja el conflicte és el...",['plantejament','el plantejament'],"El plantejament."),
+  neoEx("La part més extensa, amb les accions per resoldre el conflicte, és el...",['nus','el nus'],"El nus."),
+  neoEx("La part on es resol el conflicte és el...",['desenllaç','desenllaç','el desenllaç','desenllac','el desenllac'],"El desenllaç."),
+  neoEx("«I des d'aquell dia, el drac i la princesa visqueren en pau.» Quina part és?",['desenllaç','el desenllaç','desenllac'],"El desenllaç."),
+  neoEx("Quantes parts té la majoria de narracions?",['tres','3'],"Tres: plantejament, nus i desenllaç.")]
+});
+/* els vuit mestres: qui sigui que vagis a veure, la lliçó va per ordre */
+const NEO_MESTRES=[['neo_pixel','Guia Píxel'],['neo_carlota','Carlota (plaça)'],['neo_irina','Irina (mural)'],['neo_hug','Hug (actor)'],
+ ['neo_ursula','Biblioteca'],['neo_nil','Taller'],['neo_damia','Cinema'],['neo_oleguer','Estació']];
+const neoCount=()=>NEO_MESTRES.filter(([k])=>((state.got||{}).taught||{})[k]).length;
+const neoFet=()=>neoCount()>=NEO_MESTRES.length||QNAR.every(x=>qHas(x.id));
+const NEO_HOLA={
+ pixel:'BIP! Activant el mode {r}profe{/r}. Escolta amb atenció.',
+ carlota:'No em surt el final, però la teoria la sé de memòria. Seu!',
+ irina:'Vine, que t\'ho pint a l\'aire perquè ho vegis.',
+ hug:'Ejem! Això sí que m\'ho sé sense apuntador. Atenció, públic!',
+ ursula:'Xsss... t\'ho diré fluixet, que els llibres volen sentir-ho.',
+ nil:'Deix sa soldadora i t\'ho explic. Per fabricar històries s\'han de saber les peces!',
+ damia:'Mentre la pel·lícula està aturada, et faig una sessió de teoria.',
+ oleguer:'Aquest tren té tres estacions. Puja, que t\'ho explic!'};
+const neoTeoria=(id,despres)=>()=>{const g=state.got,hola=NEO_HOLA[id.slice(4)];
+ if((g.taught||{})[id])return [despres,'La lliçó ja te l\'he donada, '+state.name+'. També la tens al {r}QUADERN{/r}.'];
+ if(!g.neo_lore)return [despres,'Ja has anat a la {r}Torre del Narrador{/r}? Xerra amb el {r}guardià{/r} i després torna.'];
+ const f=QNAR.find(x=>!qHas(x.id));return f?[hola].concat(f.says):[despres];};
+/* converteix vuit veïns en mestres */
+function neoMestres(M){
+ M.npcs.forEach(n=>{if(!NEO_MESTRES.some(([k])=>k===n.id))return;const abans=n.lines;let torn=0;
+  Object.assign(n,{teach:1,ne:1,cartell:'TEORIA',lines:()=>{const f=abans();return neoTeoria(n.id,f[torn++%f.length])();}});});
+}
+/* el guardià de la torre */
+const neoGuardia=()=>{const g=state.got;
+ if(neoFet())return ['Ho has après tot! Mira el llum de la porta: ara és {r}verd{/r}.',
+  'La {r}Torre del Narrador{/r} et reconeix: les portes ja són obertes.',
+  'Endavant, '+state.name+'. El que hi ha a dalt no esperarà sempre.'];
+ if(g.neo_lore)return ['La porta només s\'obri a qui sap com es conta una història.',
+  'Cerca els veïns amb el cartell de {r}TEORIA{/r} damunt el cap. En duus '+neoCount()+' de '+NEO_MESTRES.length+'.'];
+ g.neo_lore=1;putSave();sfx('ok');
+ return ['Alto! Ningú no puja a la {r}Torre del Narrador{/r}. Jo som en {r}Bernat{/r}, el guardià.',
+  'A dalt de tot vivia el {r}Gran Narrador{/r}. Ell contava Neorelat: cada dia començava, s\'embolicava i acabava.',
+  'Fins que una nit va voler reescriure totes les històries al seu gust. Volia ser l\'única veu de la ciutat.',
+  'Les frases es varen rompre a mitges, la torre es va tancar de cop i ell va quedar allà dalt, mut o furiós. Ningú no ho sap.',
+  'Des de llavors, els cafès no acaben de refredar-se i els contes no tenen final.',
+  'La porta només s\'obri a qui sap com es conta una història. Els veïns encara se\'n recorden, cadascú d\'un tros.',
+  'Xerra amb els {r}vuit veïns{/r} que duen el cartell de {r}TEORIA{/r}. Quan ho sàpigues tot, torna.'];};
+const neoTorreMsg=[
+ 'LA TORRE DEL NARRADOR',
+ ()=>neoFet()?'El llum és {r}verd{/r}. Les portes s\'han desbloquejat!':'Les portes són {r}tancades{/r}. Un llum vermell fa pampallugues.',
+ ()=>neoFet()?'«Endavant, qui sap contar històries.»':state.got.neo_lore?'«Només hi entra qui sap com es conta una història.»':'El guardià, aquí devora, te vol dir qualque cosa.'];
+/* llista del menú */
+function neoList(){const g=state.got||{};if(!(g.vm||{}).neo||!g.neo_lore||neoFet())return '';
+ const li=([k,n])=>'<li'+((g.taught||{})[k]?' class="ok"':'')+'>'+n+'</li>';
+ return '<div class="fc2"><ul class="dtl"><li class="h">MESTRES</li>'+NEO_MESTRES.slice(0,4).map(li).join('')+'</ul><ul class="dtl"><li class="h">&nbsp;</li>'+NEO_MESTRES.slice(4).map(li).join('')+'</ul></div>';}
 /* >>quadA */
 /* qui explica què: el DescripTeam, la descripció; la resta, l'adjectiu */
-const qList=n=>n.pg?QNEU:n.tn?QACC:n.va?QVAR:n.dt?QDESC:QUAD;
+const qList=n=>n.ne?QNAR:n.pg?QNEU:n.tn?QACC:n.va?QVAR:n.dt?QDESC:QUAD;
 const exClean=s=>s.trim().replace(/[’‘´`]/g,"'").replace(/\s+/g,' ').replace(/[.!]+$/,'').trim();
 function fitxaOf(n){
  const g=state.got,L=qList(n),v=(g.taught||{})[n.id];
@@ -27520,7 +28243,8 @@ function teachExercise(n){
  if(n.va&&!g.fc_carpa)return;
  if(n.tn&&!g.tn_rei)return;
  if(n.pg&&!g.pg_gym)return;
- if(!n.dt&&!n.va&&!n.tn&&!n.pg&&!adjObert(g))return;
+ if(n.ne&&!g.neo_lore)return;
+ if(!n.dt&&!n.va&&!n.tn&&!n.pg&&!n.ne&&!adjObert(g))return;
  const f=qList(n).find(x=>!qHas(x.id));if(!f)return;const need=4;
  wOpen(n.name,['Ara cinc exercicis, a veure si ho has entès!'],()=>{
   runExercise(n,f,(ok,tot)=>{
@@ -27549,7 +28273,8 @@ const QINDEX=[
  {t:'La descripció',list:QDESC,qui:'els membres del DescripTeam',vis:()=>!!(state.got||{}).detNora||dCount()>0},
  {t:'La variació lingüística',list:QVAR,qui:'els animadors de la fira',vis:()=>!!(state.got||{}).fc_carpa||qdDone(QVAR)>0},
  {t:"L'accentuació",list:QACC,qui:'els consellers del rei',vis:()=>!!(state.got||{}).tn_rei||qdDone(QACC)>0},
- {t:'La vocal neutra',list:QNEU,qui:'els veïns de Puig Nevat',vis:()=>!!((state.got||{}).vm||{}).puig||qdDone(QNEU)>0}];
+ {t:'La vocal neutra',list:QNEU,qui:'els veïns de Puig Nevat',vis:()=>!!((state.got||{}).vm||{}).puig||qdDone(QNEU)>0},
+ {t:'La narració',list:QNAR,qui:'els veïns de Neorelat',vis:()=>!!((state.got||{}).vm||{}).neo||qdDone(QNAR)>0}];
 const qTops=()=>QINDEX.map((q,k)=>k).filter(k=>QINDEX[k].vis());
 const qdDone=L=>L.filter(f=>qHas(f.id)).length;
 function quadIndexPaint(){
@@ -27596,12 +28321,16 @@ function quadKey(k){
  else if(back)quadBack();
 }
 function learnFitxa(id){
- const pg=QNEU.some(x=>x.id===id),ac=QACC.some(x=>x.id===id),va=QVAR.some(x=>x.id===id),desc=QDESC.some(x=>x.id===id),L=pg?QNEU:ac?QACC:va?QVAR:desc?QDESC:QUAD,f=L.find(x=>x.id===id);if(!f||qHas(id))return false;
+ const na=QNAR.some(x=>x.id===id),pg=QNEU.some(x=>x.id===id),ac=QACC.some(x=>x.id===id),va=QVAR.some(x=>x.id===id),desc=QDESC.some(x=>x.id===id),L=na?QNAR:pg?QNEU:ac?QACC:va?QVAR:desc?QDESC:QUAD,f=L.find(x=>x.id===id);if(!f||qHas(id))return false;
  const g=state.got;if(!g.quad)g.quad={};g.quad[id]=1;const first=!g.quadern;g.quadern=1;
  const lines=[];if(first)lines.push('Has rebut: {r}QUADERN{/r}!','Hi apuntaràs la teoria que aprenguis dels habitants.');
  lines.push('Has après: {r}'+f.t+'{/r}!');
  const got="S'ha afegit al QUADERN. ("+qdDone(L)+'/'+L.length+')';
- if(pg){
+ if(na){
+  if(qdDone(L)<L.length)lines.push(got);
+  else{lines.push('Has completat la {r}NARRACIÓ{/r} al QUADERN!');lines.push('Torna a la {r}Torre del Narrador{/r}: el guardià t\'espera.');}
+ }
+ else if(pg){
   if(qdDone(L)<L.length)lines.push(got);
   else{lines.push('Has completat la {r}VOCAL NEUTRA{/r} al QUADERN!');lines.push('Ja estàs a punt per al {r}Palau de Gel{/r}... quan obri les portes!');}
  }
@@ -27685,7 +28414,7 @@ const IC_SAVE='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.
 const IC_EXIT='<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="3.5" y="2.5" width="11" height="19" fill="#a8723a" stroke="#4a3418"/><rect x="5.5" y="4.5" width="7" height="6" fill="#c48a50"/><rect x="5.5" y="12.5" width="7" height="7" fill="#c48a50"/><rect x="11" y="11" width="2" height="2" fill="#ffd54a"/><path d="M15 12h6.5M19 9.5L21.5 12L19 14.5" fill="none" stroke="#e5484d" stroke-width="2"/></svg>';
 function smIcon(id){return id==='bag'?BAGSVG:id==='team'?'<img alt="" src="'+lmUrl((teamOf()[0]||{}).id||'llibret')+'">':id==='map'?IC_MAP:id==='card'?IC_CARD:id==='save'?IC_SAVE:id==='dex'?IC_DEX:id==='quad'?IC_QUAD:IC_EXIT;}
 function objText(){const d=detObj();if(d)return d;const g=state.got||{};return !g.mare?'Parla amb la mare.':!g.starter?'Ves al despatx del Prof. Jaume, a l\'institut.':(g.vila?(!(g.gymTried||g.gymInfo||g.t_gym1||g.t_gymL)&&!/^gym/.test(WM.id)?'Ves al gimnàs de la Vila Adjectiu.':g.quadFull?(g.t_gymL?'Has aconseguit la MEDALLA ADJECTIU!':(/^gym/.test(WM.id)?(!g.gymInfo?'Parla amb la recepcionista.':!g.t_gym1?'Supera la prova del 1r pis.':!g.t_gym2?'Supera la prova del 2n pis.':!g.t_gym3?'Supera la prova del 3r pis.':'Puja al terrat i venç la líder.'):(g.gymInfo?'Entra al gimnàs i supera les proves.':'Torna al gimnàs.'))):(g.gymTried||g.quadern)?'Aprèn tot el que puguis sobre l\'adjectiu! ('+qCount()+'/'+QUAD.length+')':'Ves al gimnàs de la Vila Adjectiu.'):'Arriba a la Vila Adjectiu, passant pel Camí de la Tinta.');}
-function smenuRender(){const ob=$('#smobj');ob.innerHTML='<small>OBJECTIU</small>'+objText()+dtList()+firaList()+tnList()+pgList()+pgPList();ob.classList.remove('hidden');const m=$('#smenu');m.innerHTML='';const its=smItems();if(smSel>=its.length)smSel=0;its.forEach((it,k)=>{const d=document.createElement('div');const c=it.c;d.innerHTML='<i>'+smIcon(it.id)+'</i><span>'+it.t+'</span>';if(k===smSel)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(smSel===k)smenuChoose();else{smSel=k;sfx('move');smenuRender();}});m.appendChild(d);});}
+function smenuRender(){const ob=$('#smobj');ob.innerHTML='<small>OBJECTIU</small>'+objText()+dtList()+firaList()+tnList()+pgList()+neoList()+ntList()+pgPList();ob.classList.remove('hidden');const m=$('#smenu');m.innerHTML='';const its=smItems();if(smSel>=its.length)smSel=0;its.forEach((it,k)=>{const d=document.createElement('div');const c=it.c;d.innerHTML='<i>'+smIcon(it.id)+'</i><span>'+it.t+'</span>';if(k===smSel)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(smSel===k)smenuChoose();else{smSel=k;sfx('move');smenuRender();}});m.appendChild(d);});}
 function carnetOpen(){if(W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open||W.p.moving||W.door)return;
  const c=$('#carnet');c.innerHTML='<div class="c_cd"><div class="c_hd">CARNET LLETRAMON</div><div class="c_ph"></div><div class="c_fl"><div><small>NOM</small><b></b></div><div><small>CURS</small><b></b></div><div><small>LOCALITAT</small><b>Poble Tinta</b></div></div><div class="c_st">EDICIÓ LLENGUA CATALANA</div><div class="c_bk"></div></div><div class="c_bar"><button type="button" data-a="flip">GIRAR (ENTER)</button><button type="button" data-a="close">TORNAR (ESC)</button></div>';
  carnetBack(c.querySelector('.c_bk'));c.querySelector('[data-a=flip]').addEventListener('click',e=>{e.stopPropagation();carnetFlip();});c.querySelector('[data-a=close]').addEventListener('click',e=>{e.stopPropagation();carnetClose();});
