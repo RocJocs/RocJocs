@@ -1529,35 +1529,54 @@ function neoPerc(S,when){
  /* als interiors, la mateixa cançó amb la guitarra neta i tranquil·la */
  TRACKS.neo_dins={bpm:96,eco:1,ltype:'llaut',lg:.95,lv:.05,pad:.005,bv:.055,bg:.9,prog,lead,bass:bassH,extra:[{type:'llaut',v:.016,s:prog.map(arp8).join(' ')}]};
 }
-/* ===================== MÚSICA ORIGINAL DEL CAMÍ DEL FAR ===================== */
-/* Comença quieta, de nit, i s'anima a mesura que surt el sol: guitarra, acordió i pandero. */
+/* ===================== MÚSICA ORIGINAL DEL TRENC DE L'ALBA ===================== */
+/* Una havanera: llaüt, guitarra, acordió i les ones. Comença quieta, de nit, i s'anima
+   a mesura que surt el sol. */
 const faK=()=>{const P=typeof W!=='undefined'&&W.p;return P?faDia(P.ty):.6;};
+/* una ona que puja a poc a poc, romp i s'apaga sobre l'arena */
+function faOna(t,d,v,dest){
+ const c=AU.ctx,s=c.createBufferSource(),g=c.createGain(),lp=c.createBiquadFilter();
+ s.buffer=AU.noise;s.loop=true;lp.type='lowpass';lp.frequency.setValueAtTime(260,t);lp.frequency.linearRampToValueAtTime(1900,t+d*.45);lp.frequency.exponentialRampToValueAtTime(320,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.45);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ s.connect(lp);lp.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+d+.05);
+}
 function faPerc(S,when){
  const s=S.pstep%8,bar=((S.pstep/8)|0)%32,spb=60/S.B.T.bpm;
  S.fk=S.fk===undefined?faK():S.fk+(faK()-S.fk)*.12;const k=S.fk,r=(a,b)=>Math.max(0,Math.min(1,(k-a)/(b-a)));
- for(const V of S.B.voices){if(V.b===undefined)V.b=V.v;const c=V.capa;V.v=V.b*(c==='arp'?.5+.5*r(0,.5):c==='acord'?.15+.85*r(.3,.75):c==='flauta'?.3+.7*r(.55,.95):c==='nit'?1-r(.1,.55):1)||1e-4;}
- if(k>.3){if(s===0||s===4)tone('sine',120,when,.18,.07*r(.3,.6),S.g,50);if(s===2||s===3||s===6)hwNoise(when,.05,.013*r(.35,.7),S.g,3200);}
- if(k>.55){hwNoise(when,.03,(s%2?.011:.006)*r(.55,.8),S.g,9000);}
- if(bar%8===0&&s===0&&S.pstep>0)hwNoise(when,1.4,.006+.008*k,S.g,900);
+ for(const V of S.B.voices){if(V.b===undefined)V.b=V.v;const c=V.capa;V.v=V.b*(c==='arp'?.65+.35*r(0,.5):c==='acord'?.2+.8*r(.25,.7):c==='cant'?.15+.85*r(.5,.95):c==='nit'?1-r(.1,.55):1)||1e-4;}
+ /* les ones, cada compàs */
+ if(s===0&&S.pstep%8===0){faOna(when,spb*4.6,bar%2?.022:.036,S.g);}
+ /* el pandero marca l'havanera: pum... pa-pum-pum */
+ if(k>.3){const v=r(.3,.65);if(s===0)tone('sine',112,when,.22,.075*v,S.g,48);if(s===2){tone('sine',150,when-spb*.25,.1,.03*v,S.g,80);tone('sine',130,when,.16,.05*v,S.g,60);}
+  if(s===4)tone('sine',112,when,.2,.06*v,S.g,48);if(s===6)hwNoise(when,.07,.018*v,S.g,3400);}
+ /* sonalls, quan ja és de dia */
+ if(k>.6&&(s===3||s===7))hwNoise(when,.04,.009*r(.6,.85),S.g,8500);
 }
 {
- const prog=['Dm','Am','F','G','Dm','Am','Em','Am', 'F','C','G','Am','F','C','G','G', 'C','G','Am','Em','F','C','Dm','G', 'F','G','C','Am','Dm','G','C','C'];
+ const prog=['Am','Am','E','E','E','E','Am','Am', 'Dm','Am','E','Am','Dm','Am','E','Am', 'C','C','G','G','G','G','C','C', 'F','C','G','C','F','C','G','C'];
  const lead=[
-  'D5:1.5 F5:.5 A5:2','E5:3 C5:1','F5:1 A5:1 C6:1.5 A5:.5','B5:3 R:1','D6:1.5 C6:.5 A5:2','C6:1 B5:1 A5:2','G5:1 B5:1 E6:1.5 D6:.5','C6:2 A5:1 R:1',
-  'C6:.5 A5:.5 F5:1 A5:1 C6:1','E6:1.5 D6:.5 C6:2','D6:.5 B5:.5 G5:1 B5:1 D6:1','E6:1 C6:1 A5:2','F6:1 E6:.5 D6:.5 C6:1 A5:1','G5:1 C6:1 E6:2','D6:.5 E6:.5 D6:.5 B5:.5 G5:1 B5:1','D6:3 R:1',
-  'E6:.75 D6:.25 C6:.5 E6:.5 G6:1 E6:1','D6:.75 C6:.25 B5:.5 D6:.5 G6:2','C6:.5 E6:.5 A6:1 G6:.5 E6:.5 C6:1','B5:1 E6:1 G6:1.5 F#6:.5','F6:.5 A6:.5 C7:1 A6:1 F6:1','E6:.5 G6:.5 C7:1 G6:2','A6:1 F6:.5 D6:.5 A5:1 D6:1','G6:2 B5:.5 D6:.5 G6:1',
-  'A6:1 G6:.5 F6:.5 C6:1 F6:1','G6:1 F6:.5 D6:.5 B5:1 D6:1','E6:.5 G6:.5 C7:2 G6:1','A6:.5 G6:.5 E6:1 C6:2','D6:.5 E6:.5 F6:1 A6:1 D7:1','B6:1 A6:.5 G6:.5 D6:1 G6:1','C7:2 G6:1 E6:1','C6:3 R:1'];
+  'E5:.75 A5:.25 B5:.5 C6:.5 E6:1.5 D6:.5','C6:.75 B5:.25 C6:.5 A5:.5 E5:2','B5:.75 G#5:.25 B5:.5 D6:.5 F6:1.5 E6:.5','D6:.75 C6:.25 D6:.5 B5:.5 G#5:2',
+  'E5:.75 G#5:.25 B5:.5 D6:.5 F6:1 D6:1','E6:.75 D6:.25 C6:.5 B5:.5 D6:1 B5:1','C6:.75 E6:.25 A6:.5 E6:.5 C6:1 B5:1','A5:3 R:1',
+  'F6:.75 E6:.25 D6:.5 F6:.5 A6:1.5 F6:.5','E6:.75 D6:.25 C6:.5 E6:.5 A5:2','D6:.75 C6:.25 B5:.5 D6:.5 E6:1 D6:1','C6:.75 B5:.25 A5:.5 C6:.5 E6:2',
+  'D6:.75 E6:.25 F6:.5 E6:.5 D6:1 A5:1','C6:.75 D6:.25 E6:.5 D6:.5 C6:1 A5:1','B5:.75 C6:.25 D6:.5 E6:.5 F6:1 G#5:1','A5:3 R:1',
+  'G5:.75 C6:.25 D6:.5 E6:.5 G6:1.5 E6:.5','D6:.75 E6:.25 D6:.5 C6:.5 G5:2','D6:.75 G5:.25 A5:.5 B5:.5 F6:1.5 E6:.5','D6:.75 C6:.25 D6:.5 E6:.5 D6:2',
+  'B5:.75 D6:.25 F6:.5 D6:.5 G6:1 F6:1','E6:.75 F6:.25 E6:.5 D6:.5 B5:1 G5:1','C6:.75 E6:.25 G6:.5 E6:.5 C7:1.5 B6:.5','G6:3 R:1',
+  'A6:.75 G6:.25 F6:.5 C6:.5 A6:1.5 F6:.5','G6:.75 F6:.25 E6:.5 C6:.5 G6:2','F6:.75 E6:.25 D6:.5 B5:.5 G5:1 B5:1','C6:.75 D6:.25 E6:.5 G6:.5 E6:2',
+  'F6:.75 G6:.25 A6:.5 G6:.5 F6:1 C6:1','E6:.75 F6:.25 G6:.5 F6:.5 E6:1 C6:1','D6:.75 E6:.25 F6:.5 D6:.5 B5:1 D6:1','C6:3 R:1'];
  const oct=(n,d)=>n.replace(/\d/,x=>+x+d);
- /* arpegi de guitarra */
- const arp=prog.map(c=>{const [a,b,d]=CH[c];return[oct(a,0),oct(d,0),oct(a,1),oct(b,1),oct(d,0),oct(a,1),oct(b,1),oct(d,0)].map(n=>n+':.5').join(' ');}).join(' ');
- /* l'acordió marca els temps dèbils */
- const acord=prog.map(c=>{const [a,b,d]=CH[c];return`R:1 ${oct(b,1)}:.5 R:.5 R:1 ${oct(d,1)}:.5 R:.5`;}).join(' ');
+ /* el llaüt fa trèmolo a les notes llargues */
+ const trem=l=>l.split(' ').map(x=>{const [n,d]=x.split(':');return n!=='R'&&+d>=1.5?Array(Math.round(d/.25)).fill(n+':.25').join(' '):x;}).join(' ');
+ /* la guitarra: el baix i el rasgueig amb el ritme d'havanera */
+ const arp=prog.map(c=>{const [a,b,d]=CH[c];return`${oct(a,0)}:.75 ${oct(d,0)}:.25 ${oct(a,1)}:.5 ${oct(b,1)}:.5 ${oct(a,0)}:.75 ${oct(d,0)}:.25 ${oct(b,1)}:.5 ${oct(d,0)}:.5`;}).join(' ');
+ /* l'acordió: tres veus que respiren amb el segon i el quart temps */
+ const acord=k=>prog.map(c=>`R:1 ${CH[c][k]}:.9 R:.1 R:1 ${CH[c][k]}:.9 R:.1`).join(' ');
  const nit=prog.map((c,i)=>i%2?`R:2 ${oct(CH[c][2],2)}:2`:'R:4').join(' ');
- const flauta=lead.map((l,i)=>i<16?'R:4':l.replace(/([A-G]#?)(\d)/g,(m,n,o)=>n+(o-1)));
- TRACKS.far={bpm:96,beats:4,perc:'far',eco:1,ltype:'flute',lg:1,lv:.04,pad:.005,bv:.07,bg:.8,prog,lead,bass:c=>`${RT[c]}:2 ${FI[c]}:2`,
-  extra:[{type:'triangle',v:.02,s:arp,gate:.55},{type:'square',v:.0075,s:acord,gate:.8},{type:'celesta',v:.014,s:nit},{type:'sawtooth',v:.007,s:flauta.join(' '),gate:.85}]};
+ /* un segon acordió canta per davall a la meitat alegre */
+ const cant=prog.map((c,i)=>i<16?'R:4':`${oct(CH[c][1],1)}:2 ${oct(CH[c][2],1)}:2`).join(' ');
+ TRACKS.far={bpm:76,beats:4,perc:'far',eco:1,ltype:'llaut',lg:.95,lv:.058,bv:.085,bg:.85,prog,lead:lead.map(trem),bass:c=>`${RT[c]}:.75 ${RT[c]}:.25 ${FI[c]}:.5 ${RT[c]}:.5 ${RT[c]}:.75 ${RT[c]}:.25 ${FI[c]}:.5 ${FI[c]}:.5`,
+  extra:[{type:'llaut',v:.02,s:arp,gate:.7},{type:'organ',v:.008,s:acord(0),gate:.95},{type:'organ',v:.007,s:acord(1),gate:.95},{type:'organ',v:.006,s:acord(2),gate:.95},{type:'celesta',v:.013,s:nit},{type:'organ',v:.014,s:cant,gate:.98}]};
  const fet=buildTrack;
- buildTrack=function(name){const B=fet(name);if(name==='far'&&!B.capes){B.capes=1;const n=B.voices.length;['arp','acord','nit','flauta'].forEach((c,i)=>{if(B.voices[n-4+i])B.voices[n-4+i].capa=c;});}return B;};
+ buildTrack=function(name){const B=fet(name);if(name==='far'&&!B.capes){B.capes=1;const n=B.voices.length;['arp','acord','acord','acord','nit','cant'].forEach((c,i)=>{if(B.voices[n-6+i])B.voices[n-6+i].capa=c;});}return B;};
 }
 function parseSeq(str){const ev=[];let t=0;str.trim().split(/\s+/).forEach(tok=>{const[p,d]=tok.split(':'),du=parseFloat(d);if(p!=='R')ev.push({t,f:nf(p),d:du});t+=du;});return{ev,len:t};}
 function buildTrack(name){
