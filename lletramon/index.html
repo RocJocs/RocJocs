@@ -22908,9 +22908,16 @@ let MAPS=null;
 function loadMap(id,x,y,dir){W.door=null;
  WM=MAPS[id];const P=W.p;P.tx=P.ntx=x;P.ty=P.nty=y;P.dir=dir;P.prog=0;P.moving=false;P.idle=99;P.turn=0;W.held=[];W.cool=0;if(id==='adj'&&!state.got.vila)state.got.vila=1;(state.got.vm=state.got.vm||{})[id]=1;if(id==='det'){firaGate();firaAvis();}folReset();wSave();wBanner(WM.title);setMusic(mapTrack());if(id==='ruta'&&x<4&&!state.got.guiaFin)guideIntro();
 }
+const MENYS=new Set([
+ 'fc_g53','fc_g36','fc_g10','fc_g47','fc_g51','fc_g31','fc_g37','fc_g46','fc_cg2','fc_g34','fc_g26','fc_g39','fc_g52','fc_g48','fc_g13',
+ 'mv_campaner','mv_tragafoc','mv_nina_cercol','mv_nina_molinet','mv_aiguader','mv_nin_espasa','mv_pelegri']);
+/* els dos grossos que quedaven al mig del passeig d'entrada, a la gespa */
+const MOGUTS={fc_xanq:[25,35],fc_cg1:[23,35]};
+function menysGent(M){M.npcs=M.npcs.filter(n=>!MENYS.has(n.id));
+ M.npcs.forEach(n=>{const q=MOGUTS[n.id];if(q){n.tx=q[0];n.ty=q[1];n.homeX=q[0];n.homeY=q[1];n.px=n.py=0;}});return M;}
 function enterWorld(back){
  const sv=getSave();
- MAPS={out:buildWorld(),casa:buildInterior('casa'),accent:buildInterior('accent'),hab:buildInterior('hab'),inst:buildInterior('inst'),desp:buildInterior('desp'),llac:buildLake(),ruta:buildRoute1(),hw:buildHallow(),det:buildDet(),fira:buildFira(),firal:tpFiraSortida(buildFirall()),carpa:buildCarpa(),tempesta:buildTempesta(),tonic:neuPorta(tnGent(mvGent(buildTonic()))),neu:puigPorta(neuCombat(neuGent(buildNeu()))),...neuDins(),puig:puigCami(pgPalauPorta(puigGent(buildPuig()))),tec:tcGent(buildTec()),...puigBotiguers(puigDins()),...pgSales(),...tnDins(mvGentDins(mvSales())),adj:buildAdj(),adjG:buildInterior('adjG'),adjP:buildInterior('adjP'),adjF:buildInterior('adjF'),adjB:buildInterior('adjB'),gymR:gymMap('gymR'),gym1:gymMap('gym1'),gym2:gymMap('gym2'),gym3:gymMap('gym3'),gymT:buildRoof()};Object.assign(MAPS,buildDetInts());decoAll(MAPS);dtPlace(MAPS);firaGate();
+ MAPS={out:buildWorld(),casa:buildInterior('casa'),accent:buildInterior('accent'),hab:buildInterior('hab'),inst:buildInterior('inst'),desp:buildInterior('desp'),llac:buildLake(),ruta:buildRoute1(),hw:buildHallow(),det:buildDet(),fira:buildFira(),firal:menysGent(tpFiraSortida(buildFirall())),carpa:buildCarpa(),tempesta:buildTempesta(),tonic:menysGent(neuPorta(tnGent(mvGent(buildTonic())))),neu:puigPorta(neuCombat(neuGent(buildNeu()))),...neuDins(),puig:puigCami(pgPalauPorta(puigGent(buildPuig()))),tec:tcGent(buildTec()),...puigBotiguers(puigDins()),...pgSales(),...tnDins(mvGentDins(mvSales())),adj:buildAdj(),adjG:buildInterior('adjG'),adjP:buildInterior('adjP'),adjF:buildInterior('adjF'),adjB:buildInterior('adjB'),gymR:gymMap('gymR'),gym1:gymMap('gym1'),gym2:gymMap('gym2'),gym3:gymMap('gym3'),gymT:buildRoof()};Object.assign(MAPS,buildDetInts());decoAll(MAPS);dtPlace(MAPS);firaGate();
  let id='out',tx=5,ty=8,dir=0;if(!back){id='hab';tx=4;ty=4;dir=0;}
  if(back&&sv&&Number.isInteger(sv.x)&&Number.isInteger(sv.y)){
   const m=MAPS[sv.map]?sv.map:'out',M=MAPS[m];[sv.x,sv.y]=skNear(M,sv.x,sv.y);
