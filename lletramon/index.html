@@ -27752,7 +27752,7 @@ function rvDiplomaPinta(cv0){
   for(const [x,y] of[[46,46],[674,46],[46,416],[674,416]]){g.fillStyle='#d8a830';g.beginPath();for(let i=0;i<16;i++){const a=i*.3927,r=i%2?5:i%4?10:16;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}g.closePath();g.fill();g.fillStyle='#1f4a8a';g.beginPath();g.arc(x,y,3,0,7);g.fill();}
  };
  const d=new Date(),mesos=['de gener','de febrer','de març','d\'abril','de maig','de juny','de juliol','d\'agost','de setembre','d\'octubre','de novembre','de desembre'];
- const pinta=(meds,lms)=>{
+ const pinta=meds=>{
   fons();
   txt('DIPLOMA',360,86,'40px "Press Start 2P",monospace','#1f4a8a');
   txt('LLETRAMON · EDICIÓ TFM',360,110,'13px "Press Start 2P",monospace','#b8861a');
@@ -27762,19 +27762,18 @@ function rvDiplomaPinta(cv0){
   g.strokeStyle='#d8a830';g.lineWidth=2;g.beginPath();g.moveTo(170,193);g.lineTo(550,193);g.stroke();
   txt('ha recorregut tots els pobles, ha après a descriure, accentuar i contar,',360,218,'18px Georgia,serif','#3a2a14');
   txt('i ha guanyat les set medalles de la llengua.',360,241,'18px Georgia,serif','#3a2a14');
-  meds.forEach((m,k)=>{const x=126+k*78,y=278;g.fillStyle='rgba(31,74,138,.1)';g.beginPath();g.arc(x,y,35,0,7);g.fill();
-   if(m){const s=68/Math.max(m.width,m.height);g.drawImage(m,x-m.width*s/2,y-m.height*s/2,m.width*s,m.height*s);}else{g.fillStyle=MEDAL_COLS[k];g.beginPath();g.arc(x,y,26,0,7);g.fill();}});
-  txt('EL MEU EQUIP',360,330,'10px "Press Start 2P",monospace','#1f4a8a');
-  const tm=teamOf().slice(0,6);lms.forEach((m,k)=>{const x=360+(k-(lms.length-1)/2)*96;if(m)g.drawImage(m,x-24,334,48,48);txt(LM[tm[k].id].n,x,394,'bold 11px Georgia,serif','#3a2a14');txt('Nivell '+tm[k].lv,x,406,'10px Georgia,serif','#7a5a2a');});
-  txt('Cala Record, '+d.getDate()+' '+mesos[d.getMonth()]+' de '+d.getFullYear(),64,429,'italic 14px Georgia,serif','#5a3a1a','left');
-  txt('Nora',590,420,'italic 34px "Brush Script MT","Segoe Script",cursive','#1f2a5a');
-  g.strokeStyle='#5a3a1a';g.lineWidth=1;g.beginPath();g.moveTo(525,425);g.lineTo(656,425);g.stroke();txt('La capitana',590,438,'11px Georgia,serif','#5a3a1a');
+  /* les set medalles, ben grosses: quatre dalt i tres baix */
+  meds.forEach((m,k)=>{const x=k<4?360+(k-1.5)*112:360+(k-5)*112,y=k<4?294:369;g.fillStyle='rgba(31,74,138,.1)';g.beginPath();g.arc(x,y,37,0,7);g.fill();
+   if(m){const t=76/Math.max(m.width,m.height);g.drawImage(m,x-m.width*t/2,y-m.height*t/2,m.width*t,m.height*t);}else{g.fillStyle=MEDAL_COLS[k];g.beginPath();g.arc(x,y,30,0,7);g.fill();}});
+  txt('Cala Record, '+d.getDate()+' '+mesos[d.getMonth()]+' de '+d.getFullYear(),64,440,'italic 14px Georgia,serif','#5a3a1a','left');
+  txt('Nora',590,431,'italic 34px "Brush Script MT","Segoe Script",cursive','#1f2a5a');
+  g.strokeStyle='#5a3a1a';g.lineWidth=1;g.beginPath();g.moveTo(525,435);g.lineTo(656,435);g.stroke();txt('La capitana',590,447,'11px Georgia,serif','#5a3a1a');
   /* el segell amb la balena */
   g.save();g.translate(650,108);g.fillStyle='#8a2a3a';g.beginPath();g.moveTo(-18,20);g.lineTo(-30,70);g.lineTo(-16,60);g.lineTo(-6,72);g.lineTo(2,24);g.moveTo(18,20);g.lineTo(30,70);g.lineTo(16,60);g.lineTo(6,72);g.lineTo(-2,24);g.fill();
   g.fillStyle='#d8a830';g.beginPath();for(let i=0;i<40;i++){const a=i*.157,r=i%2?34:39;g.lineTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();g.fillStyle='#f4d878';g.beginPath();g.arc(0,0,27,0,7);g.fill();
   if(meds[6]){const s=48/meds[6].width;g.drawImage(meds[6],-24,-meds[6].height*s/2,48,meds[6].height*s);}g.restore();
  };
- return Promise.all([Promise.all([0,1,2,3,4,5,6].map(k=>MEDAL_IMG[k]?img(MEDAL_IMG[k]):Promise.resolve(null))),Promise.all(teamOf().slice(0,6).map(t=>img(lmUrl(t.id)))),document.fonts&&document.fonts.load?document.fonts.load('40px "Press Start 2P"').catch(()=>0):0]).then(([m,l])=>pinta(m,l));
+ return Promise.all([Promise.all([0,1,2,3,4,5,6].map(k=>MEDAL_IMG[k]?img(MEDAL_IMG[k]):Promise.resolve(null))),document.fonts&&document.fonts.load?document.fonts.load('40px "Press Start 2P"').catch(()=>0):0]).then(([m])=>pinta(m));
 }
 function rvDiploma(done){
  W.intro=true;W.held=[];
