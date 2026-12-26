@@ -27621,6 +27621,7 @@ function rvnSync(){
 let RVN_CC=null;
 const rvCadiraCara=()=>RVN_CC||(RVN_CC=faSpr(40,48,q=>{faE(q,20,44,18,4,'rgba(20,8,0,.45)');disc(q,20,10,14,9,'#6a1a2a');R(q,6,8,28,30,'#6a1a2a');R(q,9,9,22,24,'#8a2a3a');for(let y=12;y<30;y+=7)for(let x=12;x<30;x+=7)R(q,x,y,2,2,'#e8c56a');disc(q,20,4,4,4,'#ffe08a');R(q,4,30,32,9,'#c8483c');R(q,4,30,32,2,'#e8786a');for(const x of[2,33]){R(q,x,24,5,18,'#c8982e');disc(q,x+2.5,23,3,3,'#ffe08a');}R(q,6,39,28,3,'#6a1a2a');}));
 function rvnAuto(){
+ rvConvidats();
  const g=state.got;if(!g||!WM||(WM.id!=='bal_cambra'&&!(g.nora_pend&&WM.id==='cala')))return false;rvnSync();
  const P=W.p;if(W.bt||WD.open||W.intro||P.moving||W.door||W.cool>0)return false;
  if(g.nora_pend){if(!RVN.festa){rvFesta();return true;}return false;}
@@ -27678,7 +27679,7 @@ function rvFinal(n){
 }
 /* ===================== LA FESTA AL PORT I EL DIPLOMA ===================== */
 const RVF={on:false};
-const RVF_GENT=['v_lider','comte','fc_varius_p','mv_baro','mv_reina','ne_neo_narr','jaume','mom','ne_rc_sebastiana','ne_rc_jaumet','ne_rc_praxedis','ne_rc_damia','ne_rc_aina','ne_rc_margalida','ne_rc_toni','ne_rc_joana','ne_rc_llucia','ne_rc_julia','ne_neo_carlota','ne_neo_pixel','ne_neo_hug','ne_neo_tomas','ne_neo_lluna','ne_neo_barbet','fc_roser','boy','girl','gran','old','man','kid','kidg'];
+const RVF_GENT=['v_lider','comte','fc_varius_p','mv_baro','mv_reina','ne_neo_narr','jaume','mom','ne_rc_sebastiana','ne_rc_jaumet','ne_rc_praxedis','ne_rc_damia','ne_rc_aina','ne_rc_margalida','ne_rc_toni','ne_rc_joana','ne_rc_llucia','ne_rc_julia','ne_neo_carlota','ne_neo_pixel','ne_neo_hug','ne_neo_tomas','ne_neo_lluna','ne_neo_barbet','fc_roser','v_flor','v_farm','h_pumpkin','h_witch','fv_julia','mv_trobador','mv_flequera','ne_marga','ne_pg_tonina','boy','girl','gran','old','man','kid','kidg'];
 const RVF_VOLTA=[
  {de:[10,19],a:[10,13],nit:.08,c:[10,17],rx:5,ry:2,p:[8,9,10,11,12,13,14,15,16,17],txt:'La balena canta, i tota Cala Record surt al carrer!'},
  {de:[22,24],a:[33,24],nit:.14,c:[28,24],rx:7,ry:5,p:[6,7,0,1,2,3,30,31,28,29,26,27],txt:'Han vengut de Poble Tinta, de Vila Adjectiu, de la Ciutat Detall i de la Fira.'},
@@ -27785,6 +27786,34 @@ function rvDiploma(done){
 }
 function rvDiplomaFora(){
  if(!RVD||performance.now()-RVD.t<900)return;const f=RVD.done;RVD=null;W.dipl=0;$('#diploma').classList.remove('on');sfx('ok');f();
+}
+/* —— després de la festa: gent de cada poble es queda a Cala Record —— */
+const RVC=[
+ ['tinta1','MARE','mom',23,20,['Ai, {nom}! Quan vares sortir de casa amb aquell lletramon tan petit... i mira\'t ara!','Enhorabona. Que tenguis molta sort a la Lliga, i no t\'oblidis de berenar!']],
+ ['tinta2','AVI','old',21,26,['De {r}Poble Tinta{/r} a la Lliga! Ho contaré a tothom assegut a la fresca.','Enhorabona, i molta sort!']],
+ ['vila1','FLORISTA','v_flor',33,20,['T\'he duit un ram de {r}Vila Adjectiu{/r}: flors vermelles, fresques i oloroses.','Set medalles! Enhorabona, i que la sort t\'acompanyi.']],
+ ['vila2','AGRICULTOR','v_farm',35,26,['A Vila Adjectiu ja parlam de tu: que no t\'atures davant cap dificultat.','Enhorabona! I força a la Lliga.']],
+ ['det1','CAP DE CARABASSA','h_pumpkin',23,29,['BUUU...na sort! T\'he espantat? Venc de la {r}Ciutat Detall{/r} només per felicitar-te.','Enhorabona! Ets una persona de por, i ho dic per bé.']],
+ ['det2','BRUIXA','h_witch',26,31,['He mirat la bolla de vidre: hi veig una copa, molta gent i un lletramon que bota.','Enhorabona, i sort... encara que no crec que te\'n faci falta.']],
+ ['fira1','PADRINA ROSER','fc_roser',31,31,['Vinga, {nom}, una pera per al camí! Venim de la {r}Fira de la Llengua{/r}.','Enhorabona, i molta sort, {rei}!']],
+ ['fira2','JÚLIA','fv_julia',34,29,['Jo ja ho sabia, quan et vaig veure a la fira!','Enhorabona! A la Lliga, apunta bé com al tir de llaunes.']],
+ ['tonic1','TROBADOR JORDÀ','mv_trobador',9,16,['De {r}Poble Tònic{/r} duc una cançó sobre les teves gestes. Encara li falta la rima!','Enhorabona, i que la tònica de la sort caigui sempre damunt tu.']],
+ ['tonic2','FLEQUERA BÀRBARA','mv_flequera',14,17,['Te duc una coca acabada de fer. Na Nora ja n\'ha demanat la meitat...','Enhorabona! Menja bé i molta sort.']],
+ ['neu1','ESCALADORA MARGA','ne_marga',42,19,['He davallat de {r}Puig Nevat{/r} només per donar-te la mà.','Has fet el cim! Enhorabona, i ara a pel següent: la Lliga.']],
+ ['neu2','CASTANYERA TONINA','ne_pg_tonina',42,25,['Castanyes calentes per celebrar-ho! La primera paperina convida la casa.','Enhorabona, i que no se t\'encalentesqui massa el cap a la Lliga!']],
+ ['neo1','ESCRIPTORA CARLOTA','ne_neo_carlota',42,30,['Venc de {r}Neorelat{/r}. Ja tenc el capítol on guanyes la setena medalla!','Enhorabona. El següent capítol l\'escrius tu: molta sort.']],
+ ['neo2','CUINER TOMÀS','ne_neo_tomas',39,31,['He fet sopa de lletres per a tothom. A la teva hi surt: ENHORABONA.','I al fons del plat: SORT. No en deixis gens!']]];
+function rvConvidats(){
+ const g=state.got;if(!g||!g.nora_fi||!WM||WM.id!=='cala'||RVF.on||WM.npcs.some(n=>n.rvc))return;
+ const M=WM,ocupat=(x,y)=>!M.T[y]||M.T[y][x]!=='.'||M.warps[x+','+y]||M.npcs.some(n=>n.tx===x&&n.ty===y)||(W.p.tx===x&&W.p.ty===y);
+ for(const [id,name,pal,x0,y0,txt] of RVC){
+  /* el lloc lliure més proper, sense tapar passos: ha de tenir els vuit costats oberts */
+  let lloc=null;for(let r=0;r<6&&!lloc;r++)for(let y=y0-r;y<=y0+r&&!lloc;y++)for(let x=x0-r;x<=x0+r&&!lloc;x++){
+   if(ocupat(x,y))continue;let obert=true;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if((i||j)&&ocupat(x+i,y+j))obert=false;if(obert)lloc=[x,y];}
+  if(!lloc)continue;
+  const n={id:'rvc_'+id,rvc:1,name,pal,tx:lloc[0],ty:lloc[1],dir:0,dir0:0,back:1,wander:0,fx:(c,X,Y,a,t)=>neoAlegria(c,X,Y,a.id,t),lines:()=>txt.map(s=>s.replace('{nom}',state.name).replace('{rei}',state.char===1?'reina':'rei'))};
+  fixNpcs([n]);M.npcs.push(n);
+ }
 }
 function buildAdj(){
  const AW=36,AH=24+2;
