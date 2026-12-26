@@ -1664,11 +1664,13 @@ if(S.fonts)setTimeout(()=>S.fonts.forEach(n=>{try{n.stop();}catch(e){}}),700);
  try{S.g.gain.setTargetAtTime(0,AU.ctx.currentTime,.06);setTimeout(()=>{try{S.g.disconnect();}catch(e){}},500);}catch(e){}
 }
 const fileKey=n=>window.MUSIC_FILES?(MUSIC_FILES[n]?n:(n==='menu'&&MUSIC_FILES.title?'title':null)):null;
+/* [inici del bucle, final, encadenat] en segons, per a cada mp3 */
+const MUS_BUCLE={battle:[34.4,162.4,.12],title:[19.47,144.4,1.5]};
 function loadFile(fk,c){
  if(!AU.fileEls)AU.fileEls={};
  let F=AU.fileEls[fk];
  if(!F){F=AU.fileEls[fk]={buf:null,p:null,node:null};F.el={pause(){try{if(F.node)F.node.stop();}catch(e){}F.node=null;}};}
- if(!F.p&&!F.buf){F.p=new Promise((res,rej)=>{try{const b64=MUSIC_FILES[fk].split(',')[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);c.decodeAudioData(u.buffer,res,rej);}catch(e){rej(e);}}).then(b=>{F.buf=b;}).catch(()=>{F.p=null;});}
+ if(!F.p&&!F.buf){F.p=new Promise((res,rej)=>{try{const b64=MUSIC_FILES[fk].split(',')[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);c.decodeAudioData(u.buffer,res,rej);}catch(e){rej(e);}}).then(b=>{const L=MUS_BUCLE[fk];if(L&&b.duration>L[1]){const sr=b.sampleRate,N=Math.round(L[2]*sr),a=Math.round(L[0]*sr)-N,z=Math.round(L[1]*sr)-N;for(let h=0;h<b.numberOfChannels;h++){const d=b.getChannelData(h);for(let i=0;i<N;i++){const k=i/N*Math.PI/2;d[z+i]=d[z+i]*Math.cos(k)+d[a+i]*Math.sin(k);}}}F.buf=b;}).catch(()=>{F.p=null;});}
  return F;
 }
 function startTrack(name){
@@ -1680,7 +1682,7 @@ function startTrack(name){
   if(!F)F=loadFile(fk,c);
   const g=c.createGain();g.gain.value=1;g.connect(AU.musG);musVol();
   const cur={name,file:F,g,fk};AU.cur=cur;
-  const go=()=>{if(AU.cur!==cur||!F.buf)return;F.el.pause();try{const s=c.createBufferSource();s.buffer=F.buf;s.loop=true;s.connect(g);s.start(0);F.node=s;}catch(e){}};
+  const go=()=>{if(AU.cur!==cur||!F.buf)return;F.el.pause();try{const s=c.createBufferSource();s.buffer=F.buf;s.loop=true;const L=MUS_BUCLE[fk];if(L&&F.buf.duration>L[1]){s.loopStart=L[0];s.loopEnd=L[1];}s.connect(g);s.start(0);F.node=s;}catch(e){}};
   if(F.buf)go();else{
    if(!F.p)loadFile(fk,c);
    F.p.then(go);
