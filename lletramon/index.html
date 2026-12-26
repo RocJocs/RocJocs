@@ -27780,7 +27780,7 @@ function rvNotaAuto(){
 function rvProfe(n){
  RVT.on=true;W.intro=true;W.held=[];
  const g=state.got,M=WM,P=W.p,casa=[n.tx,n.ty],dir0=n.dir;
- n.wander=0;RVM.fx=0;const fx=rvCasaFx(M,n);M.top.push(fx);M.cam=(x,y)=>[x,y+40];
+ n.wander=0;RVM.fx=0;const fx=rvCasaFx(M,n);M.top.push(fx);
  RVM.fx=1;sfx('item');ntNota(12,0);ntNota(19,140);
  setTimeout(()=>{
   const cami=rvCamiFins(M,n,P),enrere=cami.slice(0,-1).reverse().concat([casa]);
@@ -28039,7 +28039,7 @@ function buildLake(){
 }
 let MAPS=null;
 function loadMap(id,x,y,dir){W.door=null;
- WM=MAPS[id];const P=W.p;P.tx=P.ntx=x;P.ty=P.nty=y;P.dir=dir;P.prog=0;P.moving=false;P.idle=99;P.turn=0;W.held=[];W.cool=0;if(id==='adj'&&!state.got.vila)state.got.vila=1;(state.got.vm=state.got.vm||{})[id]=1;if(id==='det'){firaGate();firaAvis();}folReset();wSave();wBanner(WM.title);setMusic(mapTrack());if(id==='ruta'&&x<4&&!state.got.guiaFin)guideIntro();
+ WM=MAPS[id];if(id==='desp'&&(state.got||{}).fi_mare)WM.npcs=WM.npcs.filter(o=>o.id!=='jaume');const P=W.p;P.tx=P.ntx=x;P.ty=P.nty=y;P.dir=dir;P.prog=0;P.moving=false;P.idle=99;P.turn=0;W.held=[];W.cool=0;if(id==='adj'&&!state.got.vila)state.got.vila=1;(state.got.vm=state.got.vm||{})[id]=1;if(id==='det'){firaGate();firaAvis();}folReset();wSave();wBanner(WM.title);setMusic(mapTrack());if(id==='ruta'&&x<4&&!state.got.guiaFin)guideIntro();
 }
 const MENYS=new Set([
  'fc_g53','fc_g36','fc_g10','fc_g47','fc_g51','fc_g31','fc_g37','fc_g46','fc_cg2','fc_g34','fc_g26','fc_g39','fc_g52','fc_g48','fc_g13',
