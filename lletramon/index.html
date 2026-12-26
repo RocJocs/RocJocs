@@ -30502,10 +30502,27 @@ async function btPickLm(tm){
  const k=await p;a.classList.remove('team','t3','t4');qe.classList.add('hidden');
  return tm[k];
 }
+/* preguntes de reserva: només surten si s'ha de fer una pregunta extra. La primera opció és la bona. */
+const RES=(()=>{const q=(q,o,e)=>({q,o,a:0,e});return{
+ tinta:[q('On és el despatx del Prof. Jaume?',['A l\'institut','A la platja','Al gimnàs']),q('De què neixen els lletramons?',['De llibres, tinta i paraules','D\'ous de gallina','De pedres']),q('A quina vila és el primer gimnàs?',['Vila Adjectiu','Ciutat Detall','Cala Record'])],
+ adj:[q('Quin és el femení de «petit»?',['petita','petitona','petits']),q('Quin és l\'adjectiu de «La nina duu una motxilla verda»?',['verda','motxilla','duu']),q('Quin adjectiu té la mateixa forma en masculí i en femení?',['intel·ligent','alt','prim']),q('Quin és el plural masculí de «feliç»?',['feliços','felices','feliçs']),q('El superlatiu de «gran» és ______.',['grandíssim','més gran','tan gran']),q('Quin és l\'antònim de «net»?',['brut','polit','clar'])],
+ desc:[q('La descripció del físic d\'una persona és una ______.',['prosopografia','etopeia','topografia']),q('La descripció del caràcter d\'una persona és una ______.',['etopeia','prosopografia','topografia']),q('Quina frase conté una comparació?',['Té els cabells negres com el carbó.','Té els cabells molt negres.','Té els cabells curts.']),q('Quin sentit fas servir per descriure una olor?',['L\'olfacte','El tacte','L\'oïda']),q('Una descripció que exagera els trets d\'algú és una ______.',['caricatura','etopeia','topografia']),q('Quina descripció és objectiva?',['La taula fa un metre de llarg.','És la taula més guapa del món.','M\'encanta aquesta taula.'])],
+ fira:[q('Quin registre fas servir amb el director de l\'institut?',['Formal','Col·loquial','Vulgar']),q('La manera de parlar pròpia d\'un territori és un ______.',['dialecte','registre','argot']),q('«Què hi ha, col·lega?» és d\'un registre ______.',['col·loquial','formal','tècnic']),q('Amb qui és més adequat fer servir «vostè»?',['Amb una persona gran que no coneixes','Amb el teu germà petit','Amb el teu ca']),q('El vocabulari propi dels metges és d\'un registre ______.',['especialitzat','col·loquial','infantil'])],
+ acc:[q('Quina paraula és aguda?',['camió','taula','música']),q('Quina paraula és esdrúixola?',['pàgina','paper','finestra']),q('Quina està ben escrita?',['cafè','café','cafe']),q('Quina paraula és plana i s\'ha d\'accentuar?',['difícil','arbre','cançó']),q('Quina està ben escrita?',['història','historia','istòria']),q('Les paraules esdrúixoles s\'accentuen ______.',['sempre','mai','només si acaben en vocal'])],
+ neu:[q('En quina paraula sona la vocal neutra a la primera síl·laba?',['pesat','pera','pes']),q('Quin és el primitiu de «sabater»?',['sabata','sabó','sabre']),q('Com pots saber si una vocal neutra s\'escriu amb a o amb e?',['Cercant una paraula de la família on sigui tònica','Tirant una moneda','Escrivint sempre una a']),q('Com s\'escriu?',['berenar','barenar','berenà']),q('Quina està ben escrita?',['sencer','sancer','sencé'])],
+ narr:[q('Qui conta la història d\'un relat?',['El narrador','El lector','L\'editor']),q('Si el narrador diu «jo» i viu els fets, és ______.',['intern','extern','omniscient']),q('El narrador que ho sap tot és ______.',['omniscient','observador','testimoni']),q('Quines són les parts d\'una narració?',['Plantejament, nus i desenllaç','Títol, rima i estrofa','Salutació, cos i comiat']),q('El personatge principal d\'una història és el ______.',['protagonista','narrador','antagonista'])]};})();
+/* quin tema toca a cada combat */
+function resTemes(id){
+ if(/^est/.test(id))return['tinta'];if(/^gym/.test(id))return['adj'];if(/^(hw|clau)|^comte/.test(id))return['desc'];
+ if(/varius/.test(id))return['fira'];if(id==='baro')return['acc'];if(id==='reina')return['neu'];if(id==='narr')return['narr'];
+ if(/^tp_/.test(id))return['adj','desc','fira'];if(/^ne_/.test(id))return['adj','desc','fira','acc'];if(/^tc_/.test(id))return['adj','desc','fira','acc','neu'];
+ return['adj','desc','fira','acc','neu','narr'];
+}
 async function battleRun(n,practice){
  /* amb n.team el rival treu més d'un lletramon i n.qs és llavors una llista de tandes */
  const tm=teamOf(),sets=n.team?n.qs:[n.qs],rounds=sets.map((s,i)=>({lm:n.team?n.team[i]:n.lm,qs:btShuf(s)}));
  const art=n.art||'',nq=rounds.reduce((s,r)=>s+r.qs.length,0),maxE=n.maxErr===undefined?null:n.maxErr;
+ const K=n.strict?1:Math.max(1,Math.min(maxE!==null?maxE+1:1e9,n.need!==undefined?nq-n.need+1:1e9)),errades=[],usades=new Set(sets.flat().map(x=>x.q));let fetes=0;
  let mine0=tm[0]||{id:'llibret',lv:5},mine=LM[mine0.id],opp=rounds[0].lm,theirs=LM[opp.id],myHP=nq,ok=0,bad=0,fail=false;
  const setOpp=l=>{opp=l;theirs=LM[l.id];seeLM(l.id);const im=$('#bto_lm');im.classList.remove('on','faint');im.src=lmUrl(l.id);im.classList.toggle('big',!!EVO_FROM[l.id]);$('#bto_box b').textContent=theirs.n;$('#bto_box .r1>span').textContent='Nv'+l.lv;btHP('bto_box',1);if(btStg)btStg.id.o=l.id;};
  const setMine=t=>{mine0=t;mine=LM[t.id];const im=$('#btp_lm');im.classList.remove('on','faint');im.src=lmUrl(t.id);im.classList.toggle('big',!!EVO_FROM[t.id]);$('#btp_box b').textContent=mine.n;$('#btp_box .r1>span').textContent='Nv'+t.lv;btXP(lmFrac(t),true);if(btStg)btStg.id.p=t.id;};
@@ -30523,7 +30540,7 @@ async function battleRun(n,practice){
  await btSay(art+'{r}'+n.name+'{/r} te desafia a un combat!');
  $('#bto_tr').classList.add('out');await sleep(450);
  for(let r=0;r<rounds.length&&!fail;r++){
-  const qs=rounds[r].qs;let opHP=qs.length;
+  const qs=rounds[r].qs.slice(),base=qs.length;let opHP=1;
   if(n.lloc&&btStg)btStg.place=n.lloc[r];
   if(n.entre)for(const s of n.entre(r))await btSay(s);
   if(r)setOpp(rounds[r].lm);
@@ -30533,8 +30550,15 @@ async function battleRun(n,practice){
   if(!r){$('#btp_tr').classList.add('out');await sleep(450);}
   $('#btp_box').classList.add('on');const _ja=$('#btp_lm').classList.contains('on'),_ep=_ja?btBot('p'):btEntra('p');setTimeout(()=>sfx('cry_'+mine0.id),_ja?100:520);
   await btSay('Endavant, {r}'+mine.n+'{/r}!');await _ep;
-  for(let i=0;i<qs.length;i++){
-   const q=qs[i],last=r===rounds.length-1&&i===qs.length-1;
+  for(let i=0;i<base||opHP>0;i++){
+   if(i>=qs.length){
+    /* pregunta extra: una de reserva del mateix tema; si s'acaben, torna una de les fallades */
+    const res=resTemes(String(n.id)).flatMap(k=>RES[k]).filter(x=>!usades.has(x.q));
+    const ant=qs[i-1],prou=a=>a.filter(x=>x!==ant&&x.q!==ant.q),c=res.length?res:prou(errades).length?prou(errades):prou(qs).length?prou(qs):qs;
+    const nova=Object.assign({},c[(Math.random()*c.length)|0]);usades.add(nova.q);qs.push(nova);
+    await btSay('{r}'+theirs.n+'{/r} encara aguanta... Una {r}pregunta extra{/r}!');
+   }
+   const q=qs[i];fetes++;
    const qe=$('#btq');qe.textContent=q.q;qe.classList.remove('hidden');
    let fo=null;if(q.faces){fo=btShuf(q.faces.map((f,k)=>({f,c:k===0})));q.img=GART.strip(fo.map(x=>x.f)).toDataURL();q.ic='wide';}
    {const ie=$('#btimg');ie.classList.remove('wide','tall','px');if(q.img){if(q.ic){ie.classList.add('px');if(q.ic!=='px')ie.classList.add(q.ic);}ie.src=q.img;ie.classList.remove('hidden');}else ie.classList.add('hidden');}
@@ -30545,11 +30569,11 @@ async function battleRun(n,practice){
    else if(q.red){await btAsk([{t:'REDACTA',tf:true}]);const rc=btRedCheck(q.red,await btRedacta());good=rc.good;rt=q.red.model;q.msg=rc.msg;}
    else if(q.w){await btAsk([{t:'RESPON',tf:true}]);const txt=await btInput();good=q.ci?q.w.some(a=>btCi(a)===btCi(txt)):q.w.some(a=>a===btNorm(txt));rt=q.w[0];wtxt=btNorm(txt);}
    else{const o0=q.o.map((t,k)=>({t,c:k===q.a,tf:!!q.tf})),o=q.tf?o0:btShuf(o0);const idx=await btAsk(o);good=o[idx].c;rt=o.find(x=>x.c).t;}
-   if(good){ok++;opHP--;sfx('yes');}else{myHP--;bad++;sfx('back');}
+   if(good){ok++;opHP=i+1>=base?0:opHP-opHP/(base-i);sfx('yes');}else{bad++;errades.push(q);sfx('back');}
    /* mentre dura l'atac la pregunta s'amaga; després torna a sortir */
    const qimg=$('#btimg'),imgOn=!qimg.classList.contains('hidden'),by=good?'p':'o',atk=btAtkName(by);
    qe.classList.add('hidden');qimg.classList.add('hidden');$('#bt').classList.remove('faces');
-   const anim=btAttack(by,()=>{if(good)btHP('bto_box',opHP/qs.length);else btHP('btp_box',n.strict?0:maxE!==null?Math.max(0,1-bad/(maxE+1)):myHP/nq);}).then(()=>{qe.classList.remove('hidden');if(imgOn)qimg.classList.remove('hidden');if(fo)$('#bt').classList.add('faces');});
+   const anim=btAttack(by,()=>{if(good)btHP('bto_box',opHP);else btHP('btp_box',Math.max(0,1-bad/K));}).then(()=>{qe.classList.remove('hidden');if(imgOn)qimg.classList.remove('hidden');if(fo)$('#bt').classList.add('faces');});
    await btSay((good?'{r}Correcte!{/r} ':'Ups! ')+(good?mine:theirs).n+(atk?' fa servir {r}'+atk+'{/r}!':' ataca!'));
    await anim;
    if(!good){
@@ -30558,17 +30582,17 @@ async function battleRun(n,practice){
     if(q.red){await btSay(q.msg);await btSay('Per exemple: «'+q.red.model+'»');}
     else if(wtxt!==null&&(!q.ci||ac)){const x=q.ci?Object.assign({},q,{w:[ac]}):q;await btSay('Has escrit {r}'+wtxt+'{/r}, però s\'escriu {r}'+(q.ci?ac:rt)+'{/r}.');for(const ex of btExplain(x,q.ci?btCi(wtxt):wtxt))await btSay(ex);}else{await btSay('La resposta correcta era {r}'+rt+'{/r}'+(/[.!?]$/.test(rt)?'':'.'));if(q.e&&(q.ord||q.why||q.ci))await btSay(q.e);}
    }
-   if(!good&&(n.strict||(maxE!==null&&bad>maxE))){fail=true;break;}
-   if(!good&&maxE!==null&&!last)await btSay(bad<maxE?'{r}Alerta!{/r}':'{r}Alerta!{/r} Ja no pots fallar més.');
+   if(!good&&bad>=K){fail=true;break;}
+   if(!good)await btSay(bad<K-1?'{r}Alerta!{/r}':'{r}Alerta!{/r} Ja no pots fallar més.');
   }
   $('#bt').classList.remove('faces');
   $('#btq').classList.add('hidden');$('#btimg').classList.add('hidden');
   /* entre tandes: el lletramon rival cau i en surt un altre */
   if(!fail&&r<rounds.length-1){btHP('bto_box',0);await sleep(500);const _co=btCau('o');await btSay('{r}'+theirs.n+'{/r} ja no pot més!');await _co;sfx('item');$('#bto_box').classList.remove('on');}
  }
- const pass=!fail&&ok>=n.need&&(maxE===null||bad<=maxE);
- if(pass){btHP('bto_box',0);await sleep(500);await btCau('o');sfx('item');await btSay('Has encertat {r}'+ok+' de '+nq+'{/r}! '+theirs.n+' ja no pot més. {r}Has guanyat!{/r}');}
- else{btHP('btp_box',0);await sleep(500);await btCau('p');if(n.strict)await btSay('En aquesta prova no se pot fallar cap resposta!');if(maxE!==null&&bad>maxE)await btSay((maxE===1?'Aquí només se pot fallar {r}una{/r} resposta... ':'Aquí només se poden fallar {r}'+(maxE===2?'dues':maxE)+'{/r} respostes... ')+mine.n+' ja no pot més.');else await btSay('Només has encertat {r}'+ok+' de '+nq+'{/r}... '+mine.n+' ja no pot més.');}
+ const pass=!fail;
+ if(pass){btHP('bto_box',0);await sleep(500);await btCau('o');sfx('item');await btSay('Has encertat {r}'+ok+' de '+fetes+'{/r}! '+theirs.n+' ja no pot més. {r}Has guanyat!{/r}');}
+ else{btHP('btp_box',0);await sleep(500);await btCau('p');if(n.strict)await btSay('En aquesta prova no se pot fallar cap resposta!');if(maxE!==null&&K>1)await btSay((maxE===1?'Aquí només se pot fallar {r}una{/r} resposta... ':'Aquí només se poden fallar {r}'+(maxE===2?'dues':maxE)+'{/r} respostes... ')+mine.n+' ja no pot més.');else await btSay('Només has encertat {r}'+ok+' de '+fetes+'{/r}... '+mine.n+' ja no pot més.');}
  if(pass){
   const a=practice?null:awardXp(n);
   if(practice)await btSay('Això ha estat un repàs: aquesta vegada no hi ha punts d\'experiència.');
