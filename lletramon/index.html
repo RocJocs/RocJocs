@@ -8968,7 +8968,7 @@ function buildInterior(id){
   obj(1,5,1,1,'plant',true,['Una planta ben regada.']);
   obj(6,4,2,1,'dining',true,['La taula on dinam en família.']);
   rug(3,4,2,2);
-  npcs.push({id:'mare',name:'MARE',tx:3,ty:3,dir:0,pal:'mom',mare:1,lines:()=>state.got.fi_mare?['Corre a l\'{r}institut{/r}, que el Prof. Jaume t\'espera. A la tornada soparem!']:state.got.starter?[(teamOf()[0]?LM[teamOf()[0].id].n:'El teu lletramon')+'! Que bonic! Estic molt contenta que ja tenguis el teu primer lletramon, '+state.name+'.','El Prof. Jaume sempre ha tengut bon ull per als companys d\'aventura.','Cuida\'l molt, fes-lo servir bé i no t\'oblidis de menjar bé pels camins.','I recorda: aquí tendràs sempre casa teva. Torna quan vulguis!','Molta sort, '+state.name+'!']:(state.got.mare)?['Recorda, '+state.name+': passa pel despatx del Prof. Jaume, a l\'institut.','Ell t\'ajudarà a triar el teu primer lletramon.','Molta sort!']:['Bon dia, '+state.name+'! Has dormit bé?','Avui és el gran dia! A la fi ha arribat el moment de començar la teva aventura LLETRAMON!','Ai, com te fas de gran...','Abans de res, fes una volta pel poble i coneix els veïns. Tothom té qualque cosa a dir.','Després has d\'anar a l\'institut a parlar amb el Prof. Jaume. T\'espera al seu despatx, al fons a l\'esquerra.','Ell te parlarà dels lletramons i t\'ajudarà a triar el teu primer company.','Ves alerta i torna quan vulguis. Molta sort, '+state.name+'!']});
+  npcs.push({id:'mare',name:'MARE',tx:3,ty:3,dir:0,pal:'mom',mare:1,lines:()=>state.got.jaume_nota?['Te\'n vas a la {r}Lliga{/r}? Ai, ves-hi amb compte... i guanya!','En {r}Siurell{/r} és al port de Cala Record.']:state.got.fi_mare?['Corre a l\'{r}institut{/r}, que el Prof. Jaume t\'espera. A la tornada soparem!']:state.got.starter?[(teamOf()[0]?LM[teamOf()[0].id].n:'El teu lletramon')+'! Que bonic! Estic molt contenta que ja tenguis el teu primer lletramon, '+state.name+'.','El Prof. Jaume sempre ha tengut bon ull per als companys d\'aventura.','Cuida\'l molt, fes-lo servir bé i no t\'oblidis de menjar bé pels camins.','I recorda: aquí tendràs sempre casa teva. Torna quan vulguis!','Molta sort, '+state.name+'!']:(state.got.mare)?['Recorda, '+state.name+': passa pel despatx del Prof. Jaume, a l\'institut.','Ell t\'ajudarà a triar el teu primer lletramon.','Molta sort!']:['Bon dia, '+state.name+'! Has dormit bé?','Avui és el gran dia! A la fi ha arribat el moment de començar la teva aventura LLETRAMON!','Ai, com te fas de gran...','Abans de res, fes una volta pel poble i coneix els veïns. Tothom té qualque cosa a dir.','Després has d\'anar a l\'institut a parlar amb el Prof. Jaume. T\'espera al seu despatx, al fons a l\'esquerra.','Ell te parlarà dels lletramons i t\'ajudarà a triar el teu primer company.','Ves alerta i torna quan vulguis. Molta sort, '+state.name+'!']});
  }else if(id==='accent'){
   mat(4,'out',20,8);
   obj(2,0,1,2,'win');obj(7,0,1,2,'win');obj(4,0,1,2,'shelf');wallMsg(4,1,['Una prestatgeria plena de llibres.']);
@@ -8992,7 +8992,7 @@ function buildInterior(id){
  }else if(id==='desp'){
   T[h-1][4]='M';warps['4,'+(h-1)]={to:'inst',x:2,y:2,dir:0};
   obj(1,0,1,2,'win');obj(8,0,1,2,'win');obj(3,0,1,2,'shelf');obj(4,0,1,2,'shelf');obj(6,0,1,2,'shelf');wallMsg(3,1,['Llibres i més llibres: gramàtiques, diccionaris i novel·les.']);wallMsg(4,1,['Llibres i més llibres: gramàtiques, diccionaris i novel·les.']);wallMsg(6,1,['Una prestatgeria ordenada per lletres.']);
-  obj(4,3,2,1,state.got.starter?'deskB_'+((teamOf()[0]||{}).id||'llibret'):'deskB',true,state.got.starter?['Dues LLETRABALLS buides… i una de menys, ara que tens el teu lletramon.']:['Sobre la taula hi ha tres LLETRABALLS. Cada una guarda un lletramon.']);
+  obj(4,3,2,1,state.got.starter?'deskB_'+rvInicial():'deskB',true,state.got.starter?['Dues LLETRABALLS buides… i una de menys, ara que tens el teu lletramon.']:['Sobre la taula hi ha tres LLETRABALLS. Cada una guarda un lletramon.']);
   obj(1,3,2,1,'sofa',true,['Un sofà per als dies de molta feina.']);
   obj(8,2,1,1,'plant',true,['Una planta ben regada.']);
   rug(3,5,4,2);
@@ -9034,7 +9034,7 @@ function buildInterior(id){
   obj(4,2,2,1,'tdesk',true,['La taula del professor.']);
   obj(10,2,1,1,'plant',true,['Una planta ben regada.']);
   [4,6].forEach(y=>[2,4,6,8].forEach(x=>obj(x,y,1,1,'desk',true,['Un pupitre. Qualcú hi ha dibuixat una estrella.'])));
-  npcs.push({id:'prof',name:'PROFESSORA',tx:8,ty:2,dir:0,pal:'teach',lines:()=>['Aquest és l\'institut. Aquí farem classe de Llengua Catalana i Literatura.','Si cerques el {r}Prof. Jaume{/r}, el seu {r}despatx{/r} és a dalt a l\'esquerra de l\'institut.','Avui encara no hi ha classe. Torna prest!']});
+  npcs.push({id:'prof',name:'PROFESSORA',tx:8,ty:2,dir:0,pal:'teach',lines:()=>state.got.jaume_nota?['En {r}Siurell{/r}, el capità, t\'espera al port de {r}Cala Record{/r}.','Molta sort a la Lliga!']:['Aquest és l\'institut. Aquí farem classe de Llengua Catalana i Literatura.','Si cerques el {r}Prof. Jaume{/r}, el seu {r}despatx{/r} és a dalt a l\'esquerra de l\'institut.','Avui encara no hi ha classe. Torna prest!']});
  }
  fixNpcs(npcs);
  return {id,title:cfg.title,inside:true,w,h,T,B:[],O,signs,npcs,warps};
@@ -9365,6 +9365,7 @@ function bagOpen(mode){if(mode==='team')return partyOpen();if(W.map||W.carnet||W
 function bagClose(){if(!W.bag)return;const fm=W.fromMenu;W.fromMenu=false;if(fm)setTimeout(()=>smenuOpen(true),0);AU.duck=false;musVol();W.bag=false;W.lock=0;$('#bag').classList.add('hidden');$('#world').classList.remove('dlg');sfx('close');}
 let pickSel=0;
 const STARTERS=['llibret','tintet','plomet'];
+function rvInicial(){const ids=teamOf().map(t=>t.id).concat(Object.keys(state.caught||{}));for(let id of ids){while(EVO_FROM[id])id=EVO_FROM[id];if(STARTERS.includes(id))return id;}return 'llibret';}
 function pickRender(){
  const row=$('#pickrow');row.innerHTML='';
  STARTERS.forEach((id,k)=>{const d=document.createElement('div');d.className='pc'+(k===pickSel?' sel':'');
@@ -26602,6 +26603,8 @@ function rcdTerra(){
 }
 /* els objectius */
 function rcdObj(g){
+ if(g.jaume_nota)return 'Torna a Cala Record i cerca en Siurell, el capità del vaixell de la Lliga.';
+ if(g.desp_buit)return 'Surt del despatx del Prof. Jaume.';
  if(g.nora_fi)return g.fi_mare?'Ves a l\'institut i mostra el diploma al Prof. Jaume.':g.fi_avis?'Visita la mare.':'Torna a Poble Tinta a mostrar el diploma al Prof. Jaume.';
  if(!(g.vm||{}).cala)return null;
  if(g.rc_obert)return !g.vm.balena?'La balena té sa boca oberta. Entra al gimnàs!':!g.rv_bod?'Bodega: ajuda en Jaumet a llevar l\'àncora.':!g.rv_cui?'Cuina: ajuda na Pràxedis amb la recepta.':!g.rv_cob?'Coberta: ajuda en Damià a hissar les veles.':!g.vm.bal_cambra?'Entra a la cambra de la capitana.':!g.t_nora?'Venç na Nora i guanya la Medalla Record.':'Celebra la festa al port!';
@@ -27633,6 +27636,7 @@ const rvCadiraCara=()=>RVN_CC||(RVN_CC=faSpr(40,48,q=>{faE(q,20,44,18,4,'rgba(20
 function rvnAuto(){
  rvConvidats();
  if(rvCasaAuto())return true;
+ if(rvNotaAuto())return true;
  const g=state.got;if(!g||!WM||(WM.id!=='bal_cambra'&&!(g.nora_pend&&WM.id==='cala')))return false;rvnSync();
  const P=W.p;if(W.bt||WD.open||W.intro||P.moving||W.door||W.cool>0)return false;
  if(g.nora_pend){if(!RVN.festa){rvFesta();return true;}return false;}
@@ -27757,6 +27761,69 @@ function rvAbracada(n){
    });
   });
  },1100);
+}
+/* ===================== EL DESPATX BUIT I LA NOTA D'EN JAUME ===================== */
+const RVT={on:false};
+function rvNotaAuto(){
+ const g=state.got,P=W.p;
+ if(!g||!g.fi_mare||!WM||RVT.on||(WM.id!=='desp'&&WM.id!=='inst'))return false;
+ if(WM.id==='desp')WM.npcs=WM.npcs.filter(o=>o.id!=='jaume');
+ if(P.moving||W.door||W.cool>0||WD.open||W.intro||W.bt)return false;
+ if(g.jaume_nota)return false;
+ if(WM.id==='desp'){
+  if(g.desp_buit)return false;
+  g.desp_buit=1;try{putSave();}catch(e){}W.held=[];W.intro=true;sfx('ok');
+  wOpen('',['...El despatx és buit.','La cadira està enretirada i sa tassa de cafè encara fumeja. On deu ser el Prof. Jaume?'],()=>{W.intro=false;});return true;}
+ if(!g.desp_buit)return false;
+ const n=WM.npcs.find(o=>o.id==='prof');if(!n)return false;rvProfe(n);return true;
+}
+function rvProfe(n){
+ RVT.on=true;W.intro=true;W.held=[];
+ const g=state.got,M=WM,P=W.p,casa=[n.tx,n.ty],dir0=n.dir;
+ n.wander=0;RVM.fx=0;const fx=rvCasaFx(M,n);M.top.push(fx);M.cam=(x,y)=>[x,y+40];
+ RVM.fx=1;sfx('item');ntNota(12,0);ntNota(19,140);
+ setTimeout(()=>{
+  const cami=rvCamiFins(M,n,P),enrere=cami.slice(0,-1).reverse().concat([casa]);
+  rvCamina(n,cami.slice(),()=>{
+   const dx=P.tx-n.tx,dy=P.ty-n.ty;n.dir=dx>0?3:dx<0?2:dy>0?0:1;P.dir=OPP[n.dir];RVM.fx=0;
+   wOpen('PROFESSORA',[state.name+'! Espera, espera! Cercaves el {r}Prof. Jaume{/r}, veritat?',
+    'Ha hagut de partir d\'urgència fa una estona. No m\'ha volgut dir per què...',
+    'Però abans de partir m\'ha donat això per a tu. Té, una {r}nota{/r}.'],()=>{
+    rvNota(()=>{
+     g.jaume_nota=1;try{putSave();}catch(e){}
+     wOpen('PROFESSORA',['La {r}Lliga Lletramon{/r}! Quina emoció!','Ja ho has llegit: torna a {r}Cala Record{/r} i cerca en {r}Siurell{/r}, el capità del vaixell. Molta sort!'],()=>{
+      const fi=()=>{n.dir=dir0;n.moving=false;const k=M.top.indexOf(fx);if(k>=0)M.top.splice(k,1);RVT.on=false;W.intro=false;};
+      if(cami.length)rvCamina(n,enrere,fi);else fi();
+     });
+    });
+   });
+  });
+ },1100);
+}
+/* la nota, escrita a mà sobre un paper amb segell */
+function rvNota(done){
+ if(!document.querySelector('#notaCss')){const st=document.createElement('style');st.id='notaCss';
+  st.textContent='#nota{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(8,10,30,.82);padding:12px;box-sizing:border-box;touch-action:pan-y}'
+  +'#nota .full{position:relative;box-sizing:border-box;width:min(100%,430px);max-height:100%;overflow:auto;padding:22px 22px 18px;color:#2c2350;background:repeating-linear-gradient(#f8ecc8 0 25px,#dcc997 25px 26px);border-radius:4px;box-shadow:0 0 0 4px #b08a4a,0 14px 40px rgba(0,0,0,.6);font:italic 17px/26px "Segoe Print","Bradley Hand","Noteworthy",cursive;text-align:left;animation:notaIn .7s cubic-bezier(.2,1.3,.4,1) both}'
+  +'#nota p{margin:0 0 10px}#nota .firma{text-align:right;font-size:22px;margin:6px 0 4px}'
+  +'#nota .segell{float:left;width:46px;height:46px;margin-top:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8584a,#8a1a20);box-shadow:0 2px 0 #5a0a10,inset 0 0 0 5px rgba(0,0,0,.14);color:#ffe0b0;font:bold 24px/46px Georgia,serif;text-align:center}'
+  +'#nota button{display:block;clear:both;margin:10px auto 0;font:bold 14px/1 monospace;padding:11px 20px;background:#2a5a9a;color:#fff;border:3px solid #16305a;border-radius:6px}'
+  +'@keyframes notaIn{from{transform:scale(.2) rotate(-14deg);opacity:0}to{transform:rotate(-1deg);opacity:1}}';
+  document.head.appendChild(st);}
+ const elle=state.char===1,nom=String(state.name).replace(/[<>&]/g,''),lm=Object.keys(state.caught||{}).filter(k=>state.caught[k]).length;
+ const box=document.createElement('div');box.id='nota';box.setAttribute('role','dialog');box.setAttribute('aria-label','Nota del Professor Jaume');
+ box.innerHTML='<div class="full"><p>'+(elle?'Benvolguda ':'Benvolgut ')+nom+':</p>'
+  +'<p>Enhorabona per tot el que has aconseguit! Has superat totes les proves, has guanyat les <b>set medalles</b> i has enregistrat '+(lm>1?'<b>'+lm+' lletramons</b>':'els teus lletramons')+'. N\'estic molt orgullós.</p>'
+  +'<p>Ara et queda la passa següent: la <b>Lliga Lletramon</b>, el repte final.</p>'
+  +'<p>Només s\'hi pot accedir amb el vaixell oficial de la Lliga, que surt del port de <b>Cala Record</b>. Torna-hi i cerca en <b>Siurell</b>, el capità.</p>'
+  +'<div class="segell">J</div><div class="firma">Prof. Jaume</div><button type="button">CONTINUAR</button></div>';
+ document.body.appendChild(box);
+ sfx('item');[0,4,7,12,9,12,16].forEach((s,i)=>ntNota(s,i*220));
+ const t0=performance.now();
+ const fora=()=>{if(performance.now()-t0<900)return;removeEventListener('keydown',tecla,true);box.remove();sfx('ok');done();};
+ const tecla=e=>{e.preventDefault();e.stopPropagation();if(!e.repeat&&['Enter',' ','z','Z'].includes(e.key))fora();};
+ addEventListener('keydown',tecla,true);
+ for(const ev of['click','pointerdown','touchstart'])box.addEventListener(ev,e=>{e.stopPropagation();if(ev==='click'&&e.target.tagName==='BUTTON')fora();});
 }
 /* ===================== LA FESTA AL PORT I EL DIPLOMA ===================== */
 const RVF={on:false};
@@ -28351,7 +28418,7 @@ function wDraw(){
  if(WM.deco){wg.drawImage(WM.deco,-cx,-cy);diUnder(cx,cy);}
  WM.B.forEach(b=>wg.drawImage(A[b.img],b.x*16-cx,b.y*16-cy));
  if(WM.id==='llac')drawWhaleTop(cx,cy);
- WM.O.forEach(o=>{if(o.spr){if(o.flat&&!doorHides(o))diSpr(o,cx,cy);return;}let im=A[o.img];if(o.fr>0&&A[o.img+'A'])im=A[o.img+'A'][o.fr-1];wg.drawImage(Array.isArray(im)?im[wf]:im,o.x*16-cx+(o.ox||0),o.y*16-cy+(o.oy||0)+(o.bob?Math.round(Math.sin(W.tick/22+o.x*3)*2):0));});
+ WM.O.forEach(o=>{if(o.spr){if(o.flat&&!doorHides(o))diSpr(o,cx,cy);return;}let im=A[o.img];if(o.fr>0&&A[o.img+'A'])im=A[o.img+'A'][o.fr-1];if(im)wg.drawImage(Array.isArray(im)?im[wf]:im,o.x*16-cx+(o.ox||0),o.y*16-cy+(o.oy||0)+(o.bob?Math.round(Math.sin(W.tick/22+o.x*3)*2):0));});
  if(W.door)doorDraw(cx,cy);
  if(WM.hw)hwTint();
  if(W.door)doorGlow(cx,cy);
