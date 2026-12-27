@@ -50,7 +50,7 @@ canvas,svg,#jaume img,#bigspr img,#pv img,#endsprite img,#mmspr img,.opt img{dis
 .ac.kc:after{left:.375em;top:.875em;box-shadow:-.125em .125em 0 currentColor}
 .ac.lo.ka:after,.ac.lo.kg:after{top:.125em}
 .ac.lo.kd:after{top:.125em}
-#btp_lm{margin-left:-1.2cqw}#btp_lm.big{margin-left:-3cqw}</style>
+#btp_lm{margin-left:-1.2cqw}#btp_lm.big{margin-left:-3cqw}#mmbox.cinc{padding-top:1cqw;padding-bottom:1cqw}#mmbox.cinc .mi{font-size:2.1cqw;padding-top:.55cqw;padding-bottom:.55cqw}#nuno{white-space:nowrap}</style>
 </head>
 <body>
 <main id="screen">
@@ -1832,6 +1832,76 @@ async function nuSync(){
 }
 
 
+/* ===== LA CLASSE: resultats per al professor =====
+   Només si l'alumne hi posa el codi de classe i el seu número. Al núvol hi van encerts i errors, medalles i temps; mai el nom.
+   Cada aparell guarda els seus a classes/CODI/aparells/ID (ID a l'atzar: ningú més hi pot escriure). */
+const RSK=SAVE+'-classe',RS_RE=/^[A-Z0-9]{2,12}$/;
+const RSD=(()=>{try{const d=JSON.parse(localStorage.getItem(RSK));if(d&&typeof d==='object')return d;}catch(e){}return {};})();
+let rsT=0,rsBusy=false,rsTancada='',rsTxt='',rsNova=null;
+const rsGuarda=()=>{try{localStorage.setItem(RSK,JSON.stringify(RSD));}catch(e){}};
+const rsCl=()=>{const c=state.got&&state.got.cl;return c&&RS_RE.test(c.c)&&c.n>=1&&c.n<=60?c:null;};
+const rsId=()=>{const a='abcdefghijklmnopqrstuvwxyz0123456789',b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>a[x%36]).join('');};
+const rsMeu=()=>{const c=rsCl();if(!c)return null;const k=c.c+'|'+c.n;return RSD[k]||(RSD[k]={id:rsId(),q:{},min:0,t:0,s:''});};
+/* quin tema és cada pregunta: a adjectiu, d descripció, r llengua i registres, c accentuació, n vocal neutra, x narració */
+const RS_LL={adj:'a',desc:'d',des:'d',fira:'r',var:'r',acc:'c',neu:'n',vn:'n',narr:'x',nar:'x'};
+const rsBona=q=>String(q.o?q.o[q.a]:q.w?q.w[0]:q.ord?q.ord.join(' '):'');
+/* a les preguntes d'ordenar i d'escriure, el tema es treu de l'enunciat */
+const rsMira1=(t,k)=>k==='w'?(/_/.test(t)?'n':'c'):/narra|personatge/i.test(t)?'x':/neutra/i.test(t)?'n':/t[òo]nica|accent|s[íi]l·laba|agud|esdr/i.test(t)?'c':/registre|varia|dialect|llengua|parl/i.test(t)?'r':/descri/i.test(t)?'d':/adjectiu/i.test(t)?'a':'';
+const rsTema=(()=>{let B=null;return(q,n)=>{
+ if(!B){B=new Map();const posa=(x,t)=>{if(x&&x.q&&t)B.set(x.q+'|'+rsBona(x),t);};
+  for(const F of[RES,JAUQ])for(const k in F)if(RS_LL[k])for(const x of F[k])posa(x,RS_LL[k]);
+  for(const F of[TPQ_CAP,TPQ_PAS,TPQ_MET,NEQ_NEUS,NEQ_TOMEU,NEQ_ARNAU,TCQ_ROGER,TCQ_XUSCA,TCQ_BIT,FAQ_GUIEM,FAQ_SIMO,FAQ_MARINA])for(const k in F){const g=F[k];if(RS_LL[k])for(const h in g)[].concat(g[h]).forEach(x=>posa(x,RS_LL[k]));else if(Array.isArray(g))g.forEach(x=>posa(x,rsMira1(k==='w'?x.q:x.q+' '+rsBona(x),k)));}
+ }
+ const l=resTemes(String(n.id));if(l.length===1)return RS_LL[l[0]]||'';
+ return B.get(q.q+'|'+rsBona(q))||rsMira1(q.q+' '+rsBona(q),q.w?'':'ord');};})();
+const rsFitxa=id=>/^d_/.test(id)?'d':/^v_(llengua|variacio|parlant|registres)$/.test(id)?'r':/^a_/.test(id)?'c':/^v_/.test(id)?'n':/^n_/.test(id)?'x':'a';
+/* apunta una resposta: tema, si està bé, la pregunta, la bona i la que ha dit */
+function rsApunta(tema,be,q,bona,dita){
+ try{const m=rsMeu();if(!m||!tema)return;const talla=(t,n)=>String(t||'').replace(/\s+/g,' ').trim().slice(0,n),k=nuHash(q+'|'+bona).split('.')[0],r=m.q[k]||(m.q[k]=[tema,0,0]);
+  r[1]++;if(!be){r[2]++;r[3]=talla(q,150);r[4]=talla(bona,60);if(dita)r[5]=talla(dita,40);}
+  m.t=Date.now()/1000|0;rsGuarda();rsPlan();
+ }catch(e){}
+}
+const rsPaquet=m=>{const f=q=>JSON.stringify({v:1,med:(state.medals||[]).length,min:Math.round(m.min),q});let j=f(m.q);
+ if(j.length>85000){const q={};for(const k in m.q)q[k]=m.q[k].slice(0,3);j=f(q);}return j;};
+function rsPlan(ms){if(!NUVOL_CFG||rsT||!rsCl())return;rsT=setTimeout(()=>{rsT=0;rsEnvia();},ms||45000);}
+const rsUrl=p=>'https://firestore.googleapis.com/v1/projects/'+NUVOL_CFG.projectId+'/databases/(default)/documents/classes/'+p+'?key='+encodeURIComponent(NUVOL_CFG.apiKey);
+async function rsEnvia(keep){
+ const c=rsCl(),m=rsMeu();if(!m||!NUVOL_CFG||rsBusy||rsTancada===c.c)return;
+ const j=rsPaquet(m),h=nuHash(j);if(h===m.s||!m.t)return;
+ rsBusy=true;
+ try{const r=await nuFetch(rsUrl(c.c+'/aparells/'+m.id),{method:'PATCH',keepalive:!!keep&&j.length<60000,headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{n:{integerValue:String(c.n)},j:{stringValue:j},t:{integerValue:String(m.t)}}})});
+  if(r.ok){m.s=h;rsGuarda();}else if(r.status===403)rsTancada=c.c; /* el professor ha tancat la classe */
+ }catch(e){}
+ finally{rsBusy=false;}
+}
+/* temps de joc: només compta si s'està jugant de veres */
+let rsAct=0;for(const k of['keydown','pointerdown'])addEventListener(k,()=>{rsAct=Date.now();},{capture:true,passive:true});
+setInterval(()=>{if(scene!=='world'||document.visibilityState!=='visible'||Date.now()-rsAct>120000)return;const m=rsMeu();if(!m)return;m.min=Math.round((m.min+.5)*10)/10;m.t=Date.now()/1000|0;rsGuarda();rsPlan(120000);},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rsEnvia(true);});
+addEventListener('online',()=>rsPlan(3000));
+/* la classe existeix i està oberta? */
+async function rsMira(c){const r=await nuFetch(rsUrl(c),{cache:'no-store'});if(r.status===404)return 'no';if(!r.ok)throw 0;const f=(await r.json()).fields||{};return (f.obert||{}).booleanValue===true?'si':'tancada';}
+/* pantalles: codi de classe i número */
+function rsObrir(fi){NUP={rs:1,fi};nuMostra('classe');}
+function rsCancel(){const P=NUP;sfx('back');if(P.step==='num'){nuMostra('classe');return;}nuTanca();if(P.fi){rsNova=null;P.fi();}else paintMenu();}
+async function rsOk(){
+ const P=NUP;
+ if(P.step==='classe'){
+  const c=nuin.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!RS_RE.test(c)){nuErr('Escriu el codi de la teva classe.');sfx('err');return;}
+  P.wait=true;nuErr('Cercant la classe...',true);let r;
+  try{r=await rsMira(c);}catch(e){if(NUP!==P)return;P.wait=false;nuErr('No puc connectar. Comprova internet.');sfx('err');return;}
+  if(NUP!==P)return;P.wait=false;
+  if(r!=='si'){nuErr(r==='no'?'No trob cap classe amb aquest codi.':'Aquesta classe està tancada.');sfx('err');return;}
+  P.c=c;sfx('ok');nuMostra('num');return;
+ }
+ const n=+nuin.value.trim();if(!Number.isInteger(n)||n<1||n>60){nuErr('Escriu el teu número, de l\'1 al 60.');sfx('err');return;}
+ sfx('ok');rsTancada='';const cl={c:P.c,n};nuTanca();
+ if(P.fi){rsNova=cl;P.fi();return;}
+ const sv=getSave();if(sv){sv.got=sv.got||{};sv.got.cl=cl;try{localStorage.setItem(SAVE,JSON.stringify(sv));}catch(e){}}
+ buildMenu();$('#mmdesc').textContent='Fet! Ets el número '+n+' de la classe '+P.c+'.';
+}
 /* ---------- Transicions entre pantalles ---------- */
 const fade=$('#fade');let busy=false;
 function go(fn){if(busy)return;busy=true;fade.style.opacity=1;setTimeout(()=>{fn();mapaApunt();fade.style.opacity=0;busy=false;},300);}
@@ -1843,9 +1913,10 @@ function buildMenu(){
  if(sv)menuItems.push({k:'cont',t:'CONTINUAR',d:'Continua la teva aventura on la vas deixar.'});
  if(NUVOL)menuItems.push({k:'codi',t:'TENC UN CODI',d:'Continua una partida que vas començar a un altre aparell.'});
  menuItems.push({k:'new',t:'NOVA PARTIDA',d:'Comença una nova aventura al món de LLETRAMON.'});
+ if(sv&&NUVOL)menuItems.push({k:'classe',t:'LA MEVA CLASSE',d:sv.got&&sv.got.cl?'Ets el número '+sv.got.cl.n+' de la classe '+sv.got.cl.c+'. Aquí ho pots canviar.':'Jugues amb la teva classe? Posa-hi el codi que t\'ha donat el professor.'});
  if(sv)menuItems.push({k:'del',t:'ESBORRAR PARTIDA',d:NUVOL&&sv.nuvol?'Esborra la partida d\'aquest aparell. La podràs recuperar amb el codi.':'Esborra la partida desada. Aquesta acció no se pot desfer.'});
  confirmDel=false;$('#mmyn').classList.add('hidden');
- $('#mmbox').classList.toggle('many',menuItems.length>3);
+ $('#mmbox').classList.toggle('many',menuItems.length>3);$('#mmbox').classList.toggle('cinc',menuItems.length>4);
  const m=$('#mmlist');m.innerHTML='';
  menuItems.forEach((it,n)=>{
   const b=document.createElement('button');b.type='button';b.className='mi cur';b.textContent=it.t;
@@ -1887,7 +1958,8 @@ function creador(fi){
 function pickMenu(){
  sfx('ok');
  const k=menuItems[menuIdx].k;
- if(k==='new')creador(()=>toLoad(startNew));
+ if(k==='new'){rsNova=null;const va=()=>creador(()=>toLoad(startNew));if(NUVOL&&navigator.onLine!==false)rsObrir(va);else va();}
+ else if(k==='classe')rsObrir();
  else if(k==='codi')nuObrir();
  else if(k==='del'){confirmDel=true;dyi=1;$('#mmdesc').textContent='Estàs segur que vols esborrar aquesta partida?';$('#mmyn').classList.remove('hidden');paintDel();}
  else{const sv=getSave();if(sv)nuContinua(sv);}
@@ -2423,7 +2495,7 @@ function triaPinta(){
 }
 
 /* final */
-function finish(){state.x=undefined;state.y=undefined;putSave();go(showControls);}
+function finish(){if(rsNova){state.got.cl=rsNova;rsNova=null;}state.x=undefined;state.y=undefined;putSave();go(showControls);}
 let ctrlReady=0;
 function showControls(){show('controls');ctrlReady=Date.now()+700;mapesPrepara(()=>scene==='controls');}
 function ctrlGo(){if(scene!=='controls'||busy||Date.now()<ctrlReady)return;sfx('ok');go(()=>enterWorld(false));}
@@ -31177,12 +31249,13 @@ async function battleRun(n,practice){
    let fo=null;if(q.faces){fo=btShuf(q.faces.map((f,k)=>({f,c:k===0})));q.img=GART.strip(fo.map(x=>x.f)).toDataURL();q.ic='wide';}
    {const ie=$('#btimg');ie.classList.remove('wide','tall','px');if(q.img){if(q.ic){ie.classList.add('px');if(q.ic!=='px')ie.classList.add(q.ic);}ie.src=q.img;ie.classList.remove('hidden');}else ie.classList.add('hidden');}
    qe.classList.toggle('wide',!!fo);$('#bt').classList.toggle('faces',!!fo);
-   let good,rt,wtxt=null;
+   let good,rt,wtxt=null;rsTxt='';
    if(q.ord){await btAsk([{t:'ORDENA',tf:true}]);const res=await btOrder(q);good=res.good;rt=q.ord.join(' ');}
    else if(fo){const idx=await btAsk(['A','B','C','D'].map(t=>({t,tf:true,big:true})));good=fo[idx].c;rt='el dibuix '+'ABCD'[fo.findIndex(x=>x.c)];}
    else if(q.red){await btAsk([{t:'REDACTA',tf:true}]);const rc=btRedCheck(q.red,await btRedacta());good=rc.good;rt=q.red.model;q.msg=rc.msg;}
    else if(q.w){await btAsk([{t:'RESPON',tf:true}]);const txt=await btInput();good=q.ci?q.w.some(a=>btCi(a)===btCi(txt)):q.w.some(a=>a===btNorm(txt));rt=q.w[0];wtxt=btNorm(txt);}
-   else{const o0=q.o.map((t,k)=>({t,c:k===q.a,tf:!!q.tf})),o=q.tf?o0:btShuf(o0);const idx=await btAsk(o);good=o[idx].c;rt=o.find(x=>x.c).t;}
+   else{const o0=q.o.map((t,k)=>({t,c:k===q.a,tf:!!q.tf})),o=q.tf?o0:btShuf(o0);const idx=await btAsk(o);good=o[idx].c;rsTxt=o[idx].t;rt=o.find(x=>x.c).t;}
+   if(!q.red)rsApunta(rsTema(q,n),good,q.q,fo?'(un dibuix)':rt,rsTxt||wtxt);
    if(good){ok++;opHP=i+1>=base?0:opHP-opHP/(base-i);sfx('yes');}else{bad++;errades.push(q);sfx('back');}
    /* mentre dura l'atac la pregunta s'amaga; després torna a sortir */
    const qimg=$('#btimg'),imgOn=!qimg.classList.contains('hidden'),by=good?'p':'o',atk=btAtkName(by);
@@ -32331,7 +32404,7 @@ function runExercise(n,f,onDone){
   if(i>=arr.length){onDone(ok,arr.length);return;}
   const v=arr[i];
   wExercise(n.name,'('+(i+1)+'/'+arr.length+') '+v.q,txt=>{
-   const t=exClean(txt),good=v.ci?v.w.some(a=>a.toLowerCase()===t.toLowerCase()):v.w.includes(t);i++;
+   const t=exClean(txt),good=v.ci?v.w.some(a=>a.toLowerCase()===t.toLowerCase()):v.w.includes(t);i++;rsApunta(rsFitxa(f.id),good,v.q,v.w[0],t);
    if(good){ok++;wOpen(n.name,['Correcte!'],next);}
    else{sfx('no');wOpen(n.name,exFeedback(v,t),next);}
   });
@@ -32722,20 +32795,21 @@ let NUP=null;
 function nuErr(t,info){const e=$('#nuerr');e.textContent=t;e.classList.toggle('info',!!info);}
 function nuMostra(step){
  NUP.step=step;NUP.wait=false;
- const T={codi:['EL TEU CODI','D\'ACORD','Escriu el codi de la teva partida.'],nom:['COM ET DIUS?','ENTRAR','El nom es queda només en aquest aparell.'],avis:['ATENCIÓ','CONTINUA',NUP.avis]}[step];
+ const T={codi:['EL TEU CODI','D\'ACORD','Escriu el codi de la teva partida.'],nom:['COM ET DIUS?','ENTRAR','El nom es queda només en aquest aparell.'],avis:['ATENCIÓ','CONTINUA',NUP.avis],classe:['JUGUES AMB LA TEVA CLASSE?','ENTRA','Escriu el codi que t\'ha donat el professor.'],num:['EL TEU NÚMERO','D\'ACORD','Escriu el número que tens a la classe '+NUP.c+'. No hi posis el nom.']}[step];
+ $('#nuno').textContent=step==='classe'&&NUP.fi?'JUG PEL MEU COMPTE':'TORNA';nuin.inputMode=step==='num'?'numeric':'text';
  $('#nutitle').textContent=T[0];$('#nuok').textContent=T[1];$('#nutext').textContent=T[2];nuErr('');
  nuin.classList.toggle('hidden',step==='avis');nuin.classList.toggle('nom',step==='nom');
- nuin.maxLength=step==='nom'?10:40;nuin.placeholder=step==='nom'?'Nom':'GAT-LLUNA-TINTA-47';nuin.value='';
+ nuin.maxLength=step==='nom'?10:step==='num'?2:step==='classe'?14:40;nuin.placeholder=step==='nom'?'Nom':step==='classe'?'2BX7':step==='num'?'12':'GAT-LLUNA-TINTA-47';nuin.value='';
  nubox.classList.remove('hidden');$('#mainmenu').classList.add('nu');
  try{if(step==='avis')nuin.blur();else nuin.focus();}catch(e){}
 }
 function nuTanca(){NUP=null;nubox.classList.add('hidden');$('#mainmenu').classList.remove('nu');try{nuin.blur();}catch(e){}}
 function nuObrir(){NUP={};nuMostra('codi');}
-function nuEnrere(){sfx('back');nuTanca();paintMenu();}
+function nuEnrere(){if(NUP&&NUP.rs){rsCancel();return;}sfx('back');nuTanca();paintMenu();}
 function nuContinua(sv){state=nuState(sv,sv.name,sv.nuvol);nuSync();toLoad(()=>{nuEntra();enterWorld(true);});}
 async function nuPushSave(sv){const L=sv.nuvol;if(!NUVOL||!L)return false;const d=nuPick(sv);if(nuHash(d)===L.h)return true;try{return await NUVOL.put(L.c,d,L.r+1);}catch(e){return false;}}
 async function nuOk(){
- const P=NUP;if(!P||P.wait)return;
+ const P=NUP;if(!P||P.wait)return;if(P.rs)return rsOk();
  if(P.step==='codi'){
   const c=nuNorm(nuin.value);
   if(!NU_RE.test(c)){nuErr('El codi són tres paraules i dos nombres.');sfx('err');return;}
@@ -32890,4 +32964,4 @@ if(tenia)registra();else addEventListener('load',()=>setTimeout(registra,5000));
 </body>
 </html>
 
-<!-- lletramon-versio:6055f51e59 -->
+<!-- lletramon-versio:a821aa44e2 -->
