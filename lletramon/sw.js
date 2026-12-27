@@ -1,5 +1,5 @@
 /* Lletramon: guarda el joc al dispositiu perquè s'obri a l'instant i també sense connexió */
-const V='af2b9a061d',JOC='lletramon-'+V,MUS='lletramon-musica',LLE='lletramon-lletres',MUSICA=["musica/inici-0a206569.mp3", "musica/combat-3a01f29b.mp3"],FIXOS=['manifest.webmanifest','icona-32.png','icona-192.png','icona-mobil.png'];
+const V='53ee3969b0',JOC='lletramon-'+V,MUS='lletramon-musica',LLE='lletramon-lletres',MUSICA=["musica/inici-0a206569.mp3", "musica/combat-3a01f29b.mp3"],CODI='joc-f531027b65.js',FIXOS=['manifest.webmanifest','icona-32.png','icona-192.png','icona-mobil.png'];
 const url=p=>new URL(p,self.registration.scope).href;
 const copia=(t,r)=>new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8','X-Marca':r.headers.get('ETag')||''}});
 /* per si algú canvia el joc sense tocar aquest fitxer: es mira si la pàgina de la web és la mateixa */
@@ -17,7 +17,7 @@ async function pagina(){
  throw new Error('encara no hi ha la versió nova');
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const p=await pagina(),c=await caches.open(JOC);await c.put(url('./'),p);
+ const p=await pagina(),c=await caches.open(JOC);const j=await fetch(url(CODI),{cache:'force-cache'});if(!j.ok)throw new Error('falta el codi');await c.put(url(CODI),j);await c.put(url('./'),p);
  await Promise.all(FIXOS.map(async f=>{try{const r=await fetch(url(f));if(r.ok)await c.put(url(f),r);}catch(e){}}));
  const m=await caches.open(MUS);for(const f of MUSICA)try{if(!await m.match(url(f))){const r=await fetch(url(f),{cache:'force-cache'});if(r.ok)await m.put(url(f),r);}}catch(e){}
 })()));
@@ -34,5 +34,6 @@ self.addEventListener('fetch',e=>{
  if(!q.url.startsWith(self.registration.scope))return;const r=u.pathname.slice(new URL(self.registration.scope).pathname.length);
  if(r===''||r==='index.html'){e.waitUntil(new Promise(s=>setTimeout(s,4000)).then(mira));e.respondWith((async()=>(await (await caches.open(JOC)).match(url('./')))||fetch(q))());return;}
  if(MUSICA.includes(r)){e.respondWith(guardat(q,MUS));return;}
+ if(/^joc-[0-9a-f]{10}\.js$/.test(r)){e.respondWith((async()=>(await caches.match(q.url))||fetch(q))());return;}
  if(FIXOS.includes(r))e.respondWith((async()=>(await (await caches.open(JOC)).match(url(r)))||fetch(q))());
 });
