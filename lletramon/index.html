@@ -7902,13 +7902,13 @@ function pClick(i){const p=pNav().indexOf(i);if(p===pPos&&!pSumOn)pSumOpen();els
 let pSumOn=false;
 function pSumOpen(){const i=pNav()[pPos];if(i==='q'){partyClose();return;}pSumOn=true;sfx('ok');pSumRender(i);$('#psum').classList.remove('hidden');}
 function pSumClose(){pSumOn=false;sfx('back');$('#psum').classList.add('hidden');}
-const compIdx=()=>{const n=teamOf().length;const c=state.comp|0;return c>=0&&c<n?c:0;};
+const compIdx=()=>{const n=teamOf().length;return 0;};
 function compSet(i){if(compIdx()===i&&state.comp===i)return;state.comp=i;putSave();sfx('ok');FOL.was=false;pSumRender(i);}
 function pSumRender(i){
  const t=teamOf()[i],m=LM[t.id],s=lmStats(t),nx=xpTot(Math.min(100,t.lv+1))-xpTot(t.lv)||1,ex=Math.max(0,lmXp(t)-xpTot(t.lv));
  $('#psum').innerHTML='<div class="card"><img alt="" src="'+lmUrl(t.id)+'"><b>'+m.n+'</b><span>Nv'+t.lv+'</span><span>TIPUS '+m.t+'</span></div>'+
  '<div class="st"><div><span>PS</span><span>'+s.ps+' / '+s.ps+'</span></div><div><span>ATAC</span><span>'+s.at+'</span></div><div><span>DEFENSA</span><span>'+s.de+'</span></div><div><span>VELOCITAT</span><span>'+s.ve+'</span></div><div><span>EXPERIÈNCIA</span><span>'+ex+'</span></div><div style="display:block"><div style="border:0;padding:0"><span>PER AL PROPER NIVELL</span><span>'+(nx-ex)+'</span></div><div class="xb" style="display:block;padding:0"><i style="width:'+Math.round(100*ex/nx)+'%"></i></div></div></div>'+
- '<div class="cb'+(compIdx()===i?' on':'')+'" id="pcb">'+(compIdx()===i?'LLETRAMON ACOMPANYANT \u2713':'FER-LO ACOMPANYANT')+'</div><div class="ds">'+m.d+'</div>';
+ '<div class="ds">'+m.d+'</div>';
  const b=$('#pcb');if(b)b.addEventListener('click',e=>{e.stopPropagation();compSet(i);});
 }
 function partyOpen(){if(W.map||W.party||W.bag||W.pick||busy||WD.open||W.p.moving||W.door)return;W.party=true;W.lock=1;W.held=[];pPos=0;pSumOn=false;$('#psum').classList.add('hidden');partyRender();AU.duck=true;musVol();$('#party').classList.remove('hidden');$('#world').classList.add('dlg');sfx('open');}
@@ -7916,7 +7916,7 @@ function partyClose(){if(!W.party)return;const fm=W.fromMenu;W.fromMenu=false;if
 function partyKey(k){
  const n=teamOf().length;
  if(pSumOn){
-  if(k==='Enter'||k===' '||k==='z'||k==='Z')compSet(pPos);
+  if(k==='Enter'||k===' '||k==='z'||k==='Z')pSumClose();
   else if(k==='Escape'||k==='x'||k==='X'||k==='b'||k==='B'||k==='Backspace')pSumClose();
   else if(n>1&&(k==='ArrowDown'||k==='ArrowRight'||k==='s'||k==='d')){pPos=(pPos+1)%n;sfx('move');pSumRender(pPos);}
   else if(n>1&&(k==='ArrowUp'||k==='ArrowLeft'||k==='w'||k==='a')){pPos=(pPos+n-1)%n;sfx('move');pSumRender(pPos);}
@@ -28566,7 +28566,7 @@ function interact(){
 }
 /* ---- Dibuix ---- */
 const FOL={tx:0,ty:0,ntx:0,nty:0,dir:0,moving:false,was:false};
-const folVis=()=>!W.fl&&!W.eride&&!WM.inside&&!W.boating&&!W.board&&teamOf().length>0&&state.got.starter;
+const folVis=()=>false; /* ningú camina darrere */
 function folReset(){const P=W.p;FOL.tx=FOL.ntx=P.tx;FOL.ty=FOL.nty=P.ty;FOL.dir=P.dir;FOL.moving=false;FOL.was=folVis();}
 function folStep(){
  if(!folVis()){FOL.was=false;return;}
