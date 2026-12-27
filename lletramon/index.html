@@ -185,6 +185,7 @@ if(document.fonts){document.fonts.ready.then(fit);if(document.fonts.addEventList
 #carnet .c_fl b{font-weight:normal;font-size:3cqw}
 #carnet .c_st.codi{color:#5a4e1e;font-size:1.7cqw}
 #carnet .c_st{position:absolute;right:3cqw;bottom:2cqw;font-size:1.5cqw;color:#8a7a3a;letter-spacing:.1cqw}
+#carnet .c_cp{position:absolute;right:3.6cqw;top:10.2cqw;width:10cqw;filter:drop-shadow(0 0 1.2cqw rgba(255,190,40,.75))}#carnet .c_cp img{display:block;width:100%;image-rendering:pixelated}#carnet .c_cp i{position:absolute;width:2.4cqw;height:2.4cqw;background:linear-gradient(#fff,#fff) 50%/100% 18% no-repeat,linear-gradient(#fff,#fff) 50%/18% 100% no-repeat;filter:drop-shadow(0 0 .5cqw #ffb800);animation:cpLlu 1.8s ease-in-out infinite both}@keyframes cpLlu{0%,60%,100%{transform:scale(0)}30%{transform:scale(1) rotate(45deg)}}#carnet .c_ca{position:absolute;right:3cqw;top:0;height:8.5cqw;line-height:8.5cqw;font-size:2.1cqw;color:#ffd84a;text-shadow:.25cqw .25cqw 0 #14306a;letter-spacing:.1cqw}#carnet .c_cd.back .c_cp,#carnet .c_cd.back .c_ca{display:none}
 #carnet .c_cd{transition:transform .16s ease-in}
 #carnet .c_cd.fl1{transform:scaleX(0)}
 #carnet .c_bk{position:absolute;inset:0;background:#2a2d33;display:none}
@@ -1180,7 +1181,7 @@ const FI={Dm:'A2',G:'D3',Em:'B2',C:'G2',D:'A2',Am:'E3',F:'C3',Bm:'F#3',A:'E3',E:
 const arp8=c=>{const n=CH[c];return[n[0],n[1],n[2],n[1],n[0],n[1],n[2],n[1]].map(x=>x+':.5').join(' ');};
 const bassQ=c=>`${RT[c]}:1 ${FI[c]}:1 ${RT[c]}:1 ${FI[c]}:1`;
 const bassH=c=>`${RT[c]}:2 ${FI[c]}:2`;
-const mapTrack=()=>(typeof WM!=='undefined'&&WM&&(WM.id==='lliga'||/^lg_/.test(WM.id)))?'lliga':(typeof WM!=='undefined'&&WM&&(WM.id==='cala'||/^bal/.test(WM.id)))?'cala':(typeof WM!=='undefined'&&WM&&WM.id==='far')?'far':(typeof WM!=='undefined'&&WM&&/^neo/.test(WM.id))?(WM.id==='neo'?'neo':'neo_dins'):(typeof WM!=='undefined'&&WM&&WM.id==='tec')?'tec':(typeof WM!=='undefined'&&WM&&/^puig/.test(WM.id))?(WM.id==='puig'?'puig':'puig_dins'):(typeof WM!=='undefined'&&WM&&/^neu/.test(WM.id))?WM.id:(typeof WM!=='undefined'&&WM&&WM.id==='tonic')?'tonic':(typeof WM!=='undefined'&&WM&&/^mv_/.test(WM.id))?'tonic_dins':(typeof WM!=='undefined'&&WM&&WM.id==='tempesta')?'tempesta':(typeof WM!=='undefined'&&WM&&WM.id==='carpa')?'carpa':(typeof WM!=='undefined'&&WM&&WM.id==='firal')?'firal':(typeof WM!=='undefined'&&WM&&WM.id==='fira')?'fira':(typeof WM!=='undefined'&&WM&&(WM.id==='det'||/^d_/.test(WM.id)))?'nit':(typeof WM!=='undefined'&&WM&&WM.id==='hw')?'mist':(typeof WM!=='undefined'&&WM&&/^gym[123T]$/.test(WM.id))?'lab':(typeof WM!=='undefined'&&WM&&/^(adj|gymR)/.test(WM.id))?'vila':(typeof WM!=='undefined'&&WM===MAPS.ruta)?'route':'town';
+const mapTrack=()=>window.POBMUT?null:(typeof WM!=='undefined'&&WM&&WM.id==='out'&&WM.pob&&!WM.pobNet)?'firal':(typeof WM!=='undefined'&&WM&&(WM.id==='lliga'||/^lg_/.test(WM.id)))?'lliga':(typeof WM!=='undefined'&&WM&&(WM.id==='cala'||/^bal/.test(WM.id)))?'cala':(typeof WM!=='undefined'&&WM&&WM.id==='far')?'far':(typeof WM!=='undefined'&&WM&&/^neo/.test(WM.id))?(WM.id==='neo'?'neo':'neo_dins'):(typeof WM!=='undefined'&&WM&&WM.id==='tec')?'tec':(typeof WM!=='undefined'&&WM&&/^puig/.test(WM.id))?(WM.id==='puig'?'puig':'puig_dins'):(typeof WM!=='undefined'&&WM&&/^neu/.test(WM.id))?WM.id:(typeof WM!=='undefined'&&WM&&WM.id==='tonic')?'tonic':(typeof WM!=='undefined'&&WM&&/^mv_/.test(WM.id))?'tonic_dins':(typeof WM!=='undefined'&&WM&&WM.id==='tempesta')?'tempesta':(typeof WM!=='undefined'&&WM&&WM.id==='carpa')?'carpa':(typeof WM!=='undefined'&&WM&&WM.id==='firal')?'firal':(typeof WM!=='undefined'&&WM&&WM.id==='fira')?'fira':(typeof WM!=='undefined'&&WM&&(WM.id==='det'||/^d_/.test(WM.id)))?'nit':(typeof WM!=='undefined'&&WM&&WM.id==='hw')?'mist':(typeof WM!=='undefined'&&WM&&/^gym[123T]$/.test(WM.id))?'lab':(typeof WM!=='undefined'&&WM&&/^(adj|gymR)/.test(WM.id))?'vila':(typeof WM!=='undefined'&&WM===MAPS.ruta)?'route':'town';
 const TRACKS={
  town:{bpm:90,perc:'epic',ltype:'brass',lg:.97,pad:.017,prog:['D','A','Bm','G','D','A','G','A','Bm','G','D','A','Bm','G','A','A'],
   lead:['F#5:1.5 A5:.5 D6:2','C#6:1.5 B5:.5 A5:2','B5:1.5 A5:.5 F#5:2','G5:1 B5:1 D6:2','D6:1.5 C#6:.5 A5:1 F#5:1','E5:1 A5:1 C#6:1 E6:1','D6:1.5 B5:.5 G5:2','E6:2 C#6:1 A5:1',
@@ -15910,7 +15911,7 @@ function crSincronitza(){
   if(CR.en===i)L.push(crArtista(i,CR.lloc[0],CR.lloc[1],true));
   else if(crFet(i)&&!CR.amagats&&(i!==2||CR.baix)){const [x,y]=CR_ART[i].marca;L.push(crArtista(i,x,y,false));}
  }
- if(liderVingut()){if(!vells.has('varius'))Object.assign(varius,{tx:varius.homeX,ty:varius.homeY,dir:0,moving:false,prog:0,talking:false});L.push(varius);}
+ if(liderVingut()&&!pobFesta()){if(!vells.has('varius'))Object.assign(varius,{tx:varius.homeX,ty:varius.homeY,dir:0,moving:false,prog:0,talking:false});L.push(varius);}
  WM.npcs.length=0;WM.npcs.push(...L);
 }
 /* cada passa del joc dins la carpa */
@@ -19477,7 +19478,7 @@ function casBaroNpc(){return{id:'baro',name:'BARÓ ÀTON',art:'EL ',pal:'mv_baro
  tx:11,ty:5,dir:0,dir0:0,back:1,wander:0,fx:MVFX.baro,idle:mvIdle('baro'),
  team:[{id:'pispet',lv:28},{id:'ombreta',lv:29},{id:'elmet',lv:30}],lm:{id:'elmet',lv:30},
  get qs(){return casQs();},
- lines(){return this.failed?CAS_RETRY.slice():casPre();},
+ lines(){return (state.got||{}).pt_fi&&state.got.t_baro?['Bon dia! Ja no rob accents: ara els {r}col·leccion{/r}. Tots ben posats, eh?']:this.failed?CAS_RETRY.slice():casPre();},
  pre:casPre,
  win:()=>['No... no pot ser! Els meus lletramon!','El sac! Els {r}accents{/r} s\'escapen del sac!'],
  onWin(){if(!state.medals)state.medals=[];state.medals[3]=1;},
@@ -19498,9 +19499,9 @@ function casDoors(){
 }
 function casSync(){
  if(!WM||WM.id!=='mv_tron')return;
- const i=WM.npcs.findIndex(n=>n.id==='baro'),fora=!!(state.got||{}).t_baro&&!CAS.vol&&!CAS.puf;
+ const i=WM.npcs.findIndex(n=>n.id==='baro'),fora=!!(state.got||{}).t_baro&&!CAS.vol&&!CAS.puf&&!(state.got||{}).pt_fi;
  if(fora&&i>=0)WM.npcs.splice(i,1);
- else if(!fora&&!(state.got||{}).t_baro&&i<0){const b=casBaroNpc();fixNpcs([b]);WM.npcs.push(b);}
+ else if(!fora&&(!(state.got||{}).t_baro||(state.got||{}).pt_fi)&&i<0){const b=casBaroNpc();fixNpcs([b]);WM.npcs.push(b);}
 }
 function casAuto(){
  const g=state.got;if(!g||!WM)return false;
@@ -22680,7 +22681,7 @@ function pgReinaNpc(){return{id:'reina',name:'REINA NEUTRA',art:'LA ',pal:'mv_re
  tx:8,ty:7,dir:0,dir0:0,back:1,wander:0,fx:MVFX.reina,idle:mvIdle('reina'),
  team:[{id:'globet',lv:33},{id:'neutret',lv:34},{id:'mussolet',lv:34},{id:'torreta',lv:35}],lm:{id:'torreta',lv:35},
  get qs(){return pgQs();},
- lines(){return this.failed?PG_RETRY.slice():pgPre();},
+ lines(){return (state.got||{}).pt_fi&&state.got.t_reina?['Benvinguda sigui la teva visita! El palau encara fa olor d\'ensaïmada de la festa.']:this.failed?PG_RETRY.slice():pgPre();},
  pre:pgPre,
  win:()=>['Fantàstic... Ni la meva torre no t\'ha pogut confondre.','La neu del palau brilla: fa molt de temps que no veia escriure tan bé!'],
  onWin(){if(!state.medals)state.medals=[];state.medals[4]=1;},
@@ -22701,7 +22702,7 @@ function pgDoors(){
 }
 function pgSync(){
  if(!WM||WM.id!=='puig_tron')return;
- const g=state.got||{},i=WM.npcs.findIndex(n=>n.id==='reina'),dempeus=!g.t_reina&&!!g.pg_tron_vist;
+ const g=state.got||{},i=WM.npcs.findIndex(n=>n.id==='reina'),dempeus=(!g.t_reina&&!!g.pg_tron_vist)||!!(g.pt_fi&&g.t_reina);
  if(dempeus&&i<0){const b=pgReinaNpc();fixNpcs([b]);WM.npcs.push(b);}
  else if(!dempeus&&i>=0&&!PGP.escena&&!PGP.festa&&!W.bt)WM.npcs.splice(i,1);
 }
@@ -22749,7 +22750,7 @@ function pgFinal(n){
 }
 /* parlar amb la reina asseguda al tron */
 function pgUsa(fx,fy){
- if(WM.id!=='puig_tron'||!(state.got||{}).t_reina||fx<5||fx>11||fy<3||fy>6)return false;
+ if(WM.id!=='puig_tron'||!(state.got||{}).t_reina||state.got.campio||fx<5||fx>11||fy<3||fy>6)return false;
  sfx('ok');pgSona('reina');
  wOpen('REINA NEUTRA',['El meu palau sempre tendrà les portes obertes per a tu.','I recorda: si dubtes entre la {r}a{/r} i la {r}e{/r}, cerca el {r}primitiu{/r}!'],()=>{});
  return true;
@@ -22807,7 +22808,7 @@ function pgSales(){
   pgTorxa(a,20,24);pgTorxa(a,252,24);
   g.drawImage(pgEstrada(96),88,86);
   const o=obj(5,3,6,4,pgTron(true,0),null,{ox:20,oy:-44});
-  Object.defineProperty(o,'spr',{enumerable:true,configurable:true,get(){const t=W.tick,seu=!(WM&&WM.id==='puig_tron'&&WM.npcs.some(n=>n.id==='reina'));
+  Object.defineProperty(o,'spr',{enumerable:true,configurable:true,get(){const t=W.tick,seu=!(WM&&WM.id==='puig_tron'&&WM.npcs.some(n=>n.id==='reina'))&&!pobFesta();
     return pgTron(seu,!seu?0:t%190<8?1:t%270<70?2+((t>>3)&1):0);}});
   pgAranya(a,48,70);pgAranya(a,224,70);
   for(const [x,y] of[[1,6],[14,6],[1,9],[14,9]])obj(x,y,1,1,pgColumna(52),['Una columna de gel amb un capitell que brilla.'],{ox:-2,oy:-36});
@@ -25562,7 +25563,7 @@ function ntNarrNpc(){return{id:'narr',name:'GRAN NARRADOR',art:'EL ',pal:'ne_neo
 const NTC={escena:0,puf:null,festa:null};
 function ntSync(){
  if(!WM||WM.id!=='neo_cim')return;
- const g=state.got||{},i=WM.npcs.findIndex(n=>n.id==='narr'),hi=!!(g.t_narr||g.nt_cim_vist);
+ const g=state.got||{},i=WM.npcs.findIndex(n=>n.id==='narr'),hi=!!(g.t_narr||g.nt_cim_vist)&&!pobFesta();
  if(hi&&i<0){const b=ntNarrNpc();fixNpcs([b]);WM.npcs.push(b);}
  else if(!hi&&i>=0&&!NTC.escena&&!W.bt)WM.npcs.splice(i,1);
 }
@@ -26788,7 +26789,8 @@ function rcdTerra(){
 }
 /* els objectius */
 function rcdObj(g){
- if(g.campio)return 'Torna a Poble Tinta: segur que hi ha qualque cosa preparada!';
+ if(g.pt_festa)return pobObj(g);
+ if(g.campio)return 'Torna a peu a Poble Tinta: segur que hi ha qualque cosa preparada!';
  if(g.jau_vist&&!g.lg_c6)return 'Torna a vèncer els sis campions de la Lliga per arribar al Prof. Jaume.';
  if(g.jau_vist)return 'Venç el Prof. Jaume, el Campió de la Lliga, a la setena planta.';
  if(g.lg_c6)return 'Puja a la Sala del Campió, a la setena planta.';
@@ -27808,9 +27810,10 @@ function rvnNpc(){return{id:'nora',name:'NORA',art:'NA ',pal:'guide',photo:'nora
  lloc:RVN_LLOC,entre:rvnEntre,
  get qs(){return rvnQs();},
  lines(){const g=state.got;
+  if(g.pt_fi&&g.t_nora)return ['Hola, '+(state.char===1?'campiona':'campió')+'! La balena encara canta la cançó de la teva festa.','I ta mare m\'ha passat la recepta de les ensaïmades. {r}Prepara\'t, compota!{/r}'];
   if(g.t_nora)return ['Ja has mostrat el diploma a en {r}Jaume{/r}? És a l\'institut de {r}Poble Tinta{/r}.','Sense el seu vist i plau no podràs anar a la {r}Lliga{/r}.'];
   return this.failed?['Cap problema: la balena té bona memòria i molta paciència.','Vint-i-quatre preguntes i, com a màxim, {r}cinc{/r} errades. Anem-hi!']:['Quan vulguis, començam.'];},
- after(){if(state.got.t_nora&&!RVN.festa){this.trainer=0;wAsk('Vols tornar a veure el diploma?',yes=>{if(yes)rvDiploma(()=>{W.intro=false;});},this.name);}},
+ after(){if(state.got.t_nora&&!RVN.festa){this.trainer=0;const dipl=()=>wAsk('Vols tornar a veure el diploma?',yes=>{if(yes)rvDiploma(()=>{W.intro=false;});},this.name);if(state.got.pt_fi)wAsk('Vols repetir el combat per practicar?',y=>{if(y){W.intro=true;this.talking=true;quizRun(this,true);}else setTimeout(dipl,60);},this.name);else dipl();}},
  win:()=>['...Ho has aconseguit. Sis records de sis!','El professor Jaume tenia raó. I mira que li costa, eh?'],
  onWin(){if(!state.medals)state.medals=[];state.medals[6]=1;state.got.nora_pend=1;},
  festa(){rvFinal(this);}};}
@@ -27819,7 +27822,7 @@ function rvnNpc(){return{id:'nora',name:'NORA',art:'NA ',pal:'guide',photo:'nora
 function rvnSync(){
  if(!WM||WM.id!=='bal_cambra')return;const g=state.got||{};
  const i=WM.npcs.findIndex(n=>n.id==='nora');
- if(g.nora_vist&&i<0){const n=rvnNpc();if(g.t_nora)n.trainer=0;fixNpcs([n]);WM.npcs.push(n);}
+ if(g.nora_vist&&i<0&&!pobFesta()){const n=rvnNpc();if(g.t_nora)n.trainer=0;fixNpcs([n]);WM.npcs.push(n);}
  else if(!g.nora_vist&&i>=0&&!RVN.gira&&!W.bt){WM.npcs.splice(i,1);}
  const c=WM.O.find(q=>q.x===6&&q.y===7);if(c){if(!c.esq)c.esq=c.spr;const vist=!!(g.nora_vist)||RVN.gira>0;if(!RVN.gira||W.tick-RVN.gira>20)c.spr=vist?rvCadiraCara():c.esq;}
  if(g.nora_vist&&!WM.rvnDit){WM.rvnDit=1;for(let x=6;x<9;x++)for(let y=7;y<9;y++)WM.signs[x+','+y]=['La cadira de la capitana. Encara està calenta.'];}
@@ -27828,6 +27831,7 @@ let RVN_CC=null;
 const rvCadiraCara=()=>RVN_CC||(RVN_CC=faSpr(40,48,q=>{faE(q,20,44,18,4,'rgba(20,8,0,.45)');disc(q,20,10,14,9,'#6a1a2a');R(q,6,8,28,30,'#6a1a2a');R(q,9,9,22,24,'#8a2a3a');for(let y=12;y<30;y+=7)for(let x=12;x<30;x+=7)R(q,x,y,2,2,'#e8c56a');disc(q,20,4,4,4,'#ffe08a');R(q,4,30,32,9,'#c8483c');R(q,4,30,32,2,'#e8786a');for(const x of[2,33]){R(q,x,24,5,18,'#c8982e');disc(q,x+2.5,23,3,3,'#ffe08a');}R(q,6,39,28,3,'#6a1a2a');}));
 function rvnAuto(){
  rvConvidats();
+ if(pobAuto())return true;
  if(rvCasaAuto())return true;
  if(rvNotaAuto())return true;
  const g=state.got;if(!g||!WM||(WM.id!=='bal_cambra'&&!(g.nora_pend&&WM.id==='cala')))return false;rvnSync();
@@ -28353,7 +28357,7 @@ function lliVida(M,obj,llums){
   const dreta=x<22,vx=dreta?x+3:x-1;
   posa(id,qui,vx,y+1,0,frases,{fx:crida(crit.replace(/Í/g,'I'),'#ffe27a',x*37)});
   llums.push([x*16+24,y*16,34,'255,220,140']);}
- posa('xeremier','EN BIEL XEREMIER',18,17,0,[()=>{[7,7,9,11,12,11,9,7,4,7].forEach((v,i)=>ntNota(v,i*170));return 'Ses xeremies sonen per rebre es campions!';},'Quan qualcú guanya sa Lliga, toc fins que no me queda alè.'],
+ posa('xeremier','EN BIEL XEREMIER',17,19,0,[()=>{[7,7,9,11,12,11,9,7,4,7].forEach((v,i)=>ntNota(v,i*170));return 'Ses xeremies sonen per rebre es campions!';},'Quan qualcú guanya sa Lliga, toc fins que no me queda alè.'],
   {fx:(c,X,Y,n,t)=>{if(!n.talking)mvNotes(c,X-2,Y-6,t,['#ffe27a','#8ae8ff','#ff9ab8'],14);}});
  posa('ninbandera','NIN DE SA BANDERA',17,28,3,['Jo de gran vull ser campió de sa Lliga Lletramon!','M\'he après tots ets accents. Bé... quasi tots.'],{wander:2,back:0,fx:crida('VISCA!','#8ae8ff',130)});
  posa('ninafan','NINA ADMIRADORA',27,28,2,['Tu ets qui té ses set medalles? Uaaala!','Quan entris al gratacel, jo cridaré des d\'aquí.'],{wander:2,back:0,fx:(c,X,Y,n,t)=>{if(t%70<12)tpEspurna(c,X+18,Y+6,'#ffffff');if(!n.talking&&t%420<70)neCrit(c,X,Y-6,'AUTOGRAF!','#ff9ab8');}});
@@ -28413,9 +28417,10 @@ function buildLliga(){
  for(const x of[21,22]){T[17][x]='.';delete signs[x+',17'];}
  const pal='ne_rc_siurell';
  const s={id:'ill_siurell',name:'SIURELL',pal,tx:24,ty:45,dir:2,dir0:2,wander:false,back:false,idle:0,
-  lines:()=>[()=>{[24,28,31,28,31].forEach((v,i)=>ntNota(v,i*110));return 'Fiuuu! Ja hi som: l\'illa de la {r}Lliga Lletramon{/r}.';}],
+  lines:()=>(state.got||{}).campio&&!(state.got||{}).pt_festa?['Fiuuuuu! Honor per a bord: '+(state.char===1?'la nova campiona':'el nou campió')+' de la Lliga!','L\'helicòpter avui no vola, però el meu vaixell sí. Des de Cala Record hauràs de continuar {r}a peu{/r}.']:[()=>{[24,28,31,28,31].forEach((v,i)=>ntNota(v,i*110));return 'Fiuuu! Ja hi som: l\'illa de la {r}Lliga Lletramon{/r}.';}],
   after:()=>{wAsk('Vols que te torni a Cala Record?',yes=>{if(!yes){wOpen('SIURELL',['Idò passeja tranquil. Jo no me moc d\'aquí.'],()=>{});return;}
-   W.intro=true;W.held=[];sfx('open');go(()=>{loadMap('cala',56,24,1);W.intro=false;});},'SIURELL');}};
+   W.intro=true;W.held=[];
+    setTimeout(()=>wOpen('SIURELL',[()=>{[24,28,31,28,31].forEach((v,i)=>ntNota(v,i*110));return 'Idò puja puja, que tornam a {r}Cala Record{/r}! Fiuuuuuu!';}],()=>{W.intro=true;rcdTornada(()=>go(()=>{loadMap('cala',56,24,1);W.intro=false;}));}),250);},'SIURELL');}};
  M.npcs.push(s);fixNpcs([s]);
  lliVida(M,obj,llums);
  /* —— tot allò que es mou —— */
@@ -28810,6 +28815,344 @@ function lgSalaViu(M,cx,py){
  });
 }
 /* ===================== L'ENTRADA DEL CAMPIÓ: el Prof. Jaume a la Sala del Campió ===================== */
+/* ===================== LA TRAVESSIA DE TORNADA: DE LA LLIGA A CALA RECORD ===================== */
+function rcdTornada(done){
+ W.intro=true;W.held=[];
+ const CW=320,CH=220,g0=state.got||{},camp=!!g0.campio,llarg=camp&&!g0.pt_festa;
+ if(!document.querySelector('#salpCss')){const st=document.createElement('style');st.id='salpCss';
+  st.textContent='#salpada{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0a0e24;touch-action:none}'
+  +'#salpada canvas{width:min(100%,150vh);height:auto;image-rendering:pixelated}'
+  +'#salpada button{font:bold 14px/1 monospace;padding:12px 22px;background:#2a5a9a;color:#fff;border:3px solid #8ab4e8;border-radius:6px;visibility:hidden}#salpada.fi button{visibility:visible}';
+  document.head.appendChild(st);}
+ const box=document.createElement('div');box.id='salpada';box.setAttribute('role','dialog');box.setAttribute('aria-label','El vaixell torna a Cala Record');
+ box.innerHTML='<canvas width="'+CW+'" height="'+CH+'"></canvas><button type="button">CONTINUAR</button>';document.body.appendChild(box);
+ const c=box.querySelector('canvas').getContext('2d');c.imageSmoothingEnabled=false;
+ const amb=rcdVaixellLliga()[0],sense=rcdVaixellLliga(true)[0];
+ const jo=sheet(state.char===1?'girl':'boy'),siu=sheet('ne_rc_siurell');
+ /* els sis campions vencuts surten al moll a dir adeu */
+ const gent=(camp?['lgc_pastisser','lgc_excursionista','lgc_skater','lgc_mecanica','lgc_emmascarat','lgc_exploradora','lg_reportera','lg_conserge']:['ninafan','lg_reportera','lg_conserge']).map(k=>sheet('ne_rc_'+k));
+ const gent1=(s,d,f,x,peu)=>{const im=s[d][f];c.drawImage(im,Math.round(x-1-(im.ox||0)),Math.round(peu-21-(im.oy||0)));};
+ const sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);};
+ const botzina=()=>{for(const d of[0,.9])mvSo([['sawtooth',98,d,.7,.05],['sawtooth',147,d,.7,.04],['sine',98,d,.8,.08]]);};
+ const copa=(x,y)=>{R(c,x-5,y-1,11,2,'#8a5a10');R(c,x-4,y,9,5,'#ffc83a');R(c,x-3,y+5,7,2,'#e8a820');R(c,x-6,y+1,2,3,'#ffd84a');R(c,x+5,y+1,2,3,'#ffd84a');R(c,x-1,y+7,3,3,'#c88a18');R(c,x-3,y+10,7,2,'#7a4826');R(c,x-3,y,1,4,'#fff2a8');};
+ let t0=performance.now(),hor=false,sal=false,fet=false;const X0=24,Y0=8,notes=[];
+ const pas=()=>{
+  if(fet)return;requestAnimationFrame(pas);
+  const s=(performance.now()-t0)/1000,T=Math.round(s*60);
+  if(s>4.6&&!hor){hor=true;botzina();if(camp)jauAplaudeix(3.5);}
+  if(s>8.3&&!sal){sal=true;mvSo([['sine',150,0,.9,.1,420],['sine',300,.5,.9,.07,170],['triangle',90,1.35,.4,.08,40]]);}
+  const u=sm((s-5.6)/5.4),cam=u*380,sx=X0+u*26,arr=sm((s-9.6)/3);
+  /* el cel del vespre */
+  const gr=c.createLinearGradient(0,0,0,122);gr.addColorStop(0,'#1a1a52');gr.addColorStop(.55,'#7a3a7e');gr.addColorStop(1,'#ff9a5a');c.fillStyle=gr;c.fillRect(0,0,CW,122);
+  for(let i=0;i<46;i++){const a=.35+.65*Math.abs(Math.sin(T/40+i*1.7));R(c,(i*67+23)%CW,(i*29)%62,1,1,'rgba(255,250,220,'+a.toFixed(2)+')');}
+  disc(c,206,114,30,30,'rgba(255,200,110,.25)');disc(c,206,114,19,19,'#ffd070');
+  for(let i=0;i<5;i++){const x=((i*83+40-T*.1-cam*.1)%400+400)%400-40,y=26+i*13%50;for(const [a,b,w] of[[0,0,16],[12,-3,11],[-11,1,10]])disc(c,x+a,y+b,w,w*.36,'rgba(255,170,150,.5)');}
+  if(s>6.4&&s<7.2){const k=(s-6.4)/.8;for(let i=0;i<9;i++)R(c,Math.round(250-k*110-i*-4),Math.round(12+k*34-i*1.2),2,1,'rgba(255,255,230,'+(1-i/9).toFixed(2)+')');}
+  /* l'illa de la Lliga, que queda enrere */
+  const kx=Math.round(6-cam*.42-arr*50);
+  if(kx>-230){c.fillStyle='#2c3a5e';c.beginPath();c.moveTo(kx-20,122);for(let x=-20;x<=200;x+=8)c.lineTo(kx+x,122-20*Math.sin((x+20)/220*Math.PI)-3*Math.sin(x/9));c.lineTo(kx+200,122);c.fill();
+   R(c,kx+138,22,30,86,'#1c2450');R(c,kx+138,22,3,86,'#4a5aa0');R(c,kx+145,10,16,14,'#1c2450');R(c,kx+152,2,2,9,'#c8d0f0');disc(c,kx+153,2,T%50<25?3:2,T%50<25?3:2,'#ffd84a');
+   for(let y=27;y<104;y+=6)for(let x=143;x<164;x+=5)R(c,kx+x,y,3,3,((x*7+y*3+(T>>5))%5)?'#ffe08a':'#4a5aa0');
+   for(const [x,w] of[[30,0],[60,1],[96,2],[116,3],[178,4]]){R(c,kx+x,94,8,14,'#4a5278');disc(c,kx+x+4,91,4,5,'#5e6890');R(c,kx+x+2,88,1,1,RCD_REC[w][1]);R(c,kx+x+5,88,1,1,RCD_REC[w][1]);}}
+  /* la costa de Cala Record, que s'acosta */
+  const qx=Math.round(CW+10-arr*190);
+  if(arr>0){c.fillStyle='#3a5a5e';c.beginPath();c.moveTo(qx,122);for(let x=0;x<=230;x+=10)c.lineTo(qx+x,122-30*Math.sin(Math.min(1,x/150)*Math.PI/2)-5*Math.sin(x/19));c.lineTo(qx+230,122);c.fill();
+   for(const [x,y] of[[62,98],[84,92],[108,96],[134,90],[158,97]]){R(c,qx+x,y,14,12,'#e8d8c8');R(c,qx+x-1,y-4,16,5,'#a8483c');R(c,qx+x+3,y+4,3,4,'#ffe08a');R(c,qx+x+9,y+4,3,4,'#ffe08a');}
+   R(c,qx+30,64,9,58,'#f4f0e4');R(c,qx+30,78,9,8,'#d8383c');R(c,qx+30,96,9,8,'#d8383c');R(c,qx+28,58,13,7,'#2a3a5a');disc(c,qx+34,61,4,3,'#fff6b0');
+   const a=Math.PI+Math.sin(T/50)*.35;c.fillStyle='rgba(255,246,176,.2)';c.beginPath();c.moveTo(qx+34,61);c.lineTo(qx+34+Math.cos(a-.09)*420,61+Math.sin(a-.09)*420);c.lineTo(qx+34+Math.cos(a+.09)*420,61+Math.sin(a+.09)*420);c.fill();}
+  /* la mar */
+  const mg=c.createLinearGradient(0,120,0,CH);mg.addColorStop(0,'#b86a7a');mg.addColorStop(.18,'#4a5a9a');mg.addColorStop(1,'#141f52');c.fillStyle=mg;c.fillRect(0,120,CW,CH-120);
+  for(let i=0;i<26;i++){const y=122+i*3,w=16-i*.35+Math.sin(T/12+i)*5;R(c,Math.round(206-w/2+Math.sin(T/16+i*2)*3),y,Math.max(2,Math.round(w)),1,'rgba(255,208,120,'+(.75-i*.022).toFixed(2)+')');}
+  for(let i=0;i<90;i++){const y=123+i*37%96,v=.3+(y-120)/100,x=((i*71-T*v*.5-cam*v)%360+360)%360-20;R(c,Math.round(x),y,4+(y-120)/10,1,'rgba(230,220,255,'+(.18+.25*Math.abs(Math.sin(T/30+i))).toFixed(2)+')');}
+  /* una balena ben viva salta a saludar */
+  if(s>8.2&&s<10.5){const k=(s-8.2)/2.3,x=222+k*54,y=140-Math.sin(k*Math.PI)*42,r=(k-.5)*1.5;
+   c.save();c.beginPath();c.rect(0,0,CW,138);c.clip();c.translate(Math.round(x),Math.round(y));c.rotate(r);
+   disc(c,0,0,20,9,'#16244a');disc(c,0,-1,19,8,'#3a62a8');disc(c,3,4,14,4,'#d8e6f8');rcdP(c,[[-16,-2],[-30,-10],[-25,-1],[-31,6],[-16,3]],'#3a62a8');rcdP(c,[[0,4],[-7,13],[7,6]],'#2c4c88');R(c,11,-2,2,2,'#ffffff');R(c,12,-2,1,2,'#0a1230');c.restore();
+   for(const [q,px] of[[k,222],[k-.86,276]])if(q>=0&&q<.3)for(let i=0;i<16;i++){const a=.5+i/15*2.1,v=34+i%4*9,z=q*2.3;R(c,Math.round(px+Math.cos(a)*v*z),Math.round(138-Math.sin(a)*v*z*1.5+60*z*z),2,2,'rgba(240,250,255,'+(1-q/.3).toFixed(2)+')');}}
+  for(let i=0;i<3;i++){const x=((i*117+T*.35)%360)-20,y=34+i*13+Math.sin(T/20+i)*4,a=(T+i*9)%24<12?-2:1;R(c,Math.round(x),Math.round(y),3,1,'#ffffff');R(c,Math.round(x-3),Math.round(y+a),3,1,'#ffffff');R(c,Math.round(x+3),Math.round(y+a),3,1,'#ffffff');}
+  /* el vaixell */
+  const sy=Y0+Math.round(Math.sin(T/26)*(u>0?1.6:.4));
+  /* mar endins, la vista s'allunya i se veu tot: l'illa, el sol, la balena i la costa */
+  const zo=sm((s-7.2)/2),z=1-.5*zo;c.save();if(zo>0){c.imageSmoothingEnabled=true;c.translate(Math.round(zo*(22+arr*14)),Math.round(zo*66));c.scale(z,z);}
+  c.drawImage(s<4.6?amb:sense,Math.round(sx),sy);llgViu(c,Math.round(sx),sy,T*(u>0?2:1));
+  if(u>0)for(let i=0;i<34;i++){const k=((T*1.6+i*7)%60)/60;disc(c,sx+26-k*90*Math.min(1,u*3)+Math.sin(i)*5,sy+172+i%3*3+k*8,2+k*5,1+k*2,'rgba(255,240,250,'+(.6*(1-k)).toFixed(2)+')');}
+  /* a coberta: qui guanya, alça la copa */
+  if(s>=4.4){c.save();c.beginPath();c.rect(-20,0,CW+60,sy+106);c.clip();
+   for(const [sh,x,d] of[[siu,58,0],[jo,78,1]]){const bot=Math.round(Math.abs(Math.sin(T/11+d*2))*2);gent1(sh,0,0,sx+x,sy+113-bot);if(!(d&&camp))R(c,Math.round(sx+x+14),sy+95-bot+((T/8|0)+d)%2*2,3,3,'#f8c8a0');
+    else{const X=Math.round(sx+x+8),Y=sy+72-bot;copa(X,Y);for(let i=0;i<8;i++){const a=i*.785+T/50;R(c,Math.round(X+Math.cos(a)*(11+i%2*3)),Math.round(Y+5+Math.sin(a)*(9+i%2*3)),1,1,'rgba(255,240,160,'+(.5+.5*Math.sin(T/7+i)).toFixed(2)+')');}}}
+   c.restore();}
+  c.restore();c.imageSmoothingEnabled=false;
+  /* el moll de l'illa i els que diuen adeu */
+  const mx=-cam;
+  if(mx>-CW){R(c,Math.round(mx),184,CW,3,'#d8a8a0');R(c,Math.round(mx),187,CW,13,'#8a6068');for(let x=0;x<CW;x+=9)R(c,Math.round(mx+x),187,1,13,'#5a3a4a');for(let x=8;x<CW;x+=42)R(c,Math.round(mx+x),200,5,14,'#3a2434');
+   const surt=sm((s-4.6)/1.2);
+   if(surt>0)gent.forEach((sh,i)=>{const x=104+i*25+mx+(1-surt)*(CW-90),bot=Math.round(Math.abs(Math.sin(T/9+i*1.7))*3);gent1(sh,1,0,x,200-bot);R(c,Math.round(x+13),Math.round(180-bot+Math.sin(T/6+i)*2),5,4,['#ffffff','#ffd23a','#e8506a','#4ac0d0'][i%4]);});}
+  /* pugen a bord */
+  if(s<4.4)for(const [sh,r,d] of[[siu,0,0],[jo,.45,1]]){const q=s-r;let x,peu;
+    if(q<2.4){const k=Math.max(0,q)/2.4;x=-20+(X0+32)*k;peu=196-(k>.92?(k-.92)*100:0);}
+    else{const k=Math.min(1,(q-2.4)/1.5);if(k>=1)continue;x=X0+12+24*k;peu=188-72*k;}
+    gent1(sh,3,[0,1,0,2][(T/8|0)%4],x,peu);if(d&&camp)copa(Math.round(x+9),Math.round(peu-38));}
+  if(camp&&s>4.6)for(let i=0;i<54;i++){const k=(s-4.6)*.24+(i*.137)%1;R(c,Math.round((i*53)%CW+Math.sin(T/14+i)*5),Math.round((k%1.2)*200-20),2,(T/7+i|0)%2?3:1,['#ffd84a','#fff2a8','#e8a820'][i%3]);}
+  /* el títol */
+  const f=sm((s-12.6)/.9);
+  if(f>0){c.fillStyle='rgba(10,14,36,'+(.74*f).toFixed(2)+')';c.fillRect(0,0,CW,CH);c.globalAlpha=f;c.textAlign='center';c.textBaseline='middle';
+   const lletra=(s,y,m,col)=>{c.font=m+'px "Press Start 2P",monospace';c.fillStyle='#6a3a10';c.fillText(s,CW/2+2,y+2);c.fillStyle=col;c.fillText(s,CW/2,y);};
+   lletra('CALA RECORD',78,18,'#ffd84a');lletra(llarg?'El camí cap a casa...':'De tornada al port...',110,8,'#ffffff');lletra('TERRA A LA VISTA!',138,10,'#8ae0ff');
+   for(let i=0;i<10;i++){const k=((T+i*31)%90)/40;if(k<1)mvEstrelleta(c,40+(i*89)%240,40+(i*53)%140,'#ffffff',1-k);}
+   c.globalAlpha=1;}
+  /* si ja has fet la travessia abans, la pots passar aviat */
+  if(s>(llarg?13.4:2.5))box.classList.add('fi');
+ };
+ pas();
+ [19,16,12,11,12,16,14,12,7,9,11,12].forEach((n,i)=>notes.push(setTimeout(()=>ntNota(n,0),5600+i*400)));
+ const acaba=()=>{if(fet||!box.classList.contains('fi'))return;fet=true;notes.forEach(clearTimeout);removeEventListener('keydown',tecla,true);box.remove();sfx('ok');W.held=[];done();};
+ const tecla=e=>{e.preventDefault();e.stopPropagation();if(!e.repeat&&['Enter',' ','z','Z'].includes(e.key))acaba();};
+ addEventListener('keydown',tecla,true);
+ for(const ev of['click','pointerdown','touchstart'])box.addEventListener(ev,e=>{e.stopPropagation();if(ev==='click'&&e.target.tagName==='BUTTON')acaba();});
+}
+/* ===================== LA TORNADA A PEU I LA FESTA DE POBLE TINTA ===================== */
+/* de la Lliga fins a ca nostra, l'helicòpter no vola */
+const pobPeu=()=>{const g=state.got||{};return !!(g.campio&&!g.pt_festa);};
+const POB={on:false,t0:0,boom:0};
+const POB_COL=['#ff5a6a','#ffd23a','#3ac8d8','#6ad07a','#d07aff','#ff9a3a'];
+const pobTr=(o,a)=>state.char===1?a:o;
+/* els líders i na Nora són a la festa: als seus gimnasos no hi queda ningú */
+const POB_FORA=new Set(['gymL','comte','varius','baro','reina','narr','nora']);
+const pobFesta=()=>{const g=state.got||{};return !!(g.campio&&!g.pt_fi);};
+function pobMapa(M){
+ const g=state.got||{};if(!g.campio||!M)return;
+ if(M.id==='out'){pobDecora(M);if(g.pt_fi)pobRecull(M);return;}
+ if(g.pt_fi){ /* tothom torna al seu lloc */
+  if(M.pobT){const t=M.pobT;delete M.pobT;t.n.forEach(n=>{if(!M.npcs.some(q=>q.id===n.id))M.npcs.push(n);});if(t.O)M.O=t.O;if(t.s)Object.assign(M.signs,t.s);}
+  if(M.id==='desp')pobDespatx(M);
+  return;}
+ const treu=n=>PobTreu(M,n),fora=M.npcs.filter(treu);
+ if(fora.length){M.pobT=M.pobT||{n:[]};M.pobT.n.push(...fora);M.npcs=M.npcs.filter(n=>!treu(n));}
+ if(M.id==='casa'&&!M.pob){M.pob=1;const T=M.pobT=M.pobT||{n:[]};T.O=M.O;T.s={};
+  M.O=M.O.filter(o=>!(o.x===2&&o.y===2&&o.sp===30&&o.spr));
+  for(const k of['1,2','2,2','6,4','7,4'])T.s[k]=M.signs[k];
+  for(const k of['1,2','2,2'])if(M.signs[k])M.signs[k]=M.signs[k].filter(s=>typeof s!=='string'||!/Roc/.test(s)).concat('El lloc d\'en {r}Roc{/r} encara és calent. Deu ser a la festa!');
+  M.signs['6,4']=M.signs['7,4']=['Una nota de la mare: «Som a fora, a la festa! Hi ha ensaïmades per a tothom.»'];}
+}
+const PobTreu=(M,n)=>POB_FORA.has(n.id)||(M.id==='casa'&&n.id==='mare');
+/* l'endemà: els convidats han partit, però la copa, els globus i la pancarta hi queden */
+function pobRecull(M){
+ if(M.pobNet)return;M.pobNet=1;
+ M.npcs=M.npcs.filter(n=>!/^pt_/.test(n.id));M.npcs.forEach(n=>{if(n.lvell){n.lines=n.lvell;n.py=n.ty;}});
+ for(const o of M.O.filter(o=>o.convit))for(let j=0;j<o.h;j++)for(let i=0;i<o.w;i++){M.T[o.y+j][o.x+i]='.';delete M.signs[(o.x+i)+','+(o.y+j)];}
+ M.O=M.O.filter(o=>!o.convit);
+}
+/* en Jaume, sense la feina de campió, torna al despatx */
+function pobDespatx(M){
+ if(M.npcs.some(n=>n.id==='jaufi'))return;
+ const n={id:'jaufi',name:'PROF. JAUME',pal:'jaume',tx:6,ty:3,dir:0,dir0:0,back:1,wander:0,
+  lines:()=>['Bon dia, '+pobTr('campió','campiona')+'! M\'has trobat dibuixant cartes per al {r}Lletramon CG{/r}. No miris!','En {r}Roc 2.0{/r} ja té la bateria plena i no atura de demanar per tu.'],
+  after(){wAsk('Vols repetir el combat final per practicar?',y=>{if(y)jauCombat(true);else W.cool=15;},'PROF. JAUME');}};
+ fixNpcs([n]);M.npcs.push(n);
+}
+/* —— els dibuixos —— */
+/* en Roc, dret i content: cua, orelles i llengua en moviment */
+const pobRoc=()=>Array.from({length:6},(_,k)=>faSpr(36,30,g=>{
+ const c='#e3b062',cl='#f6d99a',f='#b47c34',n='#2a1c18',o='#6a4218',b=[0,-1,-2,-1,0,0][k],E=(x,y,a,d,q)=>faE(g,x,y+b,a,d,q),w=[-3,1,4,1,-3,-5][k];
+ faE(g,18,28,13,2,'rgba(0,0,0,.28)');
+ lnR(g,28,15+b,33,8+b+w*.6,5,o);lnR(g,28,15+b,33,8+b+w*.6,3,c);
+ for(const [x,q] of[[13,f],[27,f],[10,c],[24,c]]){R(g,x-1,19+b,5,9-b,o);R(g,x,19+b,3,8-b,q);R(g,x-1,26,4,2,cl);}
+ E(19,17,11,6.6,o);E(19,17,10,5.6,c);E(17,20,7,2,cl);
+ E(9,10,8,7.4,o);E(9,10,7,6.4,c);E(5,13,4.6,3.4,o);E(5,13,3.8,2.6,cl);R(g,1,10+b,3,2,n);
+ E(14,11,3.4,5.8,o);E(14,11,2.5,4.9,f);
+ R(g,6,7+b,2,k===4?1:3,n);if(k!==4)R(g,6,7+b,1,1,'#ffffff');
+ R(g,3,15+b,4,1,n);R(g,4,16+b,2,k%2?4:3,'#f0708a');
+ R(g,11,16+b,7,2,'#9a5ad8');R(g,13,18+b,2,2,'#ffd23e');
+ /* capellet de festa */
+ rcdP(g,[[7,5+b],[14,5+b],[11,-3+b]],'#e5484d');R(g,8,2+b,5,1,'#ffd23a');disc(g,11,-2+b,1,1,'#ffffff');
+})[0]);
+/* la taula: ensaïmades, pastís amb copa, refrescs i coques */
+const pobTaula=()=>[0,1].map(k=>faSpr(64,44,g=>{
+ faE(g,32,41,31,3,'rgba(0,0,0,.28)');for(const x of[4,57])R(g,x,28,3,13,'#7a5230');
+ R(g,1,19,62,15,'#4a2a3a');R(g,2,20,60,5,'#ffffff');R(g,2,25,60,8,'#f0f4ff');for(let x=2;x<62;x+=8){R(g,x,25,4,8,'#ff8aa0');rcdP(g,[[x,33],[x+8,33],[x+4,38]],POB_COL[(x/8|0)%6]);}
+ /* pastís de tres pisos */
+ for(const [y,w,c] of[[15,22,'#fff4e0'],[9,16,'#ffd0dc'],[3,10,'#fff4e0']]){R(g,32-w/2-1,y-1,w+2,8,'#6a3a3a');R(g,32-w/2,y,w,6,c);for(let x=32-w/2;x<32+w/2;x+=4)R(g,x,y,2,2+((x>>1)%2),'#e5484d');}
+ R(g,30,-3+1,4,4,'#c88a18');R(g,29,-3,6,2,'#ffd84a');R(g,27,-3,1,1,'#ffd84a');R(g,36,-3,1,1,'#ffd84a');for(const x of[27,36]){R(g,x,-1+3,1,4,'#ffffff');R(g,x,k?0:-1+1,1,2,'#ffb02a');}
+ /* ensaïmades */
+ for(const x of[10,53]){faE(g,x,21,8,3,'#8a92a8');faE(g,x,20,8,3,'#e4e8f4');faE(g,x,18,6,3,'#8a5218');faE(g,x,17,5.4,2.6,'#e0a04a');lnR(g,x-3,17,x+2,16,1,'#fff6e4');R(g,x-1,18,3,1,'#fff6e4');}
+ for(const [x,c] of[[19,'#ff7a3a'],[45,'#7ad05a']]){R(g,x-1,12,5,9,'#3a3050');R(g,x,13,3,7,c);R(g,x,13,1,6,'#ffffff');R(g,x+2,8,1,5,'#ffffff');}
+})[0]);
+/* la copa de la Lliga damunt una peanya */
+const pobCopa=()=>[0,1,2,3].map(k=>faSpr(30,46,g=>{
+ faE(g,15,43,13,3,'rgba(0,0,0,.28)');R(g,3,29,24,14,'#4a2a18');R(g,4,30,22,12,'#7a4826');R(g,4,30,22,2,'#a8683a');R(g,9,34,12,5,'#c88a18');R(g,10,35,10,3,'#ffe27a');
+ R(g,9,26,12,3,'#8a5a10');R(g,10,26,10,2,'#ffc83a');R(g,13,20,4,6,'#c88a18');R(g,14,20,1,6,'#fff2a8');
+ for(const s of[-1,1]){const x=15+s*10;R(g,x-1,7,2,8,'#c88a18');R(g,x-s*3-1,6,3,2,'#ffd84a');R(g,x-s*3-1,14,3,2,'#c88a18');}
+ rcdP(g,[[6,4],[24,4],[20,17],[17,21],[13,21],[10,17]],'#8a5a10');rcdP(g,[[7,5],[23,5],[19,16],[16,20],[14,20],[11,16]],'#ffc83a');R(g,7,4,16,2,'#fff2a8');R(g,10,7,2,8,'#fff2a8');
+ lnR(g,18,8,13,15,1,'#a8680a');lnR(g,18,8,15,8,1,'#a8680a');const z=[[20,6],[9,10],[17,17],[13,3]][k];R(g,z[0]-1,z[1],3,1,'#ffffff');R(g,z[0],z[1]-1,1,3,'#ffffff');
+})[0]);
+const pobRegals=()=>faSpr(34,28,g=>{faE(g,17,25,15,2.4,'rgba(0,0,0,.28)');
+ for(const [x,y,w,h,c,l] of[[2,12,14,13,'#3a8ad0','#ffd23a'],[17,9,15,16,'#e5484d','#ffffff'],[8,2,12,10,'#6ad07a','#9a3ad0']]){R(g,x-1,y-1,w+2,h+2,'#2b2230');R(g,x,y,w,h,c);R(g,x,y,w,2,'rgba(255,255,255,.35)');R(g,x+(w>>1)-1,y,3,h,l);R(g,x,y+(h>>1)-1,w,2,l);disc(g,x+(w>>1)-2,y-2,2,1,l);disc(g,x+(w>>1)+3,y-2,2,1,l);}});
+/* —— qui hi ha a la festa —— */
+const pobGent=()=>{const nom=state.name,cp=pobTr('campió','campiona');return[
+ {id:'pt_mare',name:'MARE',pal:'mom',tx:7,ty:10,l:[nom+'!! '+pobTr('El meu nin és el campió','La meva nina és la campiona')+' de la Lliga! Ja ho sap tot el carrer... i la peixatera, i el carter!','Enhorabona, '+pobTr('fill meu','filla meva')+'. He fet {r}ensaïmades{/r} per a tothom, i estic tan orgullosa que no me cap dins es pit!']},
+ {id:'pt_narr',name:'GRAN NARRADOR',pal:'ne_neo_narr',tx:10,ty:9,l:['«I així, '+nom+' va tornar al poble on tot havia començat...»','Quin {r}desenllaç{/r}! Enhorabona. Però els bons personatges sempre tenen un altre capítol.']},
+ {id:'pt_comte',name:'COMTE DESCRIPTUS',pal:'comte',tx:18,ty:9,l:['Muahaha... {r}Enhorabona{/r}! He sortit del castell de dia només per tu. Duc crema solar factor cinquanta.','Com descriuria aquest moment? Lluminós, renouer i... {r}preciós{/r}. Ho sé, som ben subjectiu!']},
+ {id:'pt_baro',name:'BARÓ ÀTON',pal:'mv_baro',tx:21,ty:9,l:[pobTr('Enhorabona! Cam-{r}PIÓ{/r}: aguda acabada en vocal... i amb l\'accent ben posat!','Enhorabona! Cam-pi-{r}O{/r}-na: plana acabada en vocal... i sense cap accent!'),'He mirat dins es sac i no me n\'he duit cap. Paraula de baró!']},
+ {id:'pt_mestra',name:'MESTRA GRAN',pal:'v_lider',tx:5,ty:13,l:['Enhorabona, '+nom+'! Vares començar al meu terrat amb quatre adjectius comptats...','I ara en necessitaria cent per parlar de tu: {r}valent'+pobTr('','a')+'{/r}, {r}constant{/r}, {r}despert'+pobTr('','a')+'{/r}... Quin goig!']},
+ {id:'pt_varius',name:'MESTRE VARIUS',pal:'fc_varius_p',tx:11,ty:13,l:['{r}Enhorabona{/r}, felicitats, visca, olé tu! Cadascú ho diu a la seva manera, i tots tenen raó.','En registre formal: «Rebi la meva més sincera felicitació». En col·loquial: «{r}Ets la bomba!{/r}»']},
+ {id:'pt_jaume',name:'PROF. JAUME',pal:'jaume',tx:14,ty:13,l:['Enhorabona una altra vegada, '+cp+'! Veus com hi havia qualque cosa preparada?','Saps què? Ara que ja no tenc sa feina de Campió, estic molt més {r}tranquil{/r}. Anit vaig dormir vuit hores i tot!','I tenc més temps per preparar una cosa nova... el {r}Lletramon CG{/r}!','Xst! De moment no puc contar res més. Vés, vés a gaudir de la festa!']},
+ {id:'pt_nora',name:'NORA',pal:'guide',tx:18,ty:13,l:['Enhorabona, '+cp+'! Quan et vaig veure sortir del poble ja ho sabia: aquest viatge l\'acabaries {r}dalt de tot{/r}.','He tastat les ensaïmades de ta mare. Totes. Vull dir... una! {r}No ho diguis a ningú.{/r}']},
+ {id:'pt_reina',name:'REINA NEUTRA',pal:'mv_reina',tx:22,ty:13,l:['Enhorabona! He davallat de Puig Nevat amb una barra de gel, perquè els refrescs siguin ben frescs.','Me diuen Neutra, però avui no ho som gens: estic {r}contentíssima{/r} per tu!']}];};
+const POB_VEINS={poli:()=>['Enhorabona, '+state.name+'! Avui l\'única norma del poble és {r}passar-ho bé{/r}.','I pensar que un dia et vaig aturar aquí mateix perquè no tenies cap lletramon...'],
+ nena:()=>['Enhorabona! Ja t\'ho vaig dir: si estudies molt, no te farà por res!','Un dia jo també aniré a la Lliga.'],
+ avi:()=>['Fa molts anys vaig arribar a la Lliga... però tu {r}l\'has guanyada{/r}! Enhorabona!','Avui sí que és el dia més feliç de la meva vida. Bé, el segon. O el tercer.'],
+ nen:()=>['Enhorabona! Quan sigui gran vull ser com tu!','Jo corr, tu corres, ell corre... Ja me\'n record!']};
+function pobNet(s){return s.normalize('NFC').toUpperCase().slice(0,14);}
+/* —— el poble, de festa —— */
+function pobDecora(M){
+ if(M.pob)return;M.pob=1;
+ const posa=(x,y,w,h,spr,msg,o)=>{o=o||{};const s=Array.isArray(spr)?spr[0]:spr;M.O.push({convit:!o.queda,x,y,w,h,img:'',spr,ox:Math.round((w*16-s.width)/2),oy:h*16-s.height+(o.dy||0),sp:o.sp});for(let j=0;j<h;j++)for(let i=0;i<w;i++){M.T[y+j][x+i]='B';M.signs[(x+i)+','+(y+j)]=msg;}};
+ for(const n of M.npcs)if(POB_VEINS[n.id]){n.lvell=n.lines;n.lines=POB_VEINS[n.id];n.pob=1;}
+ posa(8,10,2,1,pobRoc(),['{r}BUP! BUP, BUP!{/r}',()=>{sfx('item');return 'En {r}Roc{/r} mou sa coa tan fort que quasi s\'enlaira. Està content{r} de veure\'t{/r}!';},'Té sucre a tot es morro. Qui deu haver estat, que ha robat una ensaïmada?'],{sp:7,dy:-1});
+ posa(12,15,3,1,pobTaula(),['Un pastís de tres pisos, ensaïmades i refrescs. Dalt de tot hi ha una {r}copa de caramel{/r}!',()=>{sfx('item');return 'Has agafat un tros de pastís. Mmm...!';}],{sp:14});
+ posa(16,13,1,1,pobCopa(),['LA COPA DE LA LLIGA LLETRAMON',()=>'«'+state.name+', '+pobTr('campió','campiona')+'.» El nom encara fa olor de nou.'],{sp:16,queda:1});
+ posa(23,9,2,1,pobRegals(),['Una muntanya de regals. Tots duen el teu nom!','N\'hi ha un que fa forma de diccionari...']);
+ const gent=pobGent().map((p,i)=>{const n={id:p.id,name:p.name,pal:p.pal,tx:p.tx,ty:p.ty,dir:0,dir0:0,back:1,wander:0,pob:1,lines:()=>p.l,after:()=>pobXerrat(p.id),fx:(c,X,Y,a,t)=>{if(i%3===(t/160|0)%3)neoAlegria(c,X,Y,a.id,t);}};return n;});
+ fixNpcs(gent);M.npcs.push(...gent);
+ /* confeti per terra */
+ const terra=[];for(let i=0;i<330;i++){const x=34+neuHash(i,3,11)*(MW*16-68),y=34+neuHash(i,7,29)*(MH*16-68),c=M.T[y>>4]&&M.T[y>>4][x>>4];if(c==='.'||c==='p'||c==='Y'||c==='f')terra.push([x|0,y|0,POB_COL[i%6],i%3]);}
+ M.under.push((c,cx,cy,t)=>{for(const [x,y,col,k] of terra){const X=x-cx,Y=y-cy;if(X<0||Y<0||X>VW||Y>VH)continue;R(c,X,Y,k===1?1:2,k===2?1:2,col);}
+  /* la gent bota de contenta */
+  const u=t/9;gent.forEach((n,k)=>{if(n.moving)return;const q=n.talking||WD.open?0:Math.max(0,Math.sin(u+k*1.9)-.35)*.2;n.py=n.ty-q;});});
+ /* garlandes: [x0,y0,x1,y1] en punts del món */
+ const gar=[[64,66,176,60],[176,60,272,60],[272,60,384,66],[36,108,180,104],[270,104,412,108],[36,292,232,300],[232,300,412,292]];
+ const glob=[[96,128],[212,122],[242,122],[372,124],[390,166],[68,228],[164,230],[326,214],[66,60],[380,60],[330,282]];
+ const cart='VISCA, '+pobNet(state.name)+'!';
+ M.over.push((c,cx,cy,t)=>{
+  for(const [i,q] of gar.entries()){const [a,b,d,e]=q,n=Math.round((d-a)/9);if(Math.max(a,d)-cx<-10||a-cx>VW+10||b-cy<-30||b-cy>VH+20)continue;
+   let px=a,py=b;for(let k=1;k<=n;k++){const v=k/n,x=a+(d-a)*v,y=b+(e-b)*v+Math.sin(v*3.1416)*11;lnR(c,Math.round(px-cx),Math.round(py-cy),Math.round(x-cx),Math.round(y-cy),1,'#6a4a3a');
+    const X=Math.round((px+x)/2-cx),Y=Math.round((py+y)/2-cy),z=Math.round(Math.sin(t/11+k+i)*1);
+    if(k%4===0){const on=((t/14|0)+k)%3;c.fillStyle='rgba(255,230,120,'+(on?.3:.12)+')';c.fillRect(X-3,Y-1,7,7);R(c,X-1,Y,3,4,on?'#fff2a8':'#e8b84a');}
+    else{const col=POB_COL[(k+i)%6];rcdP(c,[[X-4,Y],[X+4,Y],[X+z,Y+8]],col);R(c,X-3,Y,6,1,'rgba(255,255,255,.45)');}px=x;py=y;}}
+  /* globus, de tres en tres */
+  for(const [i,[x,y]] of glob.entries()){const X=x-cx,Y=y-cy;if(X<-20||X>VW+20||Y<-10||Y>VH+44)continue;
+   for(let k=0;k<3;k++){const w=Math.sin(t/26+i*2+k)*2,bx=Math.round(X+(k-1)*7+w),by=Math.round(Y-24-(k===1?6:0)+Math.sin(t/31+k+i));lnR(c,Math.round(X),Math.round(Y),bx,by+5,1,'rgba(60,40,50,.7)');faE(c,bx,by,4.6,5.6,'#3a2230');faE(c,bx,by,3.8,4.8,POB_COL[(i+k*2)%6]);R(c,bx-2,by-3,1,2,'#ffffff');R(c,bx-1,by+5,2,1,'#3a2230');}}
+  /* la pancarta, davant l'institut */
+  {const w=fcPixW(cart,1)+18,X=Math.round(224-w/2-cx),Y=Math.round(120-cy+Math.sin(t/40));if(Y>-30&&Y<VH+10){for(const x of[X-3,X+w]){R(c,x,Y-5,3,34,'#4a3020');R(c,x+1,Y-5,1,34,'#a8764a');disc(c,x+1,Y-6,2,2,'#ffd23a');}
+    R(c,X,Y-1,w,17,'#5a1a2a');R(c,X,Y,w,15,'#e5384d');R(c,X,Y,w,2,'#ff7a8a');R(c,X,Y+13,w,2,'#ffd23a');mvText(c,X+10,Y+6,cart,'#7a1024',1);mvText(c,X+9,Y+5,cart,'#ffffff',1);
+    const z=(t/3)%(w+40)-20;if(z>2&&z<w-4)R(c,X+z,Y,3,15,'rgba(255,255,255,.35)');}}
+ });
+ M.top.push((c,cx,cy,t)=>{
+  if((state.got||{}).pt_fi)return;
+  const now=performance.now(),b=POB.boom?(now-POB.boom)/1000:99,n=b<9?90:26;
+  /* llum de capvespre */
+  const gr=c.createLinearGradient(0,0,0,VH);gr.addColorStop(0,'rgba(255,150,90,.13)');gr.addColorStop(1,'rgba(150,70,190,.12)');c.fillStyle=gr;c.fillRect(0,0,VW,VH);
+  for(let i=0;i<n;i++){const v=.3+neuRnd(i+5)*.5,x=((neuHash(i,5,41)*VW*3+Math.sin(t/20+i)*9-cx)%VW+VW)%VW,y=((neuHash(i,9,53)*VH*3+t*v-cy)%(VH+8)+VH+8)%(VH+8)-4;R(c,Math.round(x),Math.round(y),2,((t/6+i)|0)%2?1:2,b<9&&i%2?'#ffd84a':POB_COL[i%6]);}
+  /* coets */
+  for(let k=0;k<(b<9?5:2);k++){const T0=b<9?100:190,u=(t+k*47)%T0;if(u>70)continue;const m=Math.floor((t+k*47)/T0),x=22+((m*97+k*71)%(VW-44)),y=16+((m*53+k*29)%34),col=POB_COL[(m+k)%6];
+   if(u<18){R(c,x,y+(18-u)*3,1,4,col);continue;}const r=(u-18)*.7;c.globalAlpha=Math.max(0,1-(u-18)/52);for(let j=0;j<16;j++){const a=j*.3927;R(c,Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*r+r*r*.006),2,2,j%2?col:'#ffffff');}c.globalAlpha=1;}
+  if(POB.nit){c.fillStyle='rgba(14,12,58,'+(.55*POB.nit).toFixed(3)+')';c.fillRect(0,0,VW,VH);}
+  if(b<.4){c.fillStyle='rgba(255,246,200,'+(.85*(1-b/.4)).toFixed(2)+')';c.fillRect(0,0,VW,VH);}
+ });
+}
+/* —— els moments: sortir del gratacel i arribar al poble —— */
+function pobAuto(){
+ const g=state.got,P=W.p;if(!g||!g.campio||!WM||POB.on||P.moving||W.door||W.cool>0||WD.open||W.intro||W.bt||W.fl||W.lock)return false;
+ if(WM.id==='lliga'&&!g.pt_peu&&!g.pt_festa){g.pt_peu=1;try{putSave();}catch(e){}W.held=[];W.intro=true;sfx('ok');
+  wOpen('',['He de tornar a {r}Poble Tinta{/r}. Què hi deu haver preparat?','El mapa diu: «Avui l\'{r}helicòpter{/r} no vola. El pilot se n\'ha anat a una festa».','Idò no hi ha viatge ràpid: hauré de tornar {r}a peu{/r}. En Siurell me pot dur fins a Cala Record.'],()=>{W.intro=false;W.cool=10;});return true;}
+ if(WM.id==='out'&&!g.pt_festa){pobArriba();return true;}
+ if(WM.id==='casa'&&g.pt_son&&!g.pt_fi){loadMap('out',5,8,1);pobFi();return true;}
+ return false;
+}
+async function pobArriba(){
+ const M=WM,P=W.p,g=state.got,dorm=ms=>new Promise(r=>setTimeout(r,ms)),diu=(q,l)=>new Promise(r=>wOpen(q,l,r));
+ POB.on=true;W.intro=true;W.held=[];setMusic(null);
+ await dorm(500);
+ await diu('',['Quin silenci... Que no hi ha ningú?']);
+ await dorm(350);POB.boom=performance.now();sfx('evodone');jauAplaudeix(9);setMusic(mapTrack());
+ M.npcs.forEach(n=>{if(n.pob&&!n.wander)n.dir=P.tx>n.tx?3:2;});
+ await diu('TOTHOM',['{r}SORPREEEESA!{/r}','Visca '+state.name+', {r}'+jauNom()+' de la Lliga Lletramon{/r}!']);
+ /* una volta pel poble, a poc a poc, i torna */
+ const t0=performance.now(),D=7600;
+ M.cam=(cx,cy)=>{const u=Math.min(1,(performance.now()-t0)/D),k=u<.44?u/.44:u<.56?1:(1-u)/.44,e=k*k*(3-2*k);return[Math.round(cx+(28-cx)*e),Math.round(cy+(104-cy)*e)];};
+ await dorm(D+60);delete M.cam;
+ M.npcs.forEach(n=>{if(n.pob&&!n.wander)n.dir=0;});
+ g.pt_festa=1;try{putSave();}catch(e){}
+ await diu('',['Tot el poble està de festa... per {r}jo{/r}! He de xerrar amb tothom.','El pilot de l\'helicòpter també hi és: ja puc tornar a fer servir el {r}viatge ràpid{/r}.']);
+ POB.on=false;W.intro=false;W.held=[];W.cool=15;
+}
+
+/* —— has de xerrar amb tots els convidats —— */
+const POB_QUI=[['pt_mestra','la Mestra Gran'],['pt_comte','el Comte Descriptus'],['pt_varius','el Mestre Varius'],['pt_baro','el Baró Àton'],['pt_reina','la Reina Neutra'],['pt_narr','el Gran Narrador'],['pt_nora','na Nora'],['pt_jaume','el Prof. Jaume'],['pt_mare','la teva mare']];
+const pobFalten=()=>{const x=(state.got||{}).pt_x||{};return POB_QUI.filter(q=>!x[q[0]]);};
+function pobObj(g){
+ if(g.pt_fi)return 'Repeteix les proves i continua ampliant els teus coneixements!';
+ if(g.pt_son)return 'Ves a ca teva a descansar.';
+ const f=pobFalten(),n=POB_QUI.length-f.length;
+ if(f.length<=3&&n)return 'Gaudeix de la festa! Encara has de xerrar amb '+f.map(q=>q[1]).join(', ').replace(/, ([^,]*)$/,' i $1')+'.';
+ return 'Gaudeix de la festa i xerra amb els set líders, el Prof. Jaume i la teva mare ('+n+' de '+POB_QUI.length+').';
+}
+function pobXerrat(id){
+ const g=state.got;if(!g.pt_festa||g.pt_fi)return;g.pt_x=g.pt_x||{};const nou=!g.pt_x[id];g.pt_x[id]=1;
+ if(pobFalten().length||g.pt_son){if(nou)try{putSave();}catch(e){}return;}
+ g.pt_son=1;try{putSave();}catch(e){}W.intro=true;W.held=[];
+ setTimeout(()=>wOpen('',['Uaaah... Estic molt {r}'+pobTr('cansat','cansada')+'{/r}. Hauria d\'anar a descansar una mica.','Fa molt de temps que no dorm a {r}ca nostra{/r}.'],()=>{W.intro=false;W.cool=10;}),450);
+}
+/* ===================== LA FI ===================== */
+function pobFiCss(){
+ if($('#pobfiCss'))return;const st=document.createElement('style');st.id='pobfiCss';
+ st.textContent='#mute,#world>*{transition:opacity .9s}body.cine #mute,#world.cine>*:not(#wc):not(#pobfi){opacity:0!important;pointer-events:none}'
+ +'#pobfi{position:absolute;inset:0;z-index:45;overflow:hidden;color:#fff;font-size:2.4cqw}'
+ +'#pobfi .ng{position:absolute;inset:0;background:#000;opacity:0}'
+ +'#pobfi .ft{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9cqw;letter-spacing:.1em;padding-left:.1em;color:#fff;opacity:0}'
+ +'#pobfi .ct{position:absolute;inset:0;display:none;align-items:center;justify-content:center;perspective:120cqw}#pobfi.carta .ct{display:flex}'
+ +'#pobfi .pp{position:relative;box-sizing:border-box;width:84cqw;max-height:62cqw;padding:3.6cqw 5cqw 3cqw;color:#3a2814;background:repeating-linear-gradient(180deg,transparent 0 3.9cqw,rgba(90,120,180,.16) 3.9cqw 4.1cqw),linear-gradient(160deg,#fffaea,#f1dfb4);border:.5cqw solid #b98a3a;outline:.3cqw solid #7a5220;box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.7),inset 0 0 6cqw rgba(170,120,40,.28);animation:pobPaper 2s ease-out both;font-size:2.15cqw;line-height:1.9}'
+ +'#pobfi .pp p{margin:0 0 1.5cqw;opacity:0;animation:pobTxt 1s ease-out forwards}#pobfi .pp p.h{font-size:2.6cqw;color:#1f4a8a;padding-right:9cqw}#pobfi .pp p.f{margin:0;text-align:right;color:#8a2a3a;font-size:2.4cqw}'
+ +'#pobfi .sg{position:absolute;right:3cqw;top:2.2cqw;width:7.4cqw;height:8.4cqw;background:#e5384d;border:.35cqw dashed #fffaea;outline:.35cqw solid #e5384d;transform:rotate(5deg)}#pobfi .sg svg{width:100%;height:100%;display:block}'
+ +'#pobfi button{position:absolute;right:3cqw;bottom:2cqw;font:inherit;font-size:2.2cqw;line-height:1;padding:1.2cqw 1.8cqw;background:#ffe27a;color:#3a2a00;border:.4cqw solid #3a2a00;border-radius:1cqw;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s;z-index:2}#pobfi.fet button{opacity:1;visibility:visible}'
+ +'@keyframes pobPaper{from{transform:translateY(7cqw) rotate(-3deg);opacity:0}to{transform:rotate(-.8deg);opacity:1}}@keyframes pobTxt{to{opacity:1}}';
+ document.head.appendChild(st);
+}
+/* el volum de la música que sona, sense canviar-la */
+function pobVolum(v,seg){const S=AU.cur;if(!S||!S.g||!AU.ctx)return;try{const p=S.g.gain,t=AU.ctx.currentTime,ara=p.value;p.cancelScheduledValues(t);p.setValueAtTime(ara,t);p.linearRampToValueAtTime(v,t+seg);}catch(e){}}
+/* un sol pla, sense talls: es tanca la porta de casa, la vista se'n va cap a la festa, es fa de nit,
+   tot se difumina i la mateixa música s'apaga a poc a poc fins que el FI desapareix */
+async function pobFi(){
+ if(POB.on)return;
+ const g=state.got,dorm=ms=>new Promise(r=>setTimeout(r,ms)),W0=$('#world'),M=WM;
+ POB.on=true;W.intro=true;W.held=[];pobFiCss();
+ const d=document.createElement('div');d.id='pobfi';
+ d.innerHTML='<div class="ng"></div><div class="ft">-FI-</div><div class="ct"><div class="pp"><div class="sg"><svg viewBox="0 0 24 28"><path d="M18 3C10 5 6 12 7 20l-2 5 1.5.4L8.500 21C15 20 19 13 18 3z" fill="#fffaea"/><path d="M17 5C13 10 10 15 8 21" stroke="#e5384d" stroke-width="1.200" fill="none"/></svg></div><p class="h"></p><p>Esper que hagis gaudit d\'aquest videojoc tant com jo he gaudit de crear-lo.</p><p>L\'aventura tot just acaba de començar: pots repetir les proves i continuar ampliant els teus coneixements.</p><p>Fins aviat!</p><p class="f">Jaume, creador de RocJocs</p></div></div><button type="button">CONTINUAR</button>';
+ W0.appendChild(d);d.querySelector('.h').textContent='Hola, '+state.name+'!';
+ d.querySelectorAll('.pp p').forEach((p,i)=>p.style.animationDelay=(1.1+i*1.25)+'s');
+ const ng=d.querySelector('.ng'),ft=d.querySelector('.ft'),su=(s,a,b)=>{const u=Math.max(0,Math.min(1,(s-a)/(b-a)));return u*u*(3-2*u);};
+ void W0.offsetWidth;W0.classList.add('cine');document.body.classList.add('cine');
+ const t0=performance.now(),seg=()=>(performance.now()-t0)/1000;let c0=null;
+ M.cam=(cx,cy)=>{if(!c0)c0=[cx,cy];const e=su(seg(),.2,15);return[Math.round(c0[0]+(150-c0[0])*e),Math.round(c0[1]+(104-c0[1])*su(seg(),.2,9))];};
+ let m1=false,m2=false;
+ await new Promise(ok=>{const pas=()=>{const s=seg();W.intro=true;W.held=[];
+  POB.nit=su(s,2,9);const b=su(s,6,14);wc.style.filter=b>0?'blur('+(b*8).toFixed(2)+'px) saturate('+(1-b*.5).toFixed(2)+')':'';
+  ng.style.opacity=su(s,8.5,14);ft.style.opacity=su(s,13,15.5)*(1-su(s,19,21.5));
+  if(s>7&&!m1){m1=true;pobVolum(.5,7);}
+  if(s>14&&!m2){m2=true;pobVolum(0,7.3);}
+  if(s<21.7)requestAnimationFrame(pas);else ok();};pas();});
+ /* a les fosques: s'ha acabat la música i tot queda a punt per a l'endemà */
+ window.POBMUT=1;setMusic(null);delete M.cam;POB.nit=0;wc.style.filter='';g.pt_fi=1;loadMap('hab',4,4,0);W.intro=true;try{putSave();}catch(e){}
+ await dorm(500);d.classList.add('carta');
+ await dorm(7400);d.classList.add('fet');
+ await new Promise(ok=>{
+  const fi=()=>{removeEventListener('keydown',tecla,true);ok();};
+  const tecla=e=>{e.preventDefault();e.stopPropagation();if(!e.repeat&&['Enter',' ','z','Z'].includes(e.key))fi();};
+  addEventListener('keydown',tecla,true);d.addEventListener('click',e=>{e.stopPropagation();if(e.target.tagName==='BUTTON')fi();});});
+ d.classList.remove('fet');const ct=d.querySelector('.ct');ct.style.transition='opacity 1s';ct.style.opacity=0;await dorm(1100);
+ /* es fa de dia: la llum i la música tornen a poc a poc */
+ window.POBMUT=0;setMusic(mapTrack());const S=AU.cur;if(S&&S.g&&AU.ctx){const v=S.g.gain.value||1;try{S.g.gain.setValueAtTime(0,AU.ctx.currentTime);}catch(e){}setTimeout(()=>{if(AU.cur===S)pobVolum(v,3);},40);}
+ ng.style.transition='opacity 2.2s ease-in-out';ng.style.opacity=0;W0.classList.remove('cine');document.body.classList.remove('cine');await dorm(2300);d.remove();$('#pobfiCss').remove();
+ wOpen('',['Bon dia! Que {r}bé{/r} que he dormit... Com a ca nostra, enlloc!','Els líders ja deuen ser als seus gimnasos, i en Jaume al despatx. Quina prova podria {r}repetir{/r} avui?'],()=>{POB.on=false;W.intro=false;W.held=[];W.cool=10;});
+}
+/* la copa de campió, a dalt a la dreta del carnet */
+function carnetCopa(cd){
+ const d=document.createElement('div'),t=document.createElement('div');d.className='c_cp';t.className='c_ca';t.textContent=pobTr('CAMPIÓ','CAMPIONA');
+ const i=new Image();i.alt='Copa de la Lliga Lletramon';i.src=pobCopa()[1].toDataURL();d.appendChild(i);
+ for(const [x,y,s] of[[8,4,0],[74,16,.6],[20,34,1.2]]){const e=document.createElement('i');e.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:'+s+'s';d.appendChild(e);}
+ const b=cd.querySelector('.c_fl b'),n=(state.name||'').length;if(b&&n>11)b.style.fontSize=(34/n).toFixed(2)+'cqw'; /* que el nom no toqui la copa */
+ cd.append(d,t);
+}
 let jauFinal=async()=>{};
 /* ===================== EL COMBAT FINAL: les preguntes, mesclades, de tota la teoria ===================== */
 const JAUQ=(()=>{const o=(q,ops,e)=>({q,o:ops,a:0,why:1,e}),w=(q,r,e)=>({q,w:Array.isArray(r)?r:[r],ci:1,e}),t=(q,a,e)=>({q,o:['Cert','Fals'],a:a?0:1,tf:true,why:1,e}),d=(q,s,e,alt)=>({q,ord:Array.isArray(s)?s:s.split(' '),alt:alt||[],e});
@@ -29048,11 +29391,12 @@ async function bossFase(hp){
 /* —— el combat —— */
 const jauNpc=()=>({id:'jaucamp',name:'PROF. JAUME',art:'El ',photo:'jaume',boss:1,relleu:1,maxErr:5,reward:0,lm:{id:'roc20',lv:60},qs:jauTanda()});
 const jauNom=()=>state.char===1?'la nova campiona':'el nou campió';
-function jauCombat(){
- if(W.bt||state.got.campio)return;W.intro=true;W.held=[];
+function jauCombat(prac){
+ if(W.bt||(state.got.campio&&!prac))return;W.intro=true;W.held=[];
  if(!BTIMG.jaume){const i=document.querySelector('img[alt="Prof. Jaume"]');BTIMG.jaume=i?i.src:BTIMG.om;}
  setMusic(fileKey('battle')?'battle':'run');
- battleRun(jauNpc(),false).then(r=>{
+ battleRun(jauNpc(),!!prac).then(r=>{
+  if(prac){setMusic(mapTrack());wOpen('PROF. JAUME',r.pass?['Un altre pic! En Roc demana un descans, i jo també.']:['Gairebé! En Roc mou sa coa: diu que tornis quan vulguis.'],()=>{W.intro=false;W.cool=15;});return;}
   if(r.pass){W.intro=true;jauFinal();return;}
   setMusic(mapTrack());
   wOpen('PROF. JAUME',[r.ok>=22?'Quin combat! T\'ha faltat ben {r}poc{/r}.':'Quin combat! En Roc és {r}un os dur de rosegar{/r}, ja ho has vist.','En Roc diu «bup», que vol dir «bona feina». Repassa el {r}quadern{/r} i torna.','Ja coneixes la norma de la Lliga: {r}si perds un combat, tornes a començar{/r}.'],()=>{campReset();try{putSave();}catch(e){}
@@ -29124,7 +29468,7 @@ function lgJaumeEscena(M){
  let fent=false;
  M.over.push((c,cx,cy,t)=>{
   const g=state.got||{},hi=M.npcs.findIndex(o=>o.id==='jaucamp');
-  if(g.jau_vist){if(hi<0)posaNpc(8);return;}
+  if(g.jau_vist){if(g.pt_festa||(g.campio&&g.pt_peu)){if(hi>=0)M.npcs.splice(hi,1);return;}if(hi<0)posaNpc(8);return;}
   if(!fent&&hi>=0)M.npcs.splice(hi,1);
   const P=W.p;
   if(!fent&&g.lg_c6&&WM===M&&!P.moving&&!W.intro&&!W.lock&&!WD.open&&!W.bt&&!document.querySelector('#lgride')){fent=true;W.intro=true;W.held=[];escena().finally(()=>{fent=false;});}
@@ -29291,6 +29635,10 @@ function campBatalla(k){
    lgPuja(k,0,()=>{wOpen('RECEPCIONISTA',['Ai, ho sent molt! Els teus lletramons ja estan descansats.','Repassa amb calma i torna a començar des de la {r}primera planta{/r}. Molta sort!'],()=>{});});});
  });
 }
+function campPractica(k){
+ if(W.bt)return;W.intro=true;const d=CAMP[k],n=campNpc(k);BTIMG[n.photo]=CAMP_BIG[d.key];setMusic(fileKey('battle')?'battle':'run');
+ battleRun(n,true).then(r=>{setMusic(mapTrack());wOpen(d.name,r.pass?['Molt bé, '+state.name+'! Segueixes dominant-ho.']:['No passa res! Pots tornar-hi quan vulguis.'],()=>{W.intro=false;W.cool=15;});});
+}
 /* quan t'acostes a la pista, el campió t'atura */
 function campDuel(k){
  const d=CAMP[k];if(W.bt||WD.open||W.intro||state.got['lg_c'+k])return;
@@ -29301,7 +29649,7 @@ function campDuel(k){
 function campPosa(M,k){
  const d=CAMP[k],X=7*16+8,Y=9*16;
  const n={id:'lgc'+k,name:d.name,pal:'ne_rc_lgc_'+d.key,tx:7,ty:9,dir:0,dir0:0,back:1,wander:0,
-  lines:()=>(state.got||{})['lg_c'+k]?d.post:d.intro,after(){if(!(state.got||{})['lg_c'+k])campBatalla(k);}};
+  lines:()=>(state.got||{})['lg_c'+k]?d.post:d.intro,after(){if(!(state.got||{})['lg_c'+k])campBatalla(k);else if((state.got||{}).pt_fi)wAsk('Vols repetir el combat per practicar?',y=>{if(y)campPractica(k);else W.cool=15;},d.name);}};
  fixNpcs([n]);M.npcs.push(n);M.T[9][7]='B';delete M.signs['7,9'];
  let vist=false;
  M.over.push((c,cx,cy,t)=>{
@@ -29558,7 +29906,7 @@ function buildLake(){
 }
 let MAPS=null;
 function loadMap(id,x,y,dir){W.door=null;
- WM=MAPS[id];if(id==='desp'&&(state.got||{}).fi_mare)WM.npcs=WM.npcs.filter(o=>o.id!=='jaume');const P=W.p;P.tx=P.ntx=x;P.ty=P.nty=y;P.dir=dir;P.prog=0;P.moving=false;P.idle=99;P.turn=0;W.held=[];W.cool=0;if(id==='adj'&&!state.got.vila)state.got.vila=1;(state.got.vm=state.got.vm||{})[id]=1;if(id==='det'){firaGate();firaAvis();}folReset();wSave();wBanner(WM.title);setMusic(mapTrack());if(id==='ruta'&&x<4&&!state.got.guiaFin)guideIntro();
+ WM=MAPS[id];pobMapa(WM);if(id==='desp'&&(state.got||{}).fi_mare)WM.npcs=WM.npcs.filter(o=>o.id!=='jaume');const P=W.p;P.tx=P.ntx=x;P.ty=P.nty=y;P.dir=dir;P.prog=0;P.moving=false;P.idle=99;P.turn=0;W.held=[];W.cool=0;if(id==='adj'&&!state.got.vila)state.got.vila=1;(state.got.vm=state.got.vm||{})[id]=1;if(id==='det'){firaGate();firaAvis();}folReset();wSave();wBanner(WM.title);setMusic(mapTrack());if(id==='ruta'&&x<4&&!state.got.guiaFin)guideIntro();
 }
 const MENYS=new Set([
  'fc_g53','fc_g36','fc_g10','fc_g47','fc_g51','fc_g31','fc_g37','fc_g46','fc_cg2','fc_g34','fc_g26','fc_g39','fc_g52','fc_g48','fc_g13',
@@ -29575,7 +29923,7 @@ function enterWorld(back){
   const m=MAPS[sv.map]?sv.map:'out',M=MAPS[m];[sv.x,sv.y]=skNear(M,sv.x,sv.y);
   if(sv.x>=1&&sv.x<=M.w-2&&sv.y>=(M.inside?2:1)&&sv.y<=M.h-2&&!SOLID.has(M.T[sv.y][sv.x])&&!(m==='out'&&((sv.x===24&&sv.y===10)||sv.x>=25||'D'===M.T[sv.y][sv.x]||M.warps[sv.x+','+sv.y]))){id=m;tx=sv.x;ty=sv.y;}
  }
- WM=MAPS[id];
+ WM=MAPS[id];pobMapa(WM);
  W.p={tx,ty,ntx:tx,nty:ty,dir,prog:0,moving:false,flip:0,idle:99,turn:0};
  W.door=null;W.held=[];W.lock=0;W.boating=false;W.board=false;W.ask=null;W.bag=false;bagBack=null;W.party=false;W.carnet=false;$('#carnet').classList.add('hidden');W.map=false;$('#tmap').classList.add('hidden');W.ldx=false;$('#ldx').classList.add('hidden');W.quad=false;$('#quad').classList.add('hidden');$('#party').classList.add('hidden');W.pick=false;W.quiz=false;W.bt=false;$('#bt').classList.add('hidden');$('#wq').classList.add('hidden');W.smenu=false;$('#smobj').classList.add('hidden');W.fromMenu=false;$('#smenu').classList.add('hidden');$('#pick').classList.add('hidden');$('#bag').classList.add('hidden');W.cool=0;W.tick=0;WD.open=false;
  $('#wdlg').classList.add('hidden');$('#world').classList.remove('dlg');
@@ -30048,6 +30396,7 @@ function doorTick(){
   if(f&&!f.stay&&t>b&&t<=c){const u=(t-b)/12;f.x=D.x0+(D.mid-D.x0)*u;f.y=D.y0-16*u;f.tint=.85*u;f.a=cl((1-u)/.3);}
   if(f&&t>(f.stay?b:c))f.hide=true;
   if(t===c+10)sfx('bump');
+  if(t>=e&&!D.gone&&!busy&&D.wp.to==='casa'&&WM.id==='out'&&state.got.pt_son&&!state.got.pt_fi){D.gone=true;pobFi();}
   if(t>=e&&!D.gone&&!busy){D.gone=true;const wp=D.wp;go(()=>{W.intro=false;W.held=[];loadMap(wp.to,wp.x,wp.y,wp.dir);if(!doorArrive()&&W.p.dir===0)doorOut();});}
  }else if(D.kind==='arr'){
   const u=cl(t/14);q.y=D.y0+16*(1-u);q.fr=step(u);q.tint=.8*(1-u);if(t>=14)doorEnd();
@@ -32747,7 +33096,7 @@ function tmBadges(id){
 }
 const tmSeen=q=>q.k==='n'?tmNVist(q.i):tmRSeen(q.i);
 const tmHere=q=>{const l=tmLloc(WM.id);return !!l&&l.k===q.k&&l.i===q.i;};
-const tmUnl=q=>!!TM_DEST[q.k+q.i]&&tmSeen(q)&&!tmHere(q);
+const tmUnl=q=>!pobPeu()&&!!TM_DEST[q.k+q.i]&&tmSeen(q)&&!tmHere(q);
 let tmQ=null;
 function tmAsk(q){
  const d=TM_DEST[q.k+q.i];if(!d||W.fly)return;
@@ -32838,7 +33187,7 @@ function mapPaint(){
  else{const d=TM_RDOT[q.i];b=[d[0]-4.8,d[1]-4.8,9.6,9.6];}
  [c,$('#tmcur0')].forEach(e=>{e.setAttribute('x',b[0]);e.setAttribute('y',b[1]);e.setAttribute('width',b[2]);e.setAttribute('height',b[3]);e.setAttribute('rx',q.k==='r'?4.8:3);});
  $('#tmn').textContent=nm;
- $('#tmd').textContent=here?'Ets aquí':fi&&!seen?'Encara no hi pots arribar':seen?'Ja hi has estat':'Encara no hi has estat';
+ $('#tmd').textContent=here?'Ets aquí':pobPeu()&&seen?'Avui l\'helicòpter no vola':fi&&!seen?'Encara no hi pots arribar':seen?'Ja hi has estat':'Encara no hi has estat';
  const inf=(seen||fi)&&TM_INFO[id];
  $('#tmk').textContent=inf?inf[0]:'SENSE DESCOBRIR';
  $('#tmds').textContent=inf?inf[1]:'Explora per descobrir què hi ha.';
@@ -33664,6 +34013,7 @@ function carnetOpen(){if(W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open|
  CARN_BACK=false;
  c.querySelector('.c_ph').appendChild(charSprite(state.char));
  const bs=c.querySelectorAll('.c_fl b');bs[0].textContent=state.name||'—';bs[1].textContent=state.course?COURSES[state.course-1]+" d'ESO":'—';
+ if((state.got||{}).campio)carnetCopa(c.querySelector('.c_cd'));
  if(NUVOL&&state.nuvol){const f=c.querySelector('.c_st');f.textContent='CODI '+state.nuvol.c;f.classList.add('codi');}
  W.carnet=true;W.lock=1;W.held=[];c.classList.remove('hidden');$('#world').classList.add('dlg');sfx('open');}
 let CARN_BACK=false;const MEDALS=7;
