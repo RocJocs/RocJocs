@@ -9817,7 +9817,7 @@ function skOldRooms(M){
      oval(g,11.5,8,2.3,4.4,fosc);
      if(desp){R(g,5,5,2,2,nas);R(g,5,5,1,1,'#fff');R(g,3,12,2,k%2?3:2,'#f0708a');}else R(g,4,6,3,1,nas);
      R(g,9,12,5,2,'#d8343c');R(g,11,14,2,2,'#ffd23e');
-     R(g,3,14,6,3,cl);R(g,10,14,5,3,cl);for(const x of[5,7,12])R(g,x,16,1,1,fosc);}),null,{solid:false,ox:-5,oy:2,sp:30});for(const k of['1,2','2,2'])addLine(k,'casa','Hi ha en {r}Roc{/r}, es teu ca: un labrador {r}bo{/r}, {r}fidel{/r} i un poc {r}golafre{/r}. BUP, BUP!');
+     R(g,3,14,6,3,cl);R(g,10,14,5,3,cl);for(const x of[5,7,12])R(g,x,16,1,1,fosc);}),null,{solid:false,ox:-5,oy:2,sp:30});for(const k of['1,2','2,2'])addLine(k,'casa','Hi ha en {r}Roc{/r}, el teu ca: un labrador {r}bo{/r}, {r}fidel{/r} i un poc {r}golafre{/r}. BUP, BUP!');
    add(4,2,1,1,S.slippers,null,{solid:false,flat:true,oy:6});add(2,6,1,1,S.ball,null,{solid:false,flat:true,oy:4});}});
  skInterior(M.accent,{frame:['#3f4a2e','#7a8a52','#27301a'],mat:['#3f6a3a','#8ab06a'],rug:['#3f6a4a','#6a9a6a','#f4e6b0'],
   floor:skParquet('#b98552','#a87544','#7a5230'),
@@ -12477,7 +12477,7 @@ function buildHallow(){
       {q:'Els zombis són molt ______.',o:['lents','lent','lentes'],a:0,e:'Zombis és masculí plural: lents.'},
       {q:'Quina frase està ben escrita?',o:['Una bruixa simpàtica','Una bruixa simpàtic','Una bruixa simpàtiques'],a:0,e:'Bruixa és femení singular: simpàtica.'},
       {q:'Els fantasmes són molt ______. (espantós)',w:['espantosos'],e:'Espantós en masculí plural fa espantosos.'}]});g.T[9][14]='.';npcs.push({id:'hw3',name:'BRUIXA',art:'LA ',photo:'bru',trainer:1,sight:3,need:4,scare:1,lm:{id:'calderet',lv:14},tx:14,ty:9,dir:0,dir0:0,pal:'bru',
-  pre:()=>['{r}HIIIII, HI, HI, HI!!!{/r}','T\'has espantat, eh? Ha, ha, ha!','Som la bruixa de les paraules. Dins es meu calder hi bull un brou de frases...','Però les paraules se me barregen i ja no tenen sentit!','Ordena-les i te deixaré passar... o te convertiré en un adjectiu!'],
+  pre:()=>['{r}HIIIII, HI, HI, HI!!!{/r}','T\'has espantat, eh? Ha, ha, ha!','Som la bruixa de les paraules. Dins el meu calder hi bull un brou de frases...','Però les paraules se me barregen i ja no tenen sentit!','Ordena-les i te deixaré passar... o te convertiré en un adjectiu!'],
   win:()=>['Oh! Les paraules ja estan en ordre, '+state.name+'!','Ara ja pots seguir cap a la Ciutat Detall... però vés alerta amb el que hi trobaràs...'],
   lines:()=>state.got.t_hw3?['Les paraules, ben ordenades... Bon camí!']:npcs[2].failed?['Mmm... les paraules encara estan barrejades. Vols tornar-ho a provar?']:npcs[2].pre(),
   qs:[{q:'Ordena les paraules per formar una frase.',ord:['La','nit','és','molt','fosca.'],e:'Molt va davant de l\'adjectiu: «La nit és molt fosca.»'},
@@ -12768,7 +12768,7 @@ function buildFira(){
  obj(63,6,1,1,A.lamp,['Un fanal.']);obj(69,12,1,1,A.lamp,['Un fanal.']);
  [[61,11],[62,5],[69,6],[64,13],[57,11],[59,13],[68,12]].forEach(([x,y])=>{put(x,y,'B');caba.push([x,y]);say(x,y,['Una carabassa buida que sembla somriure.']);});
  /* els cartells: cada un ho anuncia a la seva manera */
- obj(64,5,2,1,mkFCartell('#fff2c8','#c85a14',0),['AL·LOTS I AL·LOTES, VENIU A SA FIRA!','Hi haurà es cavallets, bunyols i molta gresca. No hi falteu!']);
+ obj(64,5,2,1,mkFCartell('#fff2c8','#c85a14',0),['AL·LOTS I AL·LOTES, VENIU A LA FIRA!','Hi haurà els cavallets, bunyols i molta gresca. No hi falteu!']);
  obj(59,10,2,1,mkFCartell('#d8f0ff','#2a5a9a',1),['NOIS I NOIES, SORTIU DE CASA!','Veniu a la fira: hi ha xurros, la roda gran i el tren de la bruixa. Us hi esperem!']);
  obj(48,12,2,1,mkFCartell('#ffe0d8','#9a342d',2),['XIQUETS I XIQUETES, EIXIU DE CASA!','Veniu a la fira: hi ha bunyols de carabassa i una sínia ben alta. Vos esperem!']);
  obj(34,5,2,1,mkFCartell('#e4f6dc','#2f7d4a',3),['MAINATGES, VENIU A LA FIRA!','No us ho perdeu pas: hi haurà xurros i cavallets.']);
@@ -12984,8 +12984,8 @@ function firaGent(M){
  M.npcs=[
   npc('marg','MADÒ MARGALIDA',65,6,0,()=>['Uep, '+tr('al·lot','al·lota')+'! Vols un bunyol? Encara són calents!',
    'Jo som madò Margalida. Fa trenta anys que en venc a cada fira.',
-   'Enguany hi haurà un {r}Tir de llaunes{/r}, una {r}Pesca d\'aneguets{/r} i s\'{r}Endevina{/r}.',
-   'Idò, mentre esperes, menja\'t un bunyol. Amb sa panxa plena tot va millor!'],{idle:t=>t%150<24?1:0}),
+   'Enguany hi haurà un {r}Tir de llaunes{/r}, una {r}Pesca d\'aneguets{/r} i l\'{r}Endevina{/r}.',
+   'Idò, mentre esperes, menja\'t un bunyol. Amb la panxa plena tot va millor!'],{idle:t=>t%150<24?1:0}),
   npc('julia','JÚLIA',55,9,0,()=>[tr('Tio','Tia')+', has vist la sínia? És en plan GEGANT! Flipant!',
    'Ja m\'he fet mil fotos amb l\'arc de l\'entrada. Mola un munt!',
    'La meva colla vol anar primer al {r}Tir de llaunes{/r}. Jo, a l\'{r}Endevina{/r}, és clar!',
@@ -12998,10 +12998,10 @@ function firaGent(M){
    'Hui he eixit de casa de matinada per a tindre un bon lloc, i mira: tancat!',
    'Diuen que la {r}Pesca d\'aneguets{/r} serà la més gran que s\'haja vist mai.',
    'Si obrin prompte, em compre un bunyol. Si no, me\'n torne a casa.']),
-  npc('tofol','TÒFOL',30,10,2,()=>['Bon dia! Fa tres dies que munt es cavallets, i encara falta mig sostre!',
-   'Si no collam bé s\'eix, es cavallets rodaran tots torts.',
-   'Tirafons, femelles, cargols... Si en falta un, es plat no gira!',
-   'I es des {r}Tir de llaunes{/r} m\'han demanat claus. Idò que en duguin!'],{idle:t=>t%44<14?1:0}),
+  npc('tofol','TÒFOL',30,10,2,()=>['Bon dia! Fa tres dies que munt els cavallets, i encara falta mig sostre!',
+   'Si no collam bé l\'eix, els cavallets rodaran tots torts.',
+   'Tirafons, femelles, cargols... Si en falta un, el plat no gira!',
+   'I el del {r}Tir de llaunes{/r} m\'han demanat claus. Idò que en duguin!'],{idle:t=>t%44<14?1:0}),
   npc('padri','PADRÍ TONET',22,9,0,()=>['Ai, '+tr('xiquet','xiqueta')+'! Quan jo tenia los teus anys, la nit abans de la fira no dormia.',
    'Hi anàvem amb lo velocípede del meu padrí. Allò sí que era xalar!',
    'Diuen que enguany hi ha una parada nova: l\'{r}Endevina{/r}. Quantes novetats!',
@@ -15175,7 +15175,7 @@ function fcGent(M){
   npc('bernat','SENYOR BERNAT',24,32,0,'fc_g56',L('Els meus cavallets tenen nom: Llamp, Tro, Nineta...','El més ràpid és en Tro. O el més lent. Depèn del dia.'),{idle:viu(5),after:fcCavalls}),
   npc('marc','MARC',7,23,0,'fc_g57',L('Als {r}autos de xoc{/r}, donar cops és de bona educació!'),{idle:viu(6),after:fcAutos}),
   npc('jan','JAN',35,36,0,'fc_g58',L('El {r}martell de força{/r}! A veure si fas sonar la campana.'),{idle:viu(7),after:fcMartell}),
-  npc('quim','QUIM',35,41,0,'fc_quim',()=>[state.got.fc_nit?'Has vist quins llums? I els focs!':'Som s\'electricista de sa fira. Encenc i apag ses llumetes.'],{idle:viu(8),after:fcInterruptor})
+  npc('quim','QUIM',35,41,0,'fc_quim',()=>[state.got.fc_nit?'Has vist quins llums? I els focs!':'Som l\'electricista de la fira. Encenc i apag les llumetes.'],{idle:viu(8),after:fcInterruptor})
  ];
  const cua=[
   g(8,'TERESA',12,12,1,L('Quatre tiquets, si us plau: per a mi i per als meus tres nebots.')),
@@ -15204,18 +15204,18 @@ function fcGent(M){
   g(46,'ÒSCAR',48,22,1,L('Força, equilibri, valor i seny! Això diuen els castellers.'))
  ];
  const forasters=[
-  g(19,'SITO',44,34,0,L('Uep! Hem vengut de Maó amb barco.','A sa parada d\'en Tomeu hi ha formatge de Maó. Com a ca nostra!')),
+  g(19,'SITO',44,34,0,L('Uep! Hem vengut de Maó amb barco.','A la parada d\'en Tomeu hi ha formatge de Maó. Com a ca nostra!')),
   g(42,'AVI JOSEP',20,13,0,L('Lo meu padrí també venia a les fires.','He baixat d\'Andorra aquest matí. Quin tip de corbes!'),{wander:1,back:0}),
   g(20,'PILI',34,26,0,L('Xe, quin inflable més gran!','Hui no em traurà ningú d\'ací fins a la nit.'),{idle:balla(3,13)}),
   g(41,'SOLANGE',37,12,0,L('Jo me\'n torni a Perpinyà amb un cistell de cireres.','N\'hi ha pas enlloc de tan bones!')),
-  g(5,'CATALINA',26,26,0,L('No trob es meu germà! Era aquí fa un moment...','Segur que és a s\'inflable. Sempre és a s\'inflable.'),{wander:1,back:0})
+  g(5,'CATALINA',26,26,0,L('No trob el meu germà! Era aquí fa un moment...','Segur que és a l\'inflable. Sempre és a l\'inflable.'),{wander:1,back:0})
  ];
  const especials=[
   npc('laia','LAIA',39,40,0,'fc_laia',L('Mira quin cotó de sucre! És més gros que jo!','Després aniré als autos de xoc. Bum! Bum!'),{wander:1,back:0}),
   npc('biel','BIEL',25,27,0,'fc_biel',L('Aquest matí he amollat un globus. Deu ser ja a Perpinyà!','Aquest altre no l\'amoll, no!'),{wander:2,back:0}),
   npc('foto','FOTÒGRAFA',47,16,0,'fc_foto',L('Somriu... CLIC! Quina foto més bona!','Si vols un record, posa\'t al {r}photocall{/r}.'),{idle:t=>t%240<14?1:0,fx:(c,X,Y,n,t)=>{if(t%240<6){R(c,X+5,Y-4,7,1,'#ffffff');R(c,X+8,Y-7,1,7,'#ffffff');R(c,X+7,Y-5,3,3,'#fff8c0');}}}),
   npc('carme','DONA CARME',15,26,0,'fc_carme',L('Quan jo era jove, a la fira hi havia un home que endevinava d\'on eres només sentint-te parlar.','«Tu ets de Mallorca!», «Tu, de València!». I no fallava mai.'),{idle:t=>(t/22|0)%2,wander:1,back:0}),
-  npc('miquel','MIQUEL',51,34,0,'fc_miquel',L('Jo som es glosador de sa fira. Escolta:','«A sa Fira de sa Llengua hi ha venguda gent de tot:','cadascú xerra a sa seva i tothom s\'entén, amb tot.»'),{idle:viu(9,180)})
+  npc('miquel','MIQUEL',51,34,0,'fc_miquel',L('Jo som el glosador de la fira. Escolta:','«A la Fira de la Llengua hi ha venguda gent de tot:','cadascú xerra a la seva i tothom s\'entén, amb tot.»'),{idle:viu(9,180)})
  ];
  const venedors=[
   g(40,'GLOBUSSER',35,22,0,L('Globus! Globus de tots colors!'),{after:fcGlobusNou,fx:(c,X,Y,n,t)=>{[[10,-34,0],[18,-40,1],[25,-33,2],[17,-27,4],[27,-44,3]].forEach(([dx,dy,k])=>{const s=Math.round(Math.sin(t/29+k*2)*1.6),x=X+dx+s,y=Y+dy;lnR(c,x,y+5,X+13,Y+3,1,'#6a6480');disc(c,x,y,4,5,FCOLS[k]);R(c,x-2,y-3,1,2,'#ffffff');});}}),
@@ -15224,9 +15224,9 @@ function fcGent(M){
   npc('cg1','CAPGRÒS',28,28,0,'fc_cg0',L('Mmmf! Mmmf! (Dins el cap no se sent res.)'),{wander:1,back:0,idle:balla(5,18)}),
   npc('cg2','CAPGROSSA',31,33,0,'fc_cg1',L('(La capgrossa et fa una reverència i quasi cau.)'),{wander:1,back:0,idle:balla(6,18)}),
   npc('xanq','XANQUER',29,35,0,'fc_xanq',L('Des d\'aquí dalt veig la sínia, el Drac i el teu remolí al cap.','Alerta, que tenc les cames molt llargues!'),{wander:1,back:0}),
-  npc('dim1','DIMONI',35,33,0,'fc_dimoni',L('Uuuuh! Som un dimoni del correfoc! Tenc foc a sa forca!','No tenguis por: davall sa careta som en Pep, es forner.'),{idle:balla(7,10),fx:(c,X,Y,n,t)=>fcGuspires(c,X+[14,0,-1,16][n.dir],Y-8,t,1)}),
-  npc('dim2','DIMÒNIA',38,33,0,'fc_dimona',L('Correfoc! Correfoc! Apartau-vos, que vénen ses guspires!'),{idle:balla(8,9),fx:(c,X,Y,n,t)=>fcGuspires(c,X+[14,0,-1,16][n.dir],Y-8,t,2)}),
-  npc('xere','XEREMIER',36,34,0,'fc_xeremier',L('Jo toc ses xeremies. Es dimonis ballen i jo bufa que bufa!'),{idle:balla(9,22),fx:(c,X,Y,n,t)=>{for(let i=0;i<3;i++){const a=(t+i*40)%120;if(a<96)fcNota(c,Math.round(X+10+a*.14+Math.sin(a/9+i)*3),Math.round(Y-14-a*.22),['#ffffff','#f2c23a','#ff8fc0'][i]);}}})
+  npc('dim1','DIMONI',35,33,0,'fc_dimoni',L('Uuuuh! Som un dimoni del correfoc! Tenc foc a la forca!','No tenguis por: davall la careta som en Pep, el forner.'),{idle:balla(7,10),fx:(c,X,Y,n,t)=>fcGuspires(c,X+[14,0,-1,16][n.dir],Y-8,t,1)}),
+  npc('dim2','DIMÒNIA',38,33,0,'fc_dimona',L('Correfoc! Correfoc! Apartau-vos, que vénen les guspires!'),{idle:balla(8,9),fx:(c,X,Y,n,t)=>fcGuspires(c,X+[14,0,-1,16][n.dir],Y-8,t,2)}),
+  npc('xere','XEREMIER',36,34,0,'fc_xeremier',L('Jo toc les xeremies. Els dimonis ballen i jo bufa que bufa!'),{idle:balla(9,22),fx:(c,X,Y,n,t)=>{for(let i=0;i<3;i++){const a=(t+i*40)%120;if(a<96)fcNota(c,Math.round(X+10+a*.14+Math.sin(a/9+i)*3),Math.round(Y-14-a*.22),['#ffffff','#f2c23a','#ff8fc0'][i]);}}})
  ];
  const mes=[
   g(16,'TONI',5,42,1,L('M\'ha tocat un xiulet a la tómbola. Piiiiit!','Ma mare està encantada.')),
@@ -15234,7 +15234,7 @@ function fcGent(M){
   g(34,'JOEL',14,42,1,L('Les crispetes fan olor fins a la sínia!')),
   g(33,'SÍLVIA',22,33,1,L('El meu fill fa deu voltes seguides als cavallets.','Jo ja estic marejada de mirar-lo.')),
   g(26,'MARTÍ',27,33,1,L('Saluda! Saluda! ...No em mira, va massa de pressa.'),{idle:balla(10,20)}),
-  g(38,'XESC',51,31,0,L('Aquest molí és com es molins d\'es Jonquet, a Palma!')),
+  g(38,'XESC',51,31,0,L('Aquest molí és com els molins del Jonquet, a Palma!')),
   g(27,'GIOVANNA',53,42,0,L('A l\'Alguer la mar és tan clara que se veuen los peixos.'),{wander:1,back:0}),
   g(39,'MERCÈ',30,19,1,L('He llançat una moneda a la font i he demanat...','Ah, no! Si ho dic, no es compleix.')),
   g(52,'RAMON',24,15,0,L('Aquesta fira és enorme! Els meus peus demanen un banc.'),{wander:2,back:0}),
@@ -15446,11 +15446,11 @@ function firaObre(M){
  M.warps['7,5']={to:'firal',x:30,y:44,dir:1,walk:1};M.warps['8,5']={to:'firal',x:31,y:44,dir:1,walk:1};
  for(const x of[5,6,9,10])M.signs[x+',7']=['FIRA DE LA LLENGUA','La fira és oberta. Passa per davall l\'arc!'];
  const tr=(x,y)=>state.char===1?y:x;
- const ARA={marg:()=>['Uep! Ja has entrat a sa fira? Idò corre, que és ben guapa!','Jo me qued aquí, a vendre bunyols a tothom qui arriba.'],
+ const ARA={marg:()=>['Uep! Ja has entrat a la fira? Idò corre, que és ben guapa!','Jo me qued aquí, a vendre bunyols a tothom qui arriba.'],
   julia:()=>[tr('Tio','Tia')+', ja han obert! És en plan flipant!','Jo encara faig fotos a l\'arc. Ara hi vaig!'],
   gavi:()=>['Salut! La fira ja és oberta, '+tr('minyó','minyona')+'!','Jo toc aquí a l\'entrada. Ajó, passa i balla!'],
   vicent:()=>['Xe, ja han obert! Hui serà un gran dia.','Endu-te\'n un globus, que dins hi ha molta gent i així no et perds!'],
-  tofol:()=>['Es cavallets ja roden! Sort que no em va faltar cap femella.','Entra, entra: n\'hi ha de tot, ahí dins.'],
+  tofol:()=>['Els cavallets ja roden! Sort que no em va faltar cap femella.','Entra, entra: n\'hi ha de tot, ahí dins.'],
   padri:()=>['Ja han obert, '+tr('xiquet','xiqueta')+'! Corre, que jo aniré a poc a poc.','Lo meu padrí deia que de la fira sempre es torna content.'],
   mireia:()=>['Bon dia, mainatge! Ja han obert!','Jo me quedi aquí a fer boles. En cau pas cap, mira!'],
   emp:()=>['Per fi! Han obert! Mitja hora més i me\'n vaig.','...I ara què? Que hi ha cua als autos de xoc? Això és una presa de pèl!']};
@@ -16391,7 +16391,7 @@ function actR2(){
   {qui:'UN SENYOR',pal:'old',q:'Pel carrer vols saber l\'hora i la demanes a un senyor que no coneixes.',ok:'Perdoni, em podria dir quina hora és?',no:['Ei, tio, quina hora tens?','L\'hora. Ràpid!'],e:'A una persona gran que no coneixes: de vostè.'},
   {qui:'L\'ENTREVISTADOR',pal:'v_man2',q:'En una entrevista per fer de monitor et demanen per què vols la feina.',ok:'M\'agraden els infants i vull aprendre\'n més.',no:['Perquè mola i vull pasta.','Psè, m\'avorria a casa.'],e:'Una entrevista de feina demana registre formal.'},
   {qui:'TA MARE',pal:'mom',q:'Arribes tard a casa i ho vols explicar a ta mare. Què li dius?',ok:'Perdó, mama, he perdut el bus.',no:['Senyora, li present les meves excuses.','I què? Passa de mi.'],e:'A casa: col·loquial, però amb respecte.'},
-  {qui:'LA BIBLIOTECÀRIA',pal:'guide',q:'Envies un correu a la biblioteca per renovar un llibre. Què escrius?',ok:'Bon dia. Voldria renovar el préstec d\'un llibre.',no:['Ei! Em deixau es llibre més dies?? xfa','Renovau-me això ja.'],e:'Un correu a una institució: formal.'},
+  {qui:'LA BIBLIOTECÀRIA',pal:'guide',q:'Envies un correu a la biblioteca per renovar un llibre. Què escrius?',ok:'Bon dia. Voldria renovar el préstec d\'un llibre.',no:['Ei! Em deixau el llibre més dies?? xfa','Renovau-me això ja.'],e:'Un correu a una institució: formal.'},
   {qui:'EL TEU GRUP',pal:'v_blue',q:'Al grup de missatges del grup d\'amics proposes anar al cine.',ok:'Qui s\'apunta al cine dissabte?',no:['Benvolguts, els convoc a una sessió de cinema.','Sol·licit la seva assistència. Atentament.'],e:'Entre amics: col·loquial i directe.'}];
  const L=actBarreja(S).slice(0,8);
  L.push({qui:'FILIGRANA',pal:'fc_fili',q:'Ja quasi hi ets! De què depèn el registre que triam?',ok:'De la situació de comunicació.',no:['De l\'època en què vivim.','Del lloc on hem nascut.'],e:'El registre depèn de la situació!'});
@@ -16476,7 +16476,7 @@ function actR3(){
   {pal:'fc_m_jutge',qui:'LA JUTGESSA',f:'L\'acusat queda absolt de tots els càrrecs.',e:'«Absolt» i «càrrecs»: llenguatge de la justícia. És social.'}];
  const G=[
   {pal:'fc_m_valencia',qui:'LA FALLERA',f:'Xiquet, ix a la porta, que hui comencen les falles!',e:'«Xiquet», «ix» i «hui»: és valencià. Depèn del lloc.'},
-  {pal:'fc_m_mallorqui',qui:'LA MALLORQUINA',f:'Idò, al·lot, es moix és davall sa taula!',e:'«Idò», «moix» i «sa taula»: parlar de les Illes. Depèn del lloc.'},
+  {pal:'fc_m_mallorqui',qui:'LA MALLORQUINA',f:'Idò, al·lot, el moix és davall la taula!',e:'«Idò», «al·lot» i «moix»: parlar de les Illes. Depèn del lloc.'},
   {pal:'fc_m_lleida',qui:'EL LLEIDATÀ',f:'Lo padrí és a l\'horta de Lleida collint préssecs.',e:'«Lo padrí»: així es parla a les terres de Ponent. Depèn del lloc.'},
   {pal:'fc_m_casteller',qui:'EL CASTELLER',f:'Noi, jo porto la faixa: avui fem castells!',e:'«Noi» i «porto»: català central. Depèn del lloc.'},
   {pal:'fc_m_rosse',qui:'LA ROSSELLONESA',f:'Mainatge, sé pas on he deixat les cireres!',e:'«Mainatge» i «sé pas»: rossellonès. Depèn del lloc.'},
@@ -16589,7 +16589,7 @@ const VQ={
  geo:{
   test:[vqT('Com s\'anomenen les varietats geogràfiques d\'una llengua?',['Dialectes','Registres','Argot'],'Les modalitats de cada territori són els dialectes.'),
    vqT('«Xiquet, ix a la porta, que hui comencen les falles!» On parlen així?',['Al País Valencià','A l\'Alguer','Al Rosselló'],'«Xiquet», «ix» i «hui» són propis del valencià.','fc_m_valencia'),
-   vqT('Quina frase és pròpia de les Illes Balears?',['Idò, es moix és davall sa taula.','Mainatge, sé pas on és.','Lo padrí és a l\'horta.'],'«Idò», «moix» i «sa taula» són del parlar de les Illes.'),
+   vqT('Quina frase és pròpia de les Illes Balears?',['Idò, el moix és davall la taula.','Mainatge, sé pas on és.','Lo padrí és a l\'horta.'],'«Idò», «al·lot» i «moix» són del parlar de les Illes.'),
    vqT('«Mainatge, sé pas on he deixat les cireres!» Quin parlar és?',['Rossellonès','Alguerès','Mallorquí'],'«Mainatge» i «sé pas» són del rossellonès.','fc_m_rosse'),
    vqT('«Minyó, aqueix corall l\'ha pescat lo meu germà.» Quin parlar és?',['Alguerès','Valencià','Central'],'«Minyó», «aqueix» i «lo» són de l\'alguerès.','fc_m_alguer'),
    vqT('«Lo padrí és a l\'horta collint préssecs.» Quina varietat mostra?',['Geogràfica','Social','Històrica'],'«Lo padrí» és del parlar de Lleida: depèn del lloc.','fc_m_lleida')],
@@ -17652,7 +17652,7 @@ const TPQ_CAP={
    tv('La prosopografia explica el caràcter d\'una persona.',false,'La prosopografia explica l\'aspecte físic; el caràcter és l\'etopeia.')]},
  var:{t:[tq('El revisor diu: «Senyors passatgers, els prec que ocupin els seus seients.» Quin registre fa servir?',['Formal','Col·loquial','Familiar'],'És una frase educada i cuidada: registre formal.'),
    tq('Un parlar propi d\'un territori és un...',['dialecte','registre','codi secret'],'Les modalitats de cada territori són els dialectes.'),
-   tq('«Idò, al·lot, puja dins es tren, que farem tard!» D\'on és qui parla?',['De les Illes Balears','Del Rosselló','De Lleida'],'«Al·lot», «es» i «idò» són del parlar de les Illes.')],
+   tq('«Idò, al·lot, puja dins el tren, que farem tard!» D\'on és qui parla?',['De les Illes Balears','Del Rosselló','De Lleida'],'«Al·lot», «es» i «idò» són del parlar de les Illes.')],
   c:[tq('Completa: «Una llengua és un conjunt de ______ que es combinen seguint unes regles.»',['signes','sorolls','vagons'],'Una llengua és un conjunt de signes amb regles.'),
    tq('Completa: «Les varietats que depenen de l\'època són les ______.»',['històriques','geogràfiques','socials'],'Depenen de l\'època en què viu el parlant.'),
    tq('Completa: «A València diuen «hui» i a Barcelona ______.»',['avui','ahir','demà'],'«Hui» és la forma valenciana d\'«avui».')],
@@ -21291,7 +21291,7 @@ const NEQ_ARNAU={
    neQ('Completa: «Explicar si algú és amable o tossut és fer-ne l\'______.»',['etopeia','prosopografia','orientació'],'L\'etopeia descriu el caràcter.')],
   v:[neV('Una descripció subjectiva pot tenir metàfores i comparacions.',true,'Els recursos literaris hi són molt habituals.'),
    neV('«La torre fa vint metres» és una dada subjectiva.',false,'Es pot mesurar: és objectiva.')]},
- var:{t:[neQ('«Idò anam amb sos esquís a sa muntanya!» D\'on és aquest parlar?',['De les Illes Balears','De Lleida','De València'],'«Idò», «sos», «sa» i «anam» són de les Illes.'),
+ var:{t:[neQ('«Idò anam amb els esquís a la muntanya!» D\'on és aquest parlar?',['De les Illes Balears','De Lleida','De València'],'«Idò» i «anam» són de les Illes.'),
    neQ('Quina varietat depèn de l\'època?',['La històrica','La geogràfica','La social'],'Com el català dels cavallers medievals.'),
    neQ('El metge diu «hipotèrmia» en lloc de «molt de fred». Quina varietat és?',['La social, del seu ofici','La històrica','La geogràfica'],'Són paraules pròpies de la medicina.')],
   c:[neQ('Completa: «A Mallorca deim «granera» i a Barcelona ______.»',['escombra','cadira','galleda'],'Són dues maneres de dir el mateix.'),
@@ -24802,7 +24802,7 @@ function neoGent(M){
   'Si sents cap bon final pel carrer, avisa\'m.']);
  P('vicenc','MÚSIC VICENÇ',33,30,0,[S('estacio','Escolta aquest tema! Na-na-na, na-na-na, na-na...'),
   'I sempre s\'atura aquí. Abans la cançó contava la història d\'un mariner. Ara el pobre no arriba mai a port.',
-  'Deix es barret per si vols tirar una moneda. O una idea.']);
+  'Deix el barret per si vols tirar una moneda. O una idea.']);
  P('aitana','NINA AITANA',16,32,0,()=>[S('globus','Mira el meu drac! És un holograma, però li he posat nom: Espurna.'),
   'Cada vespre ma mare em contava un conte on sortia. Ara no sap com continua.',
   'Tu pareixes '+(state.char===1?'valenta':'valent')+'. Els herois dels contes sempre duen motxilla!']);
@@ -24880,7 +24880,7 @@ function neoDinsGent(I){
   'He fet la mateixa vista des dels tres telescopis i cada una pareix una ciutat diferent.',
   'Depèn de qui mira, supòs. I de qui ho conta després.']);
  P('casa','rosa','VEÏNA ROSA',7,5,0,[S('nyam','Vols un cafè? Seu, que te contaré el que va passar al tercer pis.'),
-  'Resulta que es veí va obrir la porta i... i... Ai, filla, no me surt la resta!',
+  'Resulta que el veí va obrir la porta i... i... Ai, filla, no me surt la resta!',
   'Fer xafarderies sense narrador no té cap gràcia.']);
  P('botiga','ivan','VENEDOR IVAN',8,6,0,[S('bip','Tenc l\'invent del dia: la màquina d\'acabar històries!'),
   'Bé, de moment només diu «i foren feliços». A totes. Fins i tot a les receptes.',
@@ -25639,7 +25639,7 @@ const NEO_FELIC={
  lluna:['El batut ja té gust! Gust d\'aventura amb final feliç.','I a cada taula en conten una de diferent. Jo les vull sentir totes.'],
  nil:['Els meus personatges ja no s\'estan quiets! L\'heroi ha partit a cercar la sàvia.','I el dolent demana canviar de caràcter. Ens ha sortit rodó!'],
  arnau:['Clic! Ara la vista canvia cada minut, i totes les fotos conten qualque cosa.','Posa\'t aquí. Clic! Preciosa.'],
- rosa:['Ja t\'ho puc contar tot! Es veí va obrir la porta... i hi havia un moixet!','Seu, que te faig un cafè i te\'n cont tres més.'],
+ rosa:['Ja t\'ho puc contar tot! El veí va obrir la porta... i hi havia un moixet!','Seu, que te faig un cafè i te\'n cont tres més.'],
  ivan:['La màquina d\'acabar històries ja no fa falta. Cadascú acaba les seves!','Ara venc la màquina de {r}començar-ne{/r}. Oferta de festa!']};
 const NEO_CRIT={pixel:'VISCA!',carlota:'FI!',vicenc:'NAAA!',aitana:'ESPURNA!',rafel:'JA HO SE!',noemi:'NOTICIA!',enzo:'VUUUM!',irina:'ACABAT!',sofia:'BUP BUP!',hug:'BRAVO!',didac:'OSTRES!',tomas:'INVIT JO!',barbet:'TRESOR!',berta:'EL FINAL!',fogueto:'VISCA!',teo:'UAU!',segui:'RESOLT!',gloria:'FI! FI!',nura:'QUATRE!',damia:'BRAVO!',ursula:'QUE BE!',oleguer:'TREN!',lluna:'MMM!',nil:'VIUEN!',arnau:'CLIC!',rosa:'SAPS QUE?',ivan:'OFERTA!',bernat:'PASSAU!',eco:'BIP! BIP!',mireia:'GUAI!',omar:'ACCIO!',bruna:'AGUANTA!'};
 /* cors, notes i espurnes damunt els veïns contents */
@@ -26092,9 +26092,9 @@ function faGent(M){
  const lliura=(x,y)=>{for(let i=M.O.length-1;i>=0;i--){const o=M.O[i];if(o.w<=2&&o.x<=x&&x<o.x+o.w&&o.y<=y&&y<o.y+o.h){for(let k=0;k<o.w;k++){M.T[o.y][o.x+k]='.';delete M.signs[(o.x+k)+','+o.y];}M.O.splice(i,1);}}delete M.signs[x+','+y];};
  /* coses dels veïns que ocupen rajola */
  const cosa=(x,y,msg)=>{lliura(x,y);sensePins(x,y);M.T[y][x]='B';M.signs[x+','+y]=msg;};
- posa('sebastia','FARONER SEBASTIÀ',22,17,0,()=>faFosc()?[S('estacio','Bon vespre... o bon matí, que ja no ho sé. Jo faig guàrdia fins que surti es sol.'),
+ posa('sebastia','FARONER SEBASTIÀ',22,17,0,()=>faFosc()?[S('estacio','Bon vespre... o bon matí, que ja no ho sé. Jo faig guàrdia fins que surti el sol.'),
   'He encès aquest far cada vespre durant quaranta anys. Mai no he arribat tard... més de dues vegades.',
-  'Davalla per s\'escala de pedra i veuràs com clareja damunt ses cales.']:[S('estacio','Ja és de dia! Ara me toca anar a dormir.'),'Si trobes es meu coixí, avisa\'m.']);
+  'Davalla per l\'escala de pedra i veuràs com clareja damunt les cales.']:[S('estacio','Ja és de dia! Ara me toca anar a dormir.'),'Si trobes el meu coixí, avisa\'m.']);
  posa('laia','ASTRÒNOMA LAIA',6,15,0,()=>[S('clau','Xsss! Que les estrelles s\'espanten. Bé, no, però m\'agrada dir-ho.'),
   'Els mariners antics trobaven el camí mirant el cel. Cada estrella els contava on eren.',
   'Aviat no en quedarà cap: ja surt el sol. Les apunt totes abans que partesquin!']);
@@ -26104,7 +26104,7 @@ function faGent(M){
   'Si em veus roncar, pega\'m un crit. Fluixet.']);
  cosa(11,25,['Una foguera petita, envoltada de pedres. Escalfa que dona gust.']);
  posa('miquela','EXCURSIONISTA MIQUELA',16,29,3,()=>[S('timbre','Uep! Quina costa més guapa, eh?'),
-  'He comptat els escalons de l\'escala. Me\'n surten noranta-nou... o cent, depèn de si comptes es darrer.',
+  'He comptat els escalons de l\'escala. Me\'n surten noranta-nou... o cent, depèn de si comptes el darrer.',
   'Si ets tan '+(state.char===1?'caminadora':'caminador')+' com jo, a baix hi ha les millors cales de l\'illa.']);
  posa('tofol','MARGER TÒFOL',15,48,2,[S('tecles','Toc, toc! Una pedra cap aquí, l\'altra cap allà.'),
   'Feim {r}paret seca{/r}: sense ciment ni fang. Cada pedra aguanta la del costat.',
@@ -26112,7 +26112,7 @@ function faGent(M){
  cosa(16,48,['La paret a mig fer d\'en Tòfol. Millor no tocar res!']);
  posa('catalina','HERBOLÀRIA CATALINA',29,44,2,[S('nyam','Fonoll marí, camamil·la i romaní. Tot acabat de collir!'),
   'El fonoll marí se posa en vinagre. Amb pa amb oli és una delícia.',
-  'Ses abelles no fan res si no les molestes. Jo els cant i tot.']);
+  'Les abelles no fan res si no les molestes. Jo els cant i tot.']);
  posa('antonina','PESCADORA ANTONINA',8,72,3,[S('estacio','La-la-rà... Ai! Un altre forat. Aquesta xarxa té més forats que fil.'),
   'Sortim amb el llaüt abans que surti el sol, i tornam quan ja escalfa.',
   'Si el port és tancat, el peix ens l\'hem de menjar nosaltres. Quina pena més grossa!']);
@@ -26308,9 +26308,9 @@ function faCombat(M){
  /* porta: les rajoles del pas; la filera de davall no s'obri fins que l'has vençut */
  const G=[
   guardia({id:'fa_guiem',name:'PESCADOR GUIEM',tx:16,ty:26,dir:3,sight:3,porta:[16,19],lm:{id:'popet',lv:39},q:FAQ_GUIEM,
-   pre:()=>['Ep, ep! Poc a poc, que m\'espantes els peixos.','Som en {r}Guiem{/r}. Pesc des d\'aquest pont, i és s\'únic lloc per travessar el torrent.','Si me pesques {r}quinze{/r} respostes de {r}tota{/r} la teoria, t\'obr pas. En POPET ja mou els braços!'],
+   pre:()=>['Ep, ep! Poc a poc, que m\'espantes els peixos.','Som en {r}Guiem{/r}. Pesc des d\'aquest pont, i és l\'únic lloc per travessar el torrent.','Si me pesques {r}quinze{/r} respostes de {r}tota{/r} la teoria, t\'obr pas. En POPET ja mou els braços!'],
    win:()=>['Ha, ha! Quina pesquera més bona, '+state.name+'!','Passa, passa. Més avall hi ha l\'escala de la cala.'],
-   retry:['Se t\'ha escapat es peix. Repassa el quadern i torna-hi.','Jo no tenc pressa: un pescador sap esperar.'],
+   retry:['Se t\'ha escapat el peix. Repassa el quadern i torna-hi.','Jo no tenc pressa: un pescador sap esperar.'],
    done:()=>['Avui ja he pescat una bona conversa. Bon camí!']}),
   guardia({id:'fa_simo',name:'MARINER SIMÓ',tx:12,ty:39,dir:3,sight:2,porta:[12,14],lm:{id:'ancoret',lv:40},q:FAQ_SIMO,
    pre:()=>['A les ordres! O, millor dit... alto a l\'escala!','Som en {r}Simó{/r}, mariner. Abans d\'embarcar, tothom ha de passar revista.','{r}Quinze{/r} preguntes de {r}tota{/r} la teoria. ANCORET, llevau àncores!'],
@@ -26659,46 +26659,46 @@ function rcdGent(M){
  /* la guardiana: abans de la porta saluda; després explica què passa */
  posa('sebastiana','GUARDIANA SEBASTIANA',12,15,2,()=>state.got.rc_obert?['Mira-la, quina boca! Feia anys que no badallava així.','Passa, passa. I no li facis pessigolles.']:
   state.got.rc_gym?['Encara falten {r}'+(6-rcdCompte())+' peces{/r} al mosaic.','Cerca els veïns que duen el rètol d\'«AJUDA!».']:
-  [S('bombolla','Bon dia! Jo cuid la balena. Li fregui ses dents els dissabtes.'),'Vols entrar al gimnàs? Prova sa porta, prova-la...']);
+  [S('bombolla','Bon dia! Jo cuid la balena. Li fregui les dents els dissabtes.'),'Vols entrar al gimnàs? Prova la porta, prova-la...']);
  /* en Siurell, capità del vaixell de la Lliga */
  rcdSiurell(posa('siurell','SIURELL',56,23,0,[]));
- posa('bernat','CAPITÀ BERNAT',43,9,3,[S('estacio','Quaranta anys de mar, i encara mir s\'horitzó cada matí.'),
+ posa('bernat','CAPITÀ BERNAT',43,9,3,[S('estacio','Quaranta anys de mar, i encara mir l\'horitzó cada matí.'),
   'Aquest vaixell gros espera. No te diré què espera... perquè no ho sé.',
   'Una cosa sí que he après: qui recorda d\'on ha sortit, sempre sap tornar.']);
  posa('margalida','ÀVIA MARGALIDA',7,24,0,()=>[S('nyam','Asseu-te, '+al()+', que fas cara d\'haver caminat molt.'),
   'Aquesta bufanda la vaig començar quan vaig arribar a la cala. Cada color és un any.',
-  'Es records són com es punts: si n\'amolles un, se descús tot. Jo els repàs cada vespre.']);
+  'Els records són com els punts: si n\'amolles un, se descús tot. Jo els repàs cada vespre.']);
  posa('apolonia','PEIXATERA APOL·LÒNIA',34,10,0,[S('xof','Peix fresc! Acabat de sortir de la mar, encara se queixa!'),
   'Avui hi ha gerret, moll i una aranya que no toc ni amb guants.',
-  'Si cerques es gimnàs, és sa balena. No hi ha pèrdua: és més grossa que sa meva veu.']);
+  'Si cerques el gimnàs, és la balena. No hi ha pèrdua: és més grossa que la meva veu.']);
  posa('llucia','GELATERA LLÚCIA',39,21,0,()=>[S('globus','Un gelat? Avui en tenc un de gust de «primer dia d\'escola».'),
   'Fa olor de llibre nou i de goma d\'esborrar. Té molta sortida, no sé per què.',
   'Torna quan hagis entrat a la balena i te\'n faré un de gust de victòria.']);
  posa('pep','MESTRE D\'AIXA PEP',10,32,0,[S('tecles','Ris-ras, ris-ras! Una quaderna més i aquest llaüt ja tendrà costelles.'),
-  'Una barca se fa a poc a poc: primer s\'esquelet i després sa pell.',
-  'Amb el que un aprèn passa igual. Si es fonament és tort, tot fa aigua.']);
- posa('aina','PINTORA MAGDALENA',19,13,2,[S('clau','No te moguis! Ah, no, que pint sa balena. Pots moure\'t.'),
-  'Li he pintat ets ulls setze vegades. Cada vegada me miren diferent.',
-  'Vull pintar tot es viatge d\'una persona en un sol quadre. Em faria falta una tela molt grossa.']);
+  'Una barca se fa a poc a poc: primer l\'esquelet i després la pell.',
+  'Amb el que un aprèn passa igual. Si el fonament és tort, tot fa aigua.']);
+ posa('aina','PINTORA MAGDALENA',19,13,2,[S('clau','No te moguis! Ah, no, que pint la balena. Pots moure\'t.'),
+  'Li he pintat els ulls setze vegades. Cada vegada me miren diferent.',
+  'Vull pintar tot el viatge d\'una persona en un sol quadre. Em faria falta una tela molt grossa.']);
  cosa(18,13,faSpr(22,32,g=>{lnR(g,4,31,11,6,2,'#8a5a32');lnR(g,18,31,11,6,2,'#8a5a32');R(g,1,5,20,16,'#6a4628');R(g,3,7,16,12,'#dff0ff');disc(g,10,14,6,4,'#2f5f8e');neuTri(g,14,13,19,8,18,15,'#2f5f8e');R(g,6,13,2,2,'#ffffff');R(g,3,17,16,2,'#4ac0d0');R(g,9,8,1,3,'#8ae8ff');R(g,2,21,18,2,'#a8773f');}),['Un quadre de la balena. Encara és fresc: hi ha una gavina pintada a mitges.']);
- posa('toni','ACORDIONISTA TONI',32,27,0,[S('timbre','Nyiiic-nyac! Aquesta cançó la tocava es meu padrí en es moll.'),
-  'No té lletra. Cadascú hi posa sa seva, segons el que recorda.',
+ posa('toni','ACORDIONISTA TONI',32,27,0,[S('timbre','Nyiiic-nyac! Aquesta cançó la tocava el meu padrí al moll.'),
+  'No té lletra. Cadascú hi posa la seva, segons el que recorda.',
   'Tu quina hi posaries? Pensa-t\'ho, no fa falta que me la cantis.']);
- posa('biel','NIN BIEL',25,27,2,[S('bombolla','Sa meva flota fa sa volta al món! Bé, sa volta a sa font.'),
-  'Es vaixell blanc és es capità. Es groc sempre arriba darrer.',
+ posa('biel','NIN BIEL',25,27,2,[S('bombolla','La meva flota fa la volta al món! Bé, la volta a la font.'),
+  'El vaixell blanc és el capità. El groc sempre arriba darrer.',
   'Els he fet amb un full del quadern... un que ja havia aprovat, eh!']);
- posa('julia','NINA JÚLIA',30,22,0,[S('globus','Divuit, dènou, vint... Ai! M\'has fet perdre es compte!'),
-  'Quan salt, pens en tots es pobles que hi ha al mosaic. Un bot per poble.',
+ posa('julia','NINA JÚLIA',30,22,0,[S('globus','Divuit, dènou, vint... Ai! M\'has fet perdre el compte!'),
+  'Quan salt, pens en tots els pobles que hi ha al mosaic. Un bot per poble.',
   'Tu els has visitats tots? Quina enveja!']);
  posa('joana','CARTERA DE BOTELLES JOANA',43,30,3,[S('bip','Correu de mar! Avui han arribat tres botelles.'),
   'Una diu «record de Poble Tinta». L\'altra és una llista de la compra molt vella.',
   'Si la mar te torna qualque cosa, és que encara la necessites.']);
- posa('xisca','SOCORRISTA XISCA',18,39,0,[S('timbre','Priiiip! Res, era per provar es xiulet.'),
-  'Sa mar avui està plana. Bon dia per nedar... i per estudiar davall un para-sol.',
-  'No t\'amoïnis pes gimnàs: repassa a poc a poc i nedaràs tot sol.']);
+ posa('xisca','SOCORRISTA XISCA',18,39,0,[S('timbre','Priiiip! Res, era per provar el xiulet.'),
+  'La mar avui està plana. Bon dia per nedar... i per estudiar davall un para-sol.',
+  'No t\'amoïnis pel gimnàs: repassa a poc a poc i nedaràs tot sol.']);
  posa('llamp','CA LLAMP',28,39,0,()=>[S('bip','Bup! Bup, bup!'),
   'Du una pilota verda plena de bava i la te deixa damunt els peus.',
-  'Mou tant sa coa que aixeca arena. Ja teniu amistat, '+al()+'!']);
+  'Mou tant la coa que aixeca arena. Ja teniu amistat, '+al()+'!']);
  fixNpcs(M.npcs);
  return M;
 }
@@ -26800,7 +26800,7 @@ function rcdObj(g){
  if(g.desp_buit)return 'Surt del despatx del Prof. Jaume.';
  if(g.nora_fi)return g.fi_mare?'Ves a l\'institut i mostra el diploma al Prof. Jaume.':g.fi_avis?'Visita la mare.':'Torna a Poble Tinta a mostrar el diploma al Prof. Jaume.';
  if(!(g.vm||{}).cala)return null;
- if(g.rc_obert)return !g.vm.balena?'La balena té sa boca oberta. Entra al gimnàs!':!g.rv_bod?'Bodega: ajuda en Jaumet a llevar l\'àncora.':!g.rv_cui?'Cuina: ajuda na Pràxedis amb la recepta.':!g.rv_cob?'Coberta: ajuda en Damià a hissar les veles.':!g.vm.bal_cambra?'Entra a la cambra de la capitana.':!g.t_nora?'Venç na Nora i guanya la Medalla Record.':'Celebra la festa al port!';
+ if(g.rc_obert)return !g.vm.balena?'La balena té la boca oberta. Entra al gimnàs!':!g.rv_bod?'Bodega: ajuda en Jaumet a llevar l\'àncora.':!g.rv_cui?'Cuina: ajuda na Pràxedis amb la recepta.':!g.rv_cob?'Coberta: ajuda en Damià a hissar les veles.':!g.vm.bal_cambra?'Entra a la cambra de la capitana.':!g.t_nora?'Venç na Nora i guanya la Medalla Record.':'Celebra la festa al port!';
  if(g.rc_gym)return 'Ajuda els veïns a recompondre el mosaic ('+rcdCompte()+' de 6).';
  return 'Cerca el gimnàs de Cala Record.';
 }
@@ -26971,7 +26971,7 @@ function rcdViu(M){
    const s=spr[0],e={x:X,y:Y,w,h,img:'',spr,ox:Math.round((w*16-s.width)/2),oy:h*16-s.height+(o.dy||0),sp:o.sp};O.push(e);
    for(let b=0;b<h;b++)for(let a=0;a<w;a++){T[Y+b][X+a]='B';if(msg)M.signs[(X+a)+','+(Y+b)]=msg;}return e;}
   return null;};
- const moli=posa(14,28,2,2,rcdMoli(),['Un molí de vent de marès. Les aspes giren amb s\'embat.'],{sp:40,d:14});
+ const moli=posa(14,28,2,2,rcdMoli(),['Un molí de vent de marès. Les aspes giren amb l\'embat.'],{sp:40,d:14});
  posa(21,13,2,1,rcdParada(0),['{r}FRUITA DE TEMPORADA{/r}. Figues, síndries i albercocs.']);
  posa(34,12,2,1,rcdParada(2),['Una parada de flors. Fan olor de primavera.']);
  posa(40,27,2,1,rcdParada(1),['Peix del dia: gerret, salpa i qualque cap-roig.']);
@@ -27029,9 +27029,9 @@ function rcdNora(){
   n.onEnd=()=>{n.dir=1;P.dir=0;n.talking=true;n.alert=1;sfx('boo');setTimeout(()=>{n.alert=0;},600);
    wOpen('NORA',['Eh?! '+state.name+'?! Ja ets aquí?',
     'Com pot ser que ja hagis arribat a Cala Record? Jo me pensava que encara tardaries dies...',
-    'És que... encara no tenc es combat preparat i...',
+    'És que... encara no tenc el combat preparat i...',
     ()=>{sfx('boo');n.alert=1;n.nirvis=true;setTimeout(()=>{n.alert=0;},500);return '...';},
-    ()=>{n.compota=W.tick;mvSo([['triangle',660,0,.12,.05],['triangle',880,.1,.16,.05]]);return 'Sa com... sa com... sa {r}COMPOTA{/r}! Vull dir que encara no tenc sa compota preparada!';},
+    ()=>{n.compota=W.tick;mvSo([['triangle',660,0,.12,.05],['triangle',880,.1,.16,.05]]);return 'La com... la com... la {r}COMPOTA{/r}! Vull dir que encara no tenc la compota preparada!';},
     'Sí, sí, això. Compota de poma, amb un poquet de canyella. Ha, ha, ha...',
     'Uiii, que se m\'aferra! Me n\'he d\'anar. Adeu, adeu!'],()=>{
     n.talking=false;n.compota=0;n.spd=4;n.corre=true;P.dir=0;
@@ -27063,7 +27063,7 @@ function rcdGuardiana(n){
     ()=>{RCQ.mira=true;rcdSoR.be(1);return 'Mira el mosaic de la plaça: hi falten {r}sis peces{/r}, una per cada poble amb gimnàs.';},
     'Les tenen, sense saber-ho, {r}sis veïns{/r} de la cala que ara tenen un problema.',
     ()=>{RCQ.mira=false;return 'Ajuda\'ls amb el que has après i els records tornaran. Cerca el rètol d\'{r}AJUDA!{/r}';},
-    'Jo mentrestant li aniré fregant ses barbes. Sort!'],()=>{
+    'Jo mentrestant li aniré fregant les barbes. Sort!'],()=>{
     RCQ.mira=false;g.rc_avis=1;try{putSave();}catch(e){}n.talking=false;P.dir=3;
     const fi=()=>{n.dir=n.dir0;n.spd=undefined;W.intro=false;W.cool=15;};
     if(passos){n.script=Array(passos).fill(3);n.onEnd=fi;}else fi();});};
@@ -27082,56 +27082,56 @@ function rcdAuto(){
 /* Cap teoria nova: sis veïns necessiten que facis servir el que has après a cada poble. */
 const RCD_REPTES=[
  {k:'aina',sec:0,
-  intro:()=>['Ai, '+state.name+'! Tenc la balena a mig pintar i no trob ses paraules.','A {r}Vila Adjectiu{/r} en sabíeu molt, d\'això. M\'ajudes?'],
+  intro:()=>['Ai, '+state.name+'! Tenc la balena a mig pintar i no trob les paraules.','A {r}Vila Adjectiu{/r} en sabíeu molt, d\'això. M\'ajudes?'],
   bo:['Mira quin blau! Ja hi és!','Sí! Així mateix!','Ara sí que pareix viva!'],
-  fi:['És ella! És sa balena, exacta!','Del fons de sa pintura ha saltat una tessel·la... Té, torna al seu lloc!'],
+  fi:['És ella! És la balena, exacta!','Del fons de la pintura ha saltat una tessel·la... Té, torna al seu lloc!'],
   q:[{q:'«La balena és enorme i ___.» Quin adjectiu concorda?',o:['blava','blau','blaves'],a:0},
-   {q:'Ara ses dues aletes: «Són unes aletes ___.»',o:['llises','llisa','llisos'],a:0},
+   {q:'Ara les dues aletes: «Són unes aletes ___.»',o:['llises','llisa','llisos'],a:0},
    {q:'La vull dir «grossíssima». En quin grau està l\'adjectiu?',o:['Superlatiu','Comparatiu','Positiu'],a:0},
    {q:'Li he fet la boca petita i és al revés. Quin és l\'antònim de «petita»?',o:['gran','curta','baixa'],a:0},
    {q:'Un adjectiu relacional per al quadre. Quin ho és?',o:['marinera','blava','simpàtica'],a:0}]},
  {k:'joana',sec:1,
   intro:()=>['M\'ha arribat una botella sense nom, i no sé a qui l\'he de donar.','Tu que venies de {r}Ciutat Detall{/r}: ajuda\'m a llegir-la bé.'],
   bo:['Això mateix!','Quin bon ull!','Ja ho veig clar.'],
-  fi:['Entregada! La carta era per al capità, i feia vint anys que surava.','A dins de sa botella hi havia això... Una tessel·la!'],
+  fi:['Entregada! La carta era per al capità, i feia vint anys que surava.','A dins de la botella hi havia això... Una tessel·la!'],
   q:[{q:'«Té els cabells blancs, barba llarga i duu gorra de capità.» Qui és?',o:['El capità Bernat','En Pep, mestre d\'aixa','En Toni'],a:0},
    {q:'Si només en descrivim l\'aspecte físic, com se diu?',o:['Prosopografia','Etopeia','Retrat'],a:0},
    {q:'«És pacient, generós i un poc tossut.» I això, què és?',o:['Etopeia','Prosopografia','Paisatge'],a:0},
    {q:'«La barca fa tres metres i és de fusta.» Quina descripció és?',o:['Objectiva','Subjectiva','Un retrat'],a:0},
-   {q:'La botella acaba: «Ses ones aplaudien.» Quin recurs hi ha?',o:['Una personificació','Una dada verificable','Una enumeració'],a:0}]},
+   {q:'La botella acaba: «Les ones aplaudien.» Quin recurs hi ha?',o:['Una personificació','Una dada verificable','Una enumeració'],a:0}]},
  {k:'llucia',sec:2,
   intro:()=>['He d\'escriure un cartell i una carta, i sempre me surt tot barrejat.','A la {r}Fira de la Llengua{/r} vàreu aprendre a canviar de manera de parlar, no?'],
   bo:['Perfecte! Una bolla més!','Que bé sona!','Això té molt de gust.'],
-  fi:['Carta enviada! I mira què hi havia davall es pot de sa nata...','Una tessel·la! Devia fer anys que hi era.'],
-  q:[{q:'He de demanar permís a la batlessa. Com començ?',o:['«Senyora batlessa, li deman permís…»','«Ei, deixa\'m posar sa paradeta!»','«Uep! Com anam?»'],a:0},
+  fi:['Carta enviada! I mira què hi havia davall el pot de la nata...','Una tessel·la! Devia fer anys que hi era.'],
+  q:[{q:'He de demanar permís a la batlessa. Com començ?',o:['«Senyora batlessa, li deman permís…»','«Ei, deixa\'m posar la paradeta!»','«Uep! Com anam?»'],a:0},
    {q:'Triar un registre o un altre depèn de...',o:['la situació de comunicació','el lloc on he nascut','l\'any en què vaig néixer'],a:0},
    {q:'Una padrina de Lleida i jo parlam diferent. Quina variació és?',o:['Geogràfica (dialectes)','De registre','Històrica'],a:0},
    {q:'El meu rebesavi parlava diferent de com parlam avui. Quina és?',o:['Històrica','Geogràfica','De registre'],a:0},
    {q:'Si depèn de l\'ofici o del grup del parlant, la variació és...',o:['social','geogràfica','històrica'],a:0}]},
  {k:'toni',sec:3,
-  intro:()=>['Tenc sa lletra d\'una cançó vella, però la mar n\'ha esborrat els accents.','Amb el que aprengueres a {r}Poble Tònic{/r}, la podem salvar!'],
+  intro:()=>['Tenc la lletra d\'una cançó vella, però la mar n\'ha esborrat els accents.','Amb el que aprengueres a {r}Poble Tònic{/r}, la podem salvar!'],
   bo:['Nyic! Quina nota més neta!','Ara rima!','Sona de meravella!'],
-  fi:['La cançó sencera! Escolta... nyiiic-nyac!','Des de dins de s\'acordió ha caigut una tessel·la. Per això desafinava!'],
+  fi:['La cançó sencera! Escolta... nyiiic-nyac!','Des de dins de l\'acordió ha caigut una tessel·la. Per això desafinava!'],
   q:[{q:'El títol de la cançó. Com s\'escriu?',o:['cançó','cançò','canço'],a:0},
    {q:'El primer vers parla de «música». Quin tipus de paraula és?',o:['Esdrúixola','Plana','Aguda'],a:0},
    {q:'«Cantar no sempre és...» Quina forma va ben escrita?',o:['fàcil','facil','facíl'],a:0},
    {q:'«...i la mar ___ ho sap.» Com s\'escriu?',o:['també','tambè','tambe'],a:0},
    {q:'La cançó acaba amb «estiu». Per què no du accent?',o:['Perquè acaba en diftong','Perquè és esdrúixola','Perquè és molt curta'],a:0}]},
  {k:'bernat',sec:4,
-  intro:()=>['S\'aigua ha mullat es meu quadern de bitàcola i no sé quines lletres hi anaven.','A {r}Puig Nevat{/r} domàreu sa vocal neutra. Refés-me\'l!'],
+  intro:()=>['L\'aigua ha mullat el meu quadern de bitàcola i no sé quines lletres hi anaven.','A {r}Puig Nevat{/r} domàreu la vocal neutra. Refés-me\'l!'],
   bo:['Ben escrit, grumet!','A sotavent i sense faltes!','Això és lletra de capità!'],
-  fi:['El quadern torna a estar sencer. «Dia 1: vaig arribar a una cala...»','I entre es fulls hi havia això. Una tessel·la!'],
-  q:[{q:'«He assegut es p___et vora s\'aigua.» (de «peu»)',o:['peuet','pauet'],a:0},
-   {q:'«Hem sortit a sa tard___.» Com s\'escriu?',o:['tarda','tarde'],a:0},
-   {q:'«Es mariner és un bon futbolist___.»',o:['futbolista','futboliste'],a:0},
-   {q:'«He escrit una carta a sa meva mar___.»',o:['mare','mara'],a:0},
-   {q:'«Demà tu parl___s amb es faroner.»',o:['parles','parlas'],a:0}]},
+  fi:['El quadern torna a estar sencer. «Dia 1: vaig arribar a una cala...»','I entre els fulls hi havia això. Una tessel·la!'],
+  q:[{q:'«He assegut el p___et vora l\'aigua.» (de «peu»)',o:['peuet','pauet'],a:0},
+   {q:'«Hem sortit a la tard___.» Com s\'escriu?',o:['tarda','tarde'],a:0},
+   {q:'«El mariner és un bon futbolist___.»',o:['futbolista','futboliste'],a:0},
+   {q:'«He escrit una carta a la meva mar___.»',o:['mare','mara'],a:0},
+   {q:'«Demà tu parl___s amb el faroner.»',o:['parles','parlas'],a:0}]},
  {k:'margalida',sec:5,
-  intro:()=>['Vull contar sa meva història an es néts, però se m\'han mesclat es trossos.','A {r}Neorelat{/r} aprengueres com se conta. M\'ajudes a posar-la en ordre?'],
-  bo:['Sí, així va anar!','Ai, ara me\'n record!','Un punt més a sa bufanda!'],
-  fi:['Sa meva història, sencera. Feia tant de temps...','I en es darrer punt de sa bufanda hi havia, enredada, una tessel·la!'],
+  intro:()=>['Vull contar la meva història als néts, però se m\'han mesclat els trossos.','A {r}Neorelat{/r} aprengueres com se conta. M\'ajudes a posar-la en ordre?'],
+  bo:['Sí, així va anar!','Ai, ara me\'n record!','Un punt més a la bufanda!'],
+  fi:['La meva història, sencera. Feia tant de temps...','I al darrer punt de la bufanda hi havia, enredada, una tessel·la!'],
   q:[{q:'«Quan vaig arribar a la cala, no coneixia ningú.» Quin narrador és?',o:['Intern protagonista','Extern omniscient','Extern observador'],a:0},
-   {q:'«La primera nit, una tempesta s\'endugué ses barques.» Quina part és?',o:['Plantejament','Nus','Desenllaç'],a:0},
+   {q:'«La primera nit, una tempesta s\'endugué les barques.» Quina part és?',o:['Plantejament','Nus','Desenllaç'],a:0},
    {q:'«Setmanes i setmanes cosírem veles i cercàrem fusta.»',o:['Nus','Plantejament','Desenllaç'],a:0},
    {q:'«I des d\'aquell dia, ningú no surt totsol a la mar.»',o:['Desenllaç','Nus','Plantejament'],a:0},
    {q:'Jo era poruga i vaig acabar valenta. Quin tipus de personatge som?',o:['Rodó','Pla','Secundari'],a:0}]}
@@ -27282,14 +27282,14 @@ function rcdCineMou(M,Q,cx,cy,posa){
   Q.n.talking=false;Q.n.dir=Q.n.dir0;
   if(rcdCompte()===6&&!state.got.rc_obert){wOpen('',['El mosaic torna a estar sencer!','La terra tremola... Se sent un bramul del cantó de la {r}balena{/r}.'],()=>{state.got.rc_obert=1;try{putSave();}catch(x){}rcdCine('balena',290,{});});}
   else{W.intro=false;W.cool=12;}
- }else{rcdObrePorta(M);wOpen('',['La balena ha obert sa boca!','Ja pots entrar al {r}gimnàs de Cala Record{/r}.'],()=>{W.intro=false;W.cool=12;});}
+ }else{rcdObrePorta(M);wOpen('',['La balena ha obert la boca!','Ja pots entrar al {r}gimnàs de Cala Record{/r}.'],()=>{W.intro=false;W.cool=12;});}
 }
 function rcdMapaRepte(M){rcdRepteGent(M);rcdMosaicViu(M);return M;}
 /* els sis veïns: abans de trobar el gimnàs tancat parlen com sempre; després demanen ajuda */
 function rcdRepteGent(M){
  M.npcs.forEach(n=>{const r=RCD_REPTES.find(r=>'rc_'+r.k===n.id);if(!r)return;const abans=n.lines;
   const toca=()=>state.got.rc_gym&&!rcdRepteFet(r);
-  n.lines=()=>toca()?r.intro():rcdRepteFet(r)?[r.k==='margalida'?'Gràcies, '+state.name+'. Ara sí que no se me descus cap record.':'Gràcies per s\'ajuda, '+state.name+'! Sa teva tessel·la ja brilla a la plaça.']:abans();
+  n.lines=()=>toca()?r.intro():rcdRepteFet(r)?[r.k==='margalida'?'Gràcies, '+state.name+'. Ara sí que no se me descus cap record.':'Gràcies per l\'ajuda, '+state.name+'! La teva tessel·la ja brilla a la plaça.']:abans();
   n.after=()=>{if(toca())rcdRepte(n,r);};});
 }
 /* ===================== DINS LA BALENA: ELS TRES PISOS DEL BUC (bodega, cuina i coberta) ===================== */
@@ -27360,7 +27360,7 @@ function buildBalena(){
  [[1,7,'#d8c49a'],[13,13,'#c8a878'],[4,5,'#d8c49a'],[1,15,'#c8a878']].forEach(([x,y,c])=>M.cosa(x,y,1,1,rbSac(c),['Un sac de llegum. Un ratolí n\'ha fet casa seva.']));
  M.cosa(9,13,2,1,rcdCaixes(),['Mapes enrotllats i una brúixola que volta totsola.'],{oy:-6});
  M.cosa(3,12,1,1,rcdAncorot(),['L\'àncora de recanvi. Pesa com un mal record.']);
- M.gent('jaumet','GRUMET JAUMET',5,9,0,()=>state.got.rv_bod?['L\'àncora és a dalt! Sa balena ja no se sent encallada.','Pots pujar per s\'escala. Na Pràxedis t\'espera a sa cuina.']:['Eh! Un polissó! Ah, no, que ets tu.','Sa balena no pot avançar: s\'{r}àncora{/r} és avall i jo tot sol no puc voltar es torn.','Si es teu lletramon sap d\'{r}adjectius{/r} i de {r}descripcions{/r}, cada resposta bona en pujarà una baula.'],'bod');
+ M.gent('jaumet','GRUMET JAUMET',5,9,0,()=>state.got.rv_bod?['L\'àncora és a dalt! La balena ja no se sent encallada.','Pots pujar per l\'escala. Na Pràxedis t\'espera a la cuina.']:['Eh! Un polissó! Ah, no, que ets tu.','La balena no pot avançar: l\'{r}àncora{/r} és avall i jo tot sol no puc voltar el torn.','Si el teu lletramon sap d\'{r}adjectius{/r} i de {r}descripcions{/r}, cada resposta bona en pujarà una baula.'],'bod');
  rbEscala(M,'bal_cuina','rv_bod',['L\'escotilla és tancada: l\'àncora encara és avall.','En {r}Jaumet{/r}, el grumet, necessita ajuda amb el torn.']);
  rbSortida(M,{to:'cala',x:10,y:15,dir:0});
  const L=[[52,78],[188,78],[24,188],[216,188]];let bat=0,rata=0;
@@ -27397,11 +27397,11 @@ function buildBalCuina(){
  const taula=faSpr(48,28,q=>{faE(q,24,25,23,3,'rgba(20,8,0,.4)');for(const x of[3,41])R(q,x,12,4,14,'#6a4020');R(q,0,8,48,7,'#c8955a');R(q,0,8,48,2,'#f0c890');rcdPeix(q,13,7,'#8ab8d8');disc(q,26,6,3,3,'#d8343c');disc(q,31,7,3,3,'#ffd23a');R(q,36,4,9,3,'#dfe4f0');R(q,42,4,4,3,'#6a4020');});
  M.cosa(2,12,3,1,taula,['Peix, tomàtigues i llimona. Falta posar-hi la taula.'],{oy:-8});
  M.cosa(10,13,3,1,taula,['Un llibre de receptes tacat: totes les pàgines marcades diuen «compota».'],{oy:-8});
- [[1,5,'#e8943a'],[2,5,'#d8a050'],[3,5,'#e8943a'],[11,5,'#c8506a'],[12,5,'#e8943a'],[13,5,'#d8a050'],[13,8,'#e8943a'],[13,9,'#e8c050']].forEach(([x,y,c])=>M.cosa(x,y,1,1,rbPot(c),['Un pot de {r}COMPOTA{/r}. N\'hi ha per tot arreu!','A l\'etiqueta: «No tocar. És de sa capitana.»']));
+ [[1,5,'#e8943a'],[2,5,'#d8a050'],[3,5,'#e8943a'],[11,5,'#c8506a'],[12,5,'#e8943a'],[13,5,'#d8a050'],[13,8,'#e8943a'],[13,9,'#e8c050']].forEach(([x,y,c])=>M.cosa(x,y,1,1,rbPot(c),['Un pot de {r}COMPOTA{/r}. N\'hi ha per tot arreu!','A l\'etiqueta: «No tocar. És de la capitana.»']));
  [[1,9],[1,15],[13,15]].forEach(([x,y])=>M.cosa(x,y,1,1,rbBocoi(),['Aigua dolça per cuinar.']));
  [[1,8,'#e8e0c8'],[13,11,'#d8c49a'],[2,15,'#e8e0c8']].forEach(([x,y,c])=>M.cosa(x,y,1,1,rbSac(c),['Farina. Només tocar-lo, esternudes.']));
- M.gent('praxedis','CUINERA PRÀXEDIS',5,9,0,()=>state.got.rv_cui?['Quin dinar! Fins i tot sa capitana s\'ha llepat es dits.','Puja a coberta. I no li diguis que he tastat sa seva compota.']:['Ai, reina de ses sardines! Tenc s\'olla al foc i sa recepta mig esborrada.','Sa nostra capitana vol compota per berenar, per dinar i per sopar.','Si es teu lletramon domina es {r}registres{/r} i s\'{r}accentuació{/r}, cada resposta bona serà un ingredient.'],'cui');
- rbEscala(M,'bal_cob','rv_cui',['La cuinera te barra es pas amb un cullerot.','«Ningú no puja a coberta amb la panxa buida! Primer el dinar.»']);
+ M.gent('praxedis','CUINERA PRÀXEDIS',5,9,0,()=>state.got.rv_cui?['Quin dinar! Fins i tot la capitana s\'ha llepat els dits.','Puja a coberta. I no li diguis que he tastat la seva compota.']:['Ai, reina de les sardines! Tenc l\'olla al foc i la recepta mig esborrada.','La nostra capitana vol compota per berenar, per dinar i per sopar.','Si el teu lletramon domina els {r}registres{/r} i l\'{r}accentuació{/r}, cada resposta bona serà un ingredient.'],'cui');
+ rbEscala(M,'bal_cob','rv_cui',['La cuinera te barra el pas amb un cullerot.','«Ningú no puja a coberta amb la panxa buida! Primer el dinar.»']);
  rbSortida(M,{to:'balena',x:7,y:5,dir:0});
  const L=[[52,84],[188,160],[24,196],[120,108]];
  M.under.push((c,cx,cy,t)=>{rbUllsDib(c,cx,cy,t);});
@@ -27444,7 +27444,7 @@ function buildBalCob(){
   for(const x of[62,156]){R(g,x-1,49,24,28,'#2a170c');R(g,x,50,22,26,'#c8982e');R(g,x+2,52,18,22,'#ffd97a');R(g,x+10,52,2,22,'#8a6420');R(g,x+2,62,18,2,'#8a6420');R(g,x-2,77,26,4,'#5a3418');for(let i=0;i<7;i++){disc(g,x+2+i*3,78,2,2,['#e8506a','#ffd23a','#c88ae8'][i%3]);}}
   R(g,79,36,82,13,'#2a170c');R(g,81,37,78,11,'#f4e4bc');tcText(g,120-(tcW('LA CAPITANA')>>1),40,'LA CAPITANA','#2a3a5a');
   R(g,104,95,32,4,'#c8955a');}
- for(let x=3;x<12;x++){M.T[5][x]='B';M.say(x,5,['{r}LA CAMBRA DE LA CAPITANA{/r}.','Per ses finestres surt llum i olor de compota.']);}
+ for(let x=3;x<12;x++){M.T[5][x]='B';M.say(x,5,['{r}LA CAMBRA DE LA CAPITANA{/r}.','Per les finestres surt llum i olor de compota.']);}
  delete M.signs['7,5'];M.T[5][7]='.';
  M.warps['7,5']={to:'bal_cambra',x:7,y:16,dir:1,walk:1,need:'rv_cob',who:'',msg:()=>['La porta és tancada per dins.','«Sense veles hissades no rep ningú!», crida una veu. «Parla amb en Damià.»'],bk:[0,1,0]};
  M.cosa(1,5,2,1,rcdTimo(),['El timó. Sembla que la balena se governa des d\'aquí.'],{oy:-24});
@@ -27455,7 +27455,7 @@ function buildBalCob(){
  const pal=faSpr(24,132,q=>{faE(q,12,128,11,3,'rgba(20,8,0,.4)');R(q,9,4,7,125,'#9a6434');R(q,9,4,2,125,'#c8955a');for(const y of[40,96,118]){R(q,7,y,11,3,'#3c4658');}R(q,6,16,13,5,'#5a3418');disc(q,12,4,3,3,'#e8c56a');});
  M.cosa(4,11,1,1,pal,['El pal major. Fa olor de pi i de sal.'],{sp:60});
  M.cosa(10,11,1,1,pal,['El pal de trinquet.'],{sp:60});
- M.gent('damia','CONTRAMESTRE DAMIÀ',6,9,0,()=>state.got.rv_cob?['Veles hissades! Sa balena navega com mai.','Sa capitana t\'espera dins sa seva cambra.']:['Atenció a coberta! Sense veles hissades, d\'aquí no se mou ningú.','Sa darrera prova: la {r}vocal neutra{/r} i la {r}narració{/r}.','Cada resposta bona estira una mica més sa corda. Endavant!'],'cob');
+ M.gent('damia','CONTRAMESTRE DAMIÀ',6,9,0,()=>state.got.rv_cob?['Veles hissades! La balena navega com mai.','La capitana t\'espera dins la seva cambra.']:['Atenció a coberta! Sense veles hissades, d\'aquí no se mou ningú.','La darrera prova: la {r}vocal neutra{/r} i la {r}narració{/r}.','Cada resposta bona estira una mica més la corda. Endavant!'],'cob');
  rbSortida(M,{to:'bal_cuina',x:7,y:5,dir:0});
  const L=[[24,92],[216,92],[24,220],[216,220]];let hissa=null;
  M.under.push((c,cx,cy,t)=>{
@@ -27505,7 +27505,7 @@ function buildBalCambra(){
  R(g,12,16,32,40,'#2a170c');R(g,14,18,28,36,'#e8d8a8');for(const [x,y] of[[18,24],[26,32],[34,26],[30,44],[20,42]]){disc(g,x,y,4,3,'#a8b86a');R(g,x,y,1,1,'#c8303a');}lnR(g,18,24,26,32,1,'#c8303a');lnR(g,26,32,34,26,1,'#c8303a');lnR(g,34,26,30,44,1,'#c8303a');
  for(let i=0;i<6;i++){const x=196+(i%2)*18,y=14+(i/2|0)*15;disc(g,x,y,7,7,'#2a170c');disc(g,x,y,6,6,'#e8c56a');disc(g,x,y,4,4,RCD_REC[i][1]);R(g,x-2,y-2,2,1,'#ffffff');}
  const cadira=faSpr(40,48,q=>{faE(q,20,44,18,4,'rgba(20,8,0,.45)');R(q,6,8,28,30,'#6a1a2a');disc(q,20,10,14,9,'#6a1a2a');R(q,9,11,22,24,'#8a2a3a');for(let y=15;y<34;y+=7)for(let x=13;x<30;x+=7)R(q,x,y,2,2,'#e8c56a');for(const x of[4,33]){R(q,x,24,3,18,'#c8982e');disc(q,x+1.5,23,3,3,'#ffe08a');}R(q,6,36,28,5,'#5a1420');R(q,8,41,3,5,'#4a2a14');R(q,29,41,3,5,'#4a2a14');disc(q,20,3,4,4,'#e8c56a');});
- M.cosa(6,7,3,2,cadira,['Una cadira d\'esquena, amb el respatller ben alt.','Una veu: «Ja ets aquí?! Nyam... Encara no tenc es combat preparat!»',()=>'«Torna prest. I no miris! Que si me veus, se\'n va sa sorpresa.»'],{oy:-14});
+ M.cosa(6,7,3,2,cadira,['Una cadira d\'esquena, amb el respatller ben alt.','Una veu: «Ja ets aquí?! Nyam... Encara no tenc el combat preparat!»',()=>'«Torna prest. I no miris! Que si me veus, se\'n va la sorpresa.»'],{oy:-14});
  const escriptori=faSpr(48,32,q=>{faE(q,24,29,23,3,'rgba(20,8,0,.4)');R(q,2,12,44,8,'#8a4a2a');R(q,2,12,44,2,'#c8804a');for(const x of[4,40])R(q,x,20,4,10,'#5a3018');R(q,7,7,18,7,'#f0e4bc');for(let y=9;y<13;y+=2)R(q,9,y,13,1,'#8a6a4a');disc(q,33,8,5,5,'#c8982e');disc(q,33,8,3,3,'#e8f4f8');R(q,32,5,1,4,'#c8303a');R(q,40,4,4,9,'#f4f0e4');R(q,41,1,2,3,'#ffb02e');});
  M.cosa(2,9,3,1,escriptori,['El quadern de bitàcola. La darrera línia diu: «Preparar el combat. (Demà.)»'],{oy:-14});
  const llit=faSpr(48,48,q=>{faE(q,24,45,23,3,'rgba(20,8,0,.4)');R(q,0,6,4,40,'#6a4020');R(q,44,6,4,40,'#6a4020');R(q,3,22,42,20,'#f4ecd4');R(q,3,28,42,14,'#24447a');for(let x=8;x<44;x+=8)for(let y=31;y<40;y+=6)R(q,x,y,2,2,'#e8c56a');faE(q,13,24,8,4,'#ffffff');R(q,0,4,48,6,'#8a2a3a');for(let x=2;x<46;x+=6)disc(q,x+2,11,3,2,'#8a2a3a');R(q,0,4,48,2,'#e8c56a');});
@@ -27536,7 +27536,7 @@ function buildBalCambra(){
 }
 /* ===================== DINS LA BALENA: LES TRES PROVES AMB ELS LLETRAMONS ===================== */
 const RV_N=12,RV_MAX=3,RV_LV={bod:42,cui:43,cob:44};
-const RV_NOM={bod:'LA PROVA DE L\'ÀNCORA',cui:'LA PROVA DE S\'OLLA',cob:'LA PROVA DE LES VELES'};
+const RV_NOM={bod:'LA PROVA DE L\'ÀNCORA',cui:'LA PROVA DE L\'OLLA',cob:'LA PROVA DE LES VELES'};
 const RV_INTRO={bod:'{r}Adjectius{/r} i {r}descripció{/r}. Cada encert puja una baula. Dotze preguntes i, com a màxim, {r}tres{/r} errades.',
  cui:'{r}Registres{/r} i {r}accentuació{/r}. Cada encert és un ingredient. Dotze preguntes i, com a màxim, {r}tres{/r} errades.',
  cob:'{r}Vocal neutra{/r} i {r}narració{/r}. Cada encert estira la corda. Dotze preguntes i, com a màxim, {r}tres{/r} errades.'};
@@ -27586,7 +27586,7 @@ const RV_Q={bod:[[
  ['«V_NTADA» (ve de «vent»). Quina lletra hi va?',['E','A'],'Vent, ventada.']],[
  ['Qui conta la història dins el text és el...',['NARRADOR','AUTOR','LECTOR'],'L\'autor l\'escriu; el narrador la conta.'],
  ['Plantejament, nus i...',['DESENLLAÇ','RESUM','TÍTOL'],'És on se resol el conflicte.'],
- ['«Vaig obrir sa porta i vaig tremolar.» El narrador parla en...',['1a PERSONA','3a PERSONA'],'Els verbs diuen «jo».'],
+ ['«Vaig obrir la porta i vaig tremolar.» El narrador parla en...',['1a PERSONA','3a PERSONA'],'Els verbs diuen «jo».'],
  ['El narrador que sap què pensen tots és...',['OMNISCIENT','OBSERVADOR','TESTIMONI'],'Ho sap tot.'],
  ['En quina part apareix el conflicte?',['NUS','DESENLLAÇ','TÍTOL'],'El nus és l\'embolic.'],
  ['Un personatge que canvia al llarg de la història és...',['RODÓ','PLA'],'El pla no canvia.'],
@@ -27756,10 +27756,10 @@ async function rvRun(k,n,practice){
  setMusic(mapTrack());
  const fi=()=>{n.talking=false;n.dir=n.dir0;W.intro=false;};
  if(practice)return wOpen(n.name,pass?['Molt bé, '+state.name+'! Ho continues dominant.']:['No passa res! Pots tornar-hi quan vulguis.'],fi);
- if(!pass)return wOpen(n.name,['No te desanimis! Repassa es teu {r}QUADERN{/r} i torna-ho a provar.'],fi);
- wOpen(n.name,{bod:['L\'{r}àncora{/r} és a dalt! S\'escotilla ja és oberta.','Puja a sa cuina. I recorda: amb un lletramon {r}diferent{/r}.'],
-  cui:['Quin dinar! Ja pots pujar a {r}coberta{/r}.','Si te demanen res de sa compota... tu no saps res.'],
-  cob:['{r}Veles hissades!{/r} Has superat es tres pisos.','S\'ha obert {r}sa cambra de sa capitana{/r}, a popa. T\'espera dins!']}[k],fi);
+ if(!pass)return wOpen(n.name,['No te desanimis! Repassa el teu {r}QUADERN{/r} i torna-ho a provar.'],fi);
+ wOpen(n.name,{bod:['L\'{r}àncora{/r} és a dalt! L\'escotilla ja és oberta.','Puja a la cuina. I recorda: amb un lletramon {r}diferent{/r}.'],
+  cui:['Quin dinar! Ja pots pujar a {r}coberta{/r}.','Si te demanen res de la compota... tu no saps res.'],
+  cob:['{r}Veles hissades!{/r} Has superat els tres pisos.','S\'ha obert {r}la cambra de la capitana{/r}, a popa. T\'espera dins!']}[k],fi);
 }
 function rvOfereix(n,k){
  const fet=!!(state.got||{})['rv_'+k];
@@ -27800,7 +27800,7 @@ const RVN_LLOC=['gym1','d_throne','carpa','mv_tron','puig_tron','neo_cim'];
 const RVN_REC=['La balena recorda {r}Vila Adjectiu{/r}...','...el castell de la {r}Ciutat Detall{/r}...','...la carpa de la {r}Fira{/r}...','...el castell de {r}Poble Tònic{/r}...','...el palau de gel de {r}Puig Nevat{/r}...','...i la torre de {r}Neorelat{/r}.'];
 const rvnEntre=r=>{const a=[RVN_REC[r]];
  if(r===3)a.push('Na Nora: «Uf, quins nervis... Perdona, que faig una culleradeta de {r}compota{/r}.» NYAM!','Na Nora: «Ara sí. Seguim!»');
- if(r===5){sfx('evodone');a.push('Na Nora: «Aquest és es darrer. L\'he criat amb contes cada vespre.»','Tot el teu equip fa un passa endavant: {r}avui lluitau tots plegats{/r}!');}
+ if(r===5){sfx('evodone');a.push('Na Nora: «Aquest és el darrer. L\'he criat amb contes cada vespre.»','Tot el teu equip fa un passa endavant: {r}avui lluitau tots plegats{/r}!');}
  return a;};
 const RVN_PRE=['Sí, '+'{nom}'+'. Som jo. Som na Nora... i també som la {r}capitana{/r} de la balena.','T\'ho vaig amagar perquè el professor Jaume m\'havia xerrat tant de tu que et volia veure amb els meus propis ulls.','T\'he vist caminar, estudiar i ajudar tothom. I no exagerava gens.','Ara he de saber si la balena t\'ha d\'entregar la {r}MEDALLA RECORD{/r}.','Serà un repàs de {r}tot{/r} el viatge: sis lletramons, vint-i-quatre preguntes i, com a màxim, {r}cinc{/r} errades.'];
 const rvnPre=()=>RVN_PRE.map(s=>s.replace('{nom}',state.name));
@@ -27846,9 +27846,9 @@ function rvnEscena(){
  const carta=(k,s)=>()=>{RVN.card=k;RVN.t0=W.tick;mvSo([['triangle',523,0,.18,.06],['triangle',784,.12,.3,.05]]);return s;};
  [0,3,7,10].forEach((s,i)=>ntNota(s-12,i*190));
  setTimeout(()=>{wOpen('???',['...Ja ets aquí. No te giris encara.','Te\'n recordes, de tot el camí?',
-  carta(1,'«Uf, uf... Quina correguda! Com ha anat es viatge?»'),
+  carta(1,'«Uf, uf... Quina correguda! Com ha anat el viatge?»'),
   carta(2,'«I aviat, tu i jo ens haurem d\'enfron... de {r}BERENAR{/r}!»'),
-  carta(3,'«Eh?! Ja ets aquí?! Encara no tenc es combat preparat!»'),
+  carta(3,'«Eh?! Ja ets aquí?! Encara no tenc el combat preparat!»'),
   ()=>{RVN.card=0;RVN.lloro=W.tick;mvSo([['square',880,0,.12,.05,1320],['square',990,.16,.12,.05,660],['square',880,.34,.2,.05,1320]]);return 'El lloro: «{r}NORA! COMPOTA! NORA! COMPOTA!{/r}»';},
   '...Lloro xivato.'],()=>{
    RVN.lloro=0;RVN.gira=W.tick;sfx('boo');
@@ -27948,9 +27948,9 @@ function rvAbracada(n){
    wOpen('MARE',[state.name+'!! Ets tu! Ai, vine aquí, que t\'he d\'abraçar ben fort!',
     'T\'he '+(elle?'vista':'vist')+' a la festa de Cala Record, però hi havia tanta gent que no m\'hi he pogut acostar. He partit prest per tenir-te la casa a punt.',
     '{r}Set medalles{/r}! Quan vares sortir per aquella porta no sabies ni com agafar un lletramon...',
-    'Estic tan contenta i tan orgullosa de tu que me cauen ses llàgrimes.',
+    'Estic tan contenta i tan orgullosa de tu que me cauen les llàgrimes.',
     'I mira '+lm+'! Com ha crescut! Segur que t\'ha fet molt bona companyia.',
-    'Aquest vespre te faré es teu plat preferit, '+(elle?'nineta meva':'fill meu')+'.',
+    'Aquest vespre te faré el teu plat preferit, '+(elle?'nineta meva':'fill meu')+'.',
     'Però primer ves a {r}l\'institut{/r}: el {r}Prof. Jaume{/r} demana per tu des d\'aquest matí. Mostra-li el diploma!'],()=>{
     g.fi_mare=1;try{putSave();}catch(e){}RVM.fx=0;
     const fi=()=>{n.dir=dir0;n.moving=false;const k=M.top.indexOf(fx);if(k>=0)M.top.splice(k,1);delete M.cam;RVM.on=false;W.intro=false;setMusic(mapTrack());};
@@ -27970,7 +27970,7 @@ function rvNotaAuto(){
  if(WM.id==='desp'){
   if(g.desp_buit)return false;
   g.desp_buit=1;try{putSave();}catch(e){}W.held=[];W.intro=true;sfx('ok');
-  wOpen('',['...El despatx és buit.','La cadira està enretirada i sa tassa de cafè encara fumeja. On deu ser el Prof. Jaume?'],()=>{W.intro=false;});return true;}
+  wOpen('',['...El despatx és buit.','La cadira està enretirada i la tassa de cafè encara fumeja. On deu ser el Prof. Jaume?'],()=>{W.intro=false;});return true;}
  if(!g.desp_buit)return false;
  const n=WM.npcs.find(o=>o.id==='prof');if(!n)return false;rvProfe(n);return true;
 }
@@ -28125,7 +28125,7 @@ function rcdSiurell(n){
   if(!state.got.jaume_nota)return;
   wAsk('La travessia és llarga. Estàs '+(state.char===1?'preparada':'preparat')+' per partir?',yes=>{
    W.intro=true;W.held=[];
-   setTimeout(()=>{n.talking=true;wOpen(n.name,yes?['Per cert... en {r}Jaume{/r} va partir amb molta pressa. {r}Massa{/r} pressa.',xiula('Idò puja puja, que partim! Fiuuuuuu!')]:[xiula('Cap pressa. Jo t\'esper aquí, fent sonar es siurell.')],()=>{n.talking=false;if(yes)rcdSalpada();else W.intro=false;});},250);
+   setTimeout(()=>{n.talking=true;wOpen(n.name,yes?['Per cert... en {r}Jaume{/r} va partir amb molta pressa. {r}Massa{/r} pressa.',xiula('Idò puja puja, que partim! Fiuuuuuu!')]:[xiula('Cap pressa. Jo t\'esper aquí, fent sonar el siurell.')],()=>{n.talking=false;if(yes)rcdSalpada();else W.intro=false;});},250);
   },n.name);
  };
 }
@@ -28341,12 +28341,12 @@ function lliParada(nom,c1,genere){
   const w=Math.max(30,fcPixW(nom,1)+8),x=31-(w>>1);R(g,x-1,0,w+2,11,'#6a4224');R(g,x,1,w,9,'#fff4d0');mvText(g,31-(fcPixW(nom,1)>>1),3,nom,'#4a2410',1);});
 }
 const LLI_PARADES=[
- ['GELATS','#f08ab0',9,6,'geler','PEP EL GELER',g=>{for(let i=0;i<5;i++){const x=12+i*10;R(g,x-4,36,9,6,'#d8d8e4');disc(g,x,36,4,4,['#ff9ac0','#fff0b0','#8a5a3a','#b0e8a0','#c8a0ff'][i]);}},'GELATS FRESCS!',['Gelat d\'ametla, de llimona o de vainilla?','Just davant es gratacel, es gelat té més bon gust.']],
- ['ENSAÏMADES','#c8682a',32,6,'pastissera','MADÒ CATALINA',g=>{for(const [x,y] of[[14,37],[31,35],[48,37],[23,30],[40,30]]){disc(g,x,y,7,4,'#e0a858');disc(g,x,y-1,5,3,'#f0c880');disc(g,x,y-1,1,1,'#a86a28');for(let i=-4;i<5;i+=3)R(g,x+i,y-3,1,1,'#ffffff');}},'CALENTETES!',['Ensaïmades acabades de fer! N\'hi ha per a tots es campions.','Menja\'n una abans d\'entrar, que amb sa panxa buida no se pensa.']],
+ ['GELATS','#f08ab0',9,6,'geler','PEP EL GELER',g=>{for(let i=0;i<5;i++){const x=12+i*10;R(g,x-4,36,9,6,'#d8d8e4');disc(g,x,36,4,4,['#ff9ac0','#fff0b0','#8a5a3a','#b0e8a0','#c8a0ff'][i]);}},'GELATS FRESCS!',['Gelat d\'ametla, de llimona o de vainilla?','Just davant el gratacel, el gelat té més bon gust.']],
+ ['ENSAÏMADES','#c8682a',32,6,'pastissera','MADÒ CATALINA',g=>{for(const [x,y] of[[14,37],[31,35],[48,37],[23,30],[40,30]]){disc(g,x,y,7,4,'#e0a858');disc(g,x,y-1,5,3,'#f0c880');disc(g,x,y-1,1,1,'#a86a28');for(let i=-4;i<5;i+=3)R(g,x+i,y-3,1,1,'#ffffff');}},'CALENTETES!',['Ensaïmades acabades de fer! N\'hi ha per a tots els campions.','Menja\'n una abans d\'entrar, que amb la panxa buida no se pensa.']],
  ['LLIBRES','#3a8a6a',5,12,'llibretera','NA NEUS LA LLIBRETERA',g=>{for(let i=0;i<13;i++){const x=10+i*3.4,h=8+(i*7)%6;R(g,x|0,39-h,3,h,['#c8303a','#2a6ab8','#e8a02a','#3aa858','#8a4ab8'][i%5]);R(g,x|0,41-h,3,1,'#ffe9a0');}R(g,12,24,40,2,'#a8774a');for(let i=0;i<7;i++)R(g,14+i*5,27,4,5,['#e8506a','#38b8e8','#ffd23a'][i%3]);},'LLIBRES!',['Gramàtiques, rondalles i diccionaris. Un bon repàs mai no fa nosa!','Jo llegesc fins i tot quan venc.']],
- ['RECORDS','#3a6ab8',36,12,'firaire','EN TOFOL FIRAIRE',g=>{for(let i=0;i<5;i++){const x=12+i*10;disc(g,x,35,4,4,'#c8982e');disc(g,x,35,2,2,['#f09a28','#9a58d0','#e8506a','#3ab060','#38b8e8'][i]);R(g,x-1,28,2,4,'#e8506a');}R(g,13,24,36,2,'#a8774a');},'INSÍGNIES!',['Banderins i insígnies de sa Lliga! Per a ca teva i per a sa padrina.','Sa més venuda és sa de ses sis estàtues.']],
- ['LLIMONADA','#e8b830',16,31,'llimonera','NA BEL LA LLIMONERA',g=>{disc(g,19,33,8,9,'#d8f4ff');disc(g,19,35,7,7,'#ffe85a');R(g,13,24,13,3,'#c8982e');for(const x of[35,43,51]){R(g,x-3,32,6,9,'#d8f4ff');R(g,x-2,35,4,5,'#ffe85a');R(g,x,26,1,8,'#e8506a');}},'LLIMONADA!',['Ben fresqueta! Per passar es nirvis abans des combat.']],
- ['GLOBUS','#e8506a',25,31,'globera','NA AINA DES GLOBUS',g=>{for(const [x,y,c] of[[17,32,'#f09a28'],[27,28,'#9a58d0'],[37,33,'#3ab060'],[46,29,'#38b8e8']]){lnR(g,x,y+6,31,40,1,'#8a8a9a');disc(g,x,y,5,6,c);R(g,x-2,y-3,2,2,'#ffffff');}},'GLOBUS!',['Un globus de cada color, com ses estàtues! Aferra\'l fort, que s\'envola.']]];
+ ['RECORDS','#3a6ab8',36,12,'firaire','EN TOFOL FIRAIRE',g=>{for(let i=0;i<5;i++){const x=12+i*10;disc(g,x,35,4,4,'#c8982e');disc(g,x,35,2,2,['#f09a28','#9a58d0','#e8506a','#3ab060','#38b8e8'][i]);R(g,x-1,28,2,4,'#e8506a');}R(g,13,24,36,2,'#a8774a');},'INSÍGNIES!',['Banderins i insígnies de la Lliga! Per a ca teva i per a la padrina.','La més venuda és la de les sis estàtues.']],
+ ['LLIMONADA','#e8b830',16,31,'llimonera','NA BEL LA LLIMONERA',g=>{disc(g,19,33,8,9,'#d8f4ff');disc(g,19,35,7,7,'#ffe85a');R(g,13,24,13,3,'#c8982e');for(const x of[35,43,51]){R(g,x-3,32,6,9,'#d8f4ff');R(g,x-2,35,4,5,'#ffe85a');R(g,x,26,1,8,'#e8506a');}},'LLIMONADA!',['Ben fresqueta! Per passar els nirvis abans del combat.']],
+ ['GLOBUS','#e8506a',25,31,'globera','NA AINA DELS GLOBUS',g=>{for(const [x,y,c] of[[17,32,'#f09a28'],[27,28,'#9a58d0'],[37,33,'#3ab060'],[46,29,'#38b8e8']]){lnR(g,x,y+6,31,40,1,'#8a8a9a');disc(g,x,y,5,6,c);R(g,x-2,y-3,2,2,'#ffffff');}},'GLOBUS!',['Un globus de cada color, com les estàtues! Aferra\'l fort, que s\'envola.']]];
 /* la vida de l'illa: paradetes, venedors, músic, nins i banderetes */
 function lliVida(M,obj,llums){
  const npcs=[];
@@ -28357,20 +28357,20 @@ function lliVida(M,obj,llums){
   const dreta=x<22,vx=dreta?x+3:x-1;
   posa(id,qui,vx,y+1,0,frases,{fx:crida(crit.replace(/Í/g,'I'),'#ffe27a',x*37)});
   llums.push([x*16+24,y*16,34,'255,220,140']);}
- posa('xeremier','EN BIEL XEREMIER',17,19,0,[()=>{[7,7,9,11,12,11,9,7,4,7].forEach((v,i)=>ntNota(v,i*170));return 'Ses xeremies sonen per rebre es campions!';},'Quan qualcú guanya sa Lliga, toc fins que no me queda alè.'],
+ posa('xeremier','EN BIEL XEREMIER',17,19,0,[()=>{[7,7,9,11,12,11,9,7,4,7].forEach((v,i)=>ntNota(v,i*170));return 'Les xeremies sonen per rebre els campions!';},'Quan qualcú guanya la Lliga, toc fins que no me queda alè.'],
   {fx:(c,X,Y,n,t)=>{if(!n.talking)mvNotes(c,X-2,Y-6,t,['#ffe27a','#8ae8ff','#ff9ab8'],14);}});
- posa('ninbandera','NIN DE SA BANDERA',17,28,3,['Jo de gran vull ser campió de sa Lliga Lletramon!','M\'he après tots ets accents. Bé... quasi tots.'],{wander:2,back:0,fx:crida('VISCA!','#8ae8ff',130)});
- posa('ninafan','NINA ADMIRADORA',27,28,2,['Tu ets qui té ses set medalles? Uaaala!','Quan entris al gratacel, jo cridaré des d\'aquí.'],{wander:2,back:0,fx:(c,X,Y,n,t)=>{if(t%70<12)tpEspurna(c,X+18,Y+6,'#ffffff');if(!n.talking&&t%420<70)neCrit(c,X,Y-6,'AUTOGRAF!','#ff9ab8');}});
- posa('veterana','CAMPIONA FRANCINA',15,25,3,['Jo vaig guanyar sa Lliga fa quaranta anys. Encara record es nirvis de sa porta!','Un consell: llegeix sa pregunta sencera abans de contestar.'],
+ posa('ninbandera','NIN DE LA BANDERA',17,28,3,['Jo de gran vull ser campió de la Lliga Lletramon!','M\'he après tots els accents. Bé... quasi tots.'],{wander:2,back:0,fx:crida('VISCA!','#8ae8ff',130)});
+ posa('ninafan','NINA ADMIRADORA',27,28,2,['Tu ets qui té les set medalles? Uaaala!','Quan entris al gratacel, jo cridaré des d\'aquí.'],{wander:2,back:0,fx:(c,X,Y,n,t)=>{if(t%70<12)tpEspurna(c,X+18,Y+6,'#ffffff');if(!n.talking&&t%420<70)neCrit(c,X,Y-6,'AUTOGRAF!','#ff9ab8');}});
+ posa('veterana','CAMPIONA FRANCINA',15,25,3,['Jo vaig guanyar la Lliga fa quaranta anys. Encara record els nirvis de la porta!','Un consell: llegeix la pregunta sencera abans de contestar.'],
   {fx:(c,X,Y,n,t)=>{if(t%90<14)tpEspurna(c,X+9,Y+18,'#ffe9a0');}});
  /* els aspirants nerviosos: tremolen, suen i no poden estar quiets */
  const nervi=(frases,col,fase)=>(c,X,Y,n,t)=>{
   if(!n.moving&&!n.talking)n.px=n.tx+(((t>>1)&1)?.045:-.045);else if(!n.moving)n.px=n.tx;
   for(const [dx,f] of[[-2,0],[17,23]]){const u=((t+f)%46)/46;if(u<.7){R(c,Math.round(X+dx),Math.round(Y+2+u*12),2,3,'#bfe8ff');R(c,Math.round(X+dx),Math.round(Y+2+u*12),1,1,'#ffffff');}}
   if(!n.talking&&(t+fase)%210<75)neCrit(c,X,Y-8,frases[(((t+fase)/210)|0)%frases.length],col);};
- posa('nervios','ASPIRANT JOANET',24,22,0,['Ai, ai, ai... i si me quedo en blanc? Era aguda, plana o esdrúixola?','He repassat es quadern set vegades. O vuit. Ja no ho sé!'],
+ posa('nervios','ASPIRANT JOANET',24,22,0,['Ai, ai, ai... i si me quedo en blanc? Era aguda, plana o esdrúixola?','He repassat el quadern set vegades. O vuit. Ja no ho sé!'],
   {wander:2,back:0,idle:t=>[0,1,0,2][((t/5)|0)%4],fx:nervi(['AI AI AI!','I SI FALL?','QUIN NIRVI!'],'#ffe27a',0)});
- posa('nerviosa','ASPIRANT LAIETA',17,21,3,['No me parlis, no me parlis... que repàs es adjectius!','Fa tres hores que mir ses portes. Encara no s\'obren. Millor... o pitjor?'],
+ posa('nerviosa','ASPIRANT LAIETA',17,21,3,['No me parlis, no me parlis... que repàs els adjectius!','Fa tres hores que mir les portes. Encara no s\'obren. Millor... o pitjor?'],
   {idle:t=>((t/7)|0)&1,fx:nervi(['UIX...','RESPIRA!','MARE MEVA!'],'#ffd0e0',105)});
  fixNpcs(npcs);
  /* banderetes i globus que s'escapen */
@@ -28989,13 +28989,13 @@ const pobRegals=()=>faSpr(34,28,g=>{faE(g,17,25,15,2.4,'rgba(0,0,0,.28)');
  for(const [x,y,w,h,c,l] of[[2,12,14,13,'#3a8ad0','#ffd23a'],[17,9,15,16,'#e5484d','#ffffff'],[8,2,12,10,'#6ad07a','#9a3ad0']]){R(g,x-1,y-1,w+2,h+2,'#2b2230');R(g,x,y,w,h,c);R(g,x,y,w,2,'rgba(255,255,255,.35)');R(g,x+(w>>1)-1,y,3,h,l);R(g,x,y+(h>>1)-1,w,2,l);disc(g,x+(w>>1)-2,y-2,2,1,l);disc(g,x+(w>>1)+3,y-2,2,1,l);}});
 /* —— qui hi ha a la festa —— */
 const pobGent=()=>{const nom=state.name,cp=pobTr('campió','campiona');return[
- {id:'pt_mare',name:'MARE',pal:'mom',tx:7,ty:10,l:[nom+'!! '+pobTr('El meu nin és el campió','La meva nina és la campiona')+' de la Lliga! Ja ho sap tot el carrer... i la peixatera, i el carter!','Enhorabona, '+pobTr('fill meu','filla meva')+'. He fet {r}ensaïmades{/r} per a tothom, i estic tan orgullosa que no me cap dins es pit!']},
+ {id:'pt_mare',name:'MARE',pal:'mom',tx:7,ty:10,l:[nom+'!! '+pobTr('El meu nin és el campió','La meva nina és la campiona')+' de la Lliga! Ja ho sap tot el carrer... i la peixatera, i el carter!','Enhorabona, '+pobTr('fill meu','filla meva')+'. He fet {r}ensaïmades{/r} per a tothom, i estic tan orgullosa que no me cap dins el pit!']},
  {id:'pt_narr',name:'GRAN NARRADOR',pal:'ne_neo_narr',tx:10,ty:9,l:['«I així, '+nom+' va tornar al poble on tot havia començat...»','Quin {r}desenllaç{/r}! Enhorabona. Però els bons personatges sempre tenen un altre capítol.']},
  {id:'pt_comte',name:'COMTE DESCRIPTUS',pal:'comte',tx:18,ty:9,l:['Muahaha... {r}Enhorabona{/r}! He sortit del castell de dia només per tu. Duc crema solar factor cinquanta.','Com descriuria aquest moment? Lluminós, renouer i... {r}preciós{/r}. Ho sé, som ben subjectiu!']},
- {id:'pt_baro',name:'BARÓ ÀTON',pal:'mv_baro',tx:21,ty:9,l:[pobTr('Enhorabona! Cam-{r}PIÓ{/r}: aguda acabada en vocal... i amb l\'accent ben posat!','Enhorabona! Cam-pi-{r}O{/r}-na: plana acabada en vocal... i sense cap accent!'),'He mirat dins es sac i no me n\'he duit cap. Paraula de baró!']},
+ {id:'pt_baro',name:'BARÓ ÀTON',pal:'mv_baro',tx:21,ty:9,l:[pobTr('Enhorabona! Cam-{r}PIÓ{/r}: aguda acabada en vocal... i amb l\'accent ben posat!','Enhorabona! Cam-pi-{r}O{/r}-na: plana acabada en vocal... i sense cap accent!'),'He mirat dins el sac i no me n\'he duit cap. Paraula de baró!']},
  {id:'pt_mestra',name:'MESTRA GRAN',pal:'v_lider',tx:5,ty:13,l:['Enhorabona, '+nom+'! Vares començar al meu terrat amb quatre adjectius comptats...','I ara en necessitaria cent per parlar de tu: {r}valent'+pobTr('','a')+'{/r}, {r}constant{/r}, {r}despert'+pobTr('','a')+'{/r}... Quin goig!']},
  {id:'pt_varius',name:'MESTRE VARIUS',pal:'fc_varius_p',tx:11,ty:13,l:['{r}Enhorabona{/r}, felicitats, visca, olé tu! Cadascú ho diu a la seva manera, i tots tenen raó.','En registre formal: «Rebi la meva més sincera felicitació». En col·loquial: «{r}Ets la bomba!{/r}»']},
- {id:'pt_jaume',name:'PROF. JAUME',pal:'jaume',tx:14,ty:13,l:['Enhorabona una altra vegada, '+cp+'! Veus com hi havia qualque cosa preparada?','Saps què? Ara que ja no tenc sa feina de Campió, estic molt més {r}tranquil{/r}. Anit vaig dormir vuit hores i tot!','I tenc més temps per preparar una cosa nova... el {r}Lletramon CG{/r}!','Xst! De moment no puc contar res més. Vés, vés a gaudir de la festa!']},
+ {id:'pt_jaume',name:'PROF. JAUME',pal:'jaume',tx:14,ty:13,l:['Enhorabona una altra vegada, '+cp+'! Veus com hi havia qualque cosa preparada?','Saps què? Ara que ja no tenc la feina de Campió, estic molt més {r}tranquil{/r}. Anit vaig dormir vuit hores i tot!','I tenc més temps per preparar una cosa nova... el {r}Lletramon CG{/r}!','Xst! De moment no puc contar res més. Vés, vés a gaudir de la festa!']},
  {id:'pt_nora',name:'NORA',pal:'guide',tx:18,ty:13,l:['Enhorabona, '+cp+'! Quan et vaig veure sortir del poble ja ho sabia: aquest viatge l\'acabaries {r}dalt de tot{/r}.','He tastat les ensaïmades de ta mare. Totes. Vull dir... una! {r}No ho diguis a ningú.{/r}']},
  {id:'pt_reina',name:'REINA NEUTRA',pal:'mv_reina',tx:22,ty:13,l:['Enhorabona! He davallat de Puig Nevat amb una barra de gel, perquè els refrescs siguin ben frescs.','Me diuen Neutra, però avui no ho som gens: estic {r}contentíssima{/r} per tu!']}];};
 const POB_VEINS={poli:()=>['Enhorabona, '+state.name+'! Avui l\'única norma del poble és {r}passar-ho bé{/r}.','I pensar que un dia et vaig aturar aquí mateix perquè no tenies cap lletramon...'],
@@ -29008,7 +29008,7 @@ function pobDecora(M){
  if(M.pob)return;M.pob=1;
  const posa=(x,y,w,h,spr,msg,o)=>{o=o||{};const s=Array.isArray(spr)?spr[0]:spr;M.O.push({convit:!o.queda,x,y,w,h,img:'',spr,ox:Math.round((w*16-s.width)/2),oy:h*16-s.height+(o.dy||0),sp:o.sp});for(let j=0;j<h;j++)for(let i=0;i<w;i++){M.T[y+j][x+i]='B';M.signs[(x+i)+','+(y+j)]=msg;}};
  for(const n of M.npcs)if(POB_VEINS[n.id]){n.lvell=n.lines;n.lines=POB_VEINS[n.id];n.pob=1;}
- posa(8,10,2,1,pobRoc(),['{r}BUP! BUP, BUP!{/r}',()=>{sfx('item');return 'En {r}Roc{/r} mou sa coa tan fort que quasi s\'enlaira. Està content{r} de veure\'t{/r}!';},'Té sucre a tot es morro. Qui deu haver estat, que ha robat una ensaïmada?'],{sp:7,dy:-1});
+ posa(8,10,2,1,pobRoc(),['{r}BUP! BUP, BUP!{/r}',()=>{sfx('item');return 'En {r}Roc{/r} mou la coa tan fort que quasi s\'enlaira. Està content{r} de veure\'t{/r}!';},'Té sucre a tot el morro. Qui deu haver estat, que ha robat una ensaïmada?'],{sp:7,dy:-1});
  posa(12,15,3,1,pobTaula(),['Un pastís de tres pisos, ensaïmades i refrescs. Dalt de tot hi ha una {r}copa de caramel{/r}!',()=>{sfx('item');return 'Has agafat un tros de pastís. Mmm...!';}],{sp:14});
  posa(16,13,1,1,pobCopa(),['LA COPA DE LA LLIGA LLETRAMON',()=>'«'+state.name+', '+pobTr('campió','campiona')+'.» El nom encara fa olor de nou.'],{sp:16,queda:1});
  posa(23,9,2,1,pobRegals(),['Una muntanya de regals. Tots duen el teu nom!','N\'hi ha un que fa forma de diccionari...']);
@@ -29396,7 +29396,7 @@ function jauCombat(prac){
  if(!BTIMG.jaume){const i=document.querySelector('img[alt="Prof. Jaume"]');BTIMG.jaume=i?i.src:BTIMG.om;}
  setMusic(fileKey('battle')?'battle':'run');
  battleRun(jauNpc(),!!prac).then(r=>{
-  if(prac){setMusic(mapTrack());wOpen('PROF. JAUME',r.pass?['Un altre pic! En Roc demana un descans, i jo també.']:['Gairebé! En Roc mou sa coa: diu que tornis quan vulguis.'],()=>{W.intro=false;W.cool=15;});return;}
+  if(prac){setMusic(mapTrack());wOpen('PROF. JAUME',r.pass?['Un altre pic! En Roc demana un descans, i jo també.']:['Gairebé! En Roc mou la coa: diu que tornis quan vulguis.'],()=>{W.intro=false;W.cool=15;});return;}
   if(r.pass){W.intro=true;jauFinal();return;}
   setMusic(mapTrack());
   wOpen('PROF. JAUME',[r.ok>=22?'Quin combat! T\'ha faltat ben {r}poc{/r}.':'Quin combat! En Roc és {r}un os dur de rosegar{/r}, ja ho has vist.','En Roc diu «bup», que vol dir «bona feina». Repassa el {r}quadern{/r} i torna.','Ja coneixes la norma de la Lliga: {r}si perds un combat, tornes a començar{/r}.'],()=>{campReset();try{putSave();}catch(e){}
@@ -29424,7 +29424,7 @@ function lgJaumeEscena(M){
  const X=7*16+8,Y=8*16,FX={dim:0,vol:0,t0:0,flaix:0,titol:0,on:false};
  const fosc=cv(240,160),dorm=ms=>new Promise(r=>setTimeout(r,ms)),diu=(qui,l)=>new Promise(r=>wOpen(qui,l,r));
  const npc=()=>({id:'jaucamp',name:'PROF. JAUME',pal:'jaume',tx:7,ty:8,dir:0,dir0:0,back:1,wander:0,
-  lines:()=>(state.got||{}).campio?['Enhorabona, '+(state.char===1?'campiona':'campió')+'! En Roc encara té agulletes...','Torna a {r}Poble Tinta{/r}: segur que hi ha qualque cosa preparada.']:['Ja tornes a ser aquí! En {r}Roc 2.0{/r} ja belluga sa coa.','Seran {r}33 preguntes{/r} de tot el que has après. Cada vegada que fallis, un lletramon teu quedarà fora de combat.'],
+  lines:()=>(state.got||{}).campio?['Enhorabona, '+(state.char===1?'campiona':'campió')+'! En Roc encara té agulletes...','Torna a {r}Poble Tinta{/r}: segur que hi ha qualque cosa preparada.']:['Ja tornes a ser aquí! En {r}Roc 2.0{/r} ja belluga la coa.','Seran {r}33 preguntes{/r} de tot el que has après. Cada vegada que fallis, un lletramon teu quedarà fora de combat.'],
   after(){const g=state.got||{};if(g.campio)wAsk('Vols tornar a veure la foto?',y=>{if(y)jauFoto(()=>{W.intro=false;W.cool=15;});},'PROF. JAUME');else wAsk('Estàs a punt per al combat final?',y=>{if(y)jauCombat();else W.cool=20;},'PROF. JAUME');}});
  const posaNpc=ty=>{let n=M.npcs.find(o=>o.id==='jaucamp');if(!n){n=npc();n.ty=ty||8;fixNpcs([n]);M.npcs.push(n);}return n;};
  const passa=async(x,y)=>{stepTo(x,y);while(W.p.moving&&WM===M)await dorm(30);await dorm(20);};
@@ -29439,9 +29439,9 @@ function lgJaumeEscena(M){
   P.dir=2;await dorm(500);
   await diu(jo,['Sis pilars que brillen, un per cada prova que he superat. I quins mussols d\'or més seriosos!']);
   P.dir=3;await dorm(500);
-  await diu(jo,['Sa catifa, es pebeters, es llibre antic... i constel·lacions pintades en terra.']);
+  await diu(jo,['La catifa, els pebeters, el llibre antic... i constel·lacions pintades en terra.']);
   P.dir=1;await dorm(500);
-  await diu(jo,['I allà dalt, davall sa lluna, sa {r}copa de la Lliga{/r}.','És estrany... No hi havia estat mai, però tot el que hi veig me resulta {r}familiar{/r}.']);
+  await diu(jo,['I allà dalt, davall la lluna, la {r}copa de la Lliga{/r}.','És estrany... No hi havia estat mai, però tot el que hi veig me resulta {r}familiar{/r}.']);
   /* silenci i la veu */
   setMusic(null);await dorm(500);FX.on=true;for(let i=1;i<=10;i++){FX.dim=i*.035;await dorm(60);}
   sfx('bump');await dorm(700);
@@ -29750,7 +29750,7 @@ function rvComiat(){
   setTimeout(()=>wOpen('NORA',['Quin diploma més ben guanyat! Però el viatge encara no s\'ha acabat.',
     'Ara vés a l\'{r}institut de Poble Tinta{/r} i mostra\'l a en {r}Jaume{/r}.',
     'Només amb el seu vist i plau podràs anar a la {r}Lliga{/r}.',
-    'Pots tornar-hi volant amb el {r}mapa{/r}. I si et demana per jo... de sa compota, ni una paraula!'],()=>{if(n)n.talking=false;W.intro=false;W.cool=20;}),350);
+    'Pots tornar-hi volant amb el {r}mapa{/r}. I si et demana per jo... de la compota, ni una paraula!'],()=>{if(n)n.talking=false;W.intro=false;W.cool=20;}),350);
  });
 }
 /* —— el diploma —— */
@@ -33513,7 +33513,7 @@ const QNEU=[
   tx:"És com sonen la a i la e àtones en el català oriental. Per això «Pauet» (de Pau) i «peuet» (de peu) sonen exactament igual.\nPer no confondre-les quan escrivim, cal tenir en compte unes quantes regles.",
   ex:['Pauet (de Pau)','peuet (de peu)'],
   says:["La {r}vocal neutra{/r}, que s'escriu {r}[ə]{/r}, és com sonen la {r}a{/r} i la {r}e{/r} quan són {r}àtones{/r}.",
-   "Passa en tot el català oriental, o sigui que també a ses Illes.",
+   "Passa en tot el català oriental, o sigui que també a les Illes.",
    "Escolta: {r}Pauet{/r}, que és un Pau petit, i {r}peuet{/r}, un peu petit. Sonen exactament igual!",
    "Per escriure bé i no confondre-les hi ha unes quantes regles. Les aniràs aprenent una a una."]},
  {id:'v_lexema',s:'El primitiu',t:'AL LEXEMA: EL PRIMITIU',
@@ -33758,7 +33758,7 @@ const NEO_HOLA={
  irina:'Vine, que t\'ho pint a l\'aire perquè ho vegis.',
  hug:'Ejem! Això sí que m\'ho sé sense apuntador. Atenció, públic!',
  ursula:'Xsss... t\'ho diré fluixet, que els llibres volen sentir-ho.',
- nil:'Deix sa soldadora i t\'ho explic. Per fabricar històries s\'han de saber les peces!',
+ nil:'Deix la soldadora i t\'ho explic. Per fabricar històries s\'han de saber les peces!',
  damia:'Mentre la pel·lícula està aturada, et faig una sessió de teoria.',
  oleguer:'Aquest tren té tres estacions. Puja, que t\'ho explic!'};
 const neoTeoria=(id,despres)=>()=>{const g=state.got,hola=NEO_HOLA[id.slice(4)];
