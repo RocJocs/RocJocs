@@ -2,6 +2,40 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
+<script>
+/* L'adreça bona és rocjocs.com: qui ve de l'antiga (o de www) hi passa, i la partida hi va amb ell. */
+(function(){
+var NOVA='https://rocjocs.com',h=location.host,vella=h==='rocjocs.github.io'&&location.pathname.indexOf('/RocJocs')===0,K='lletramon-save';
+function llig(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function posa(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+if(vella||h==='www.rocjocs.com'){
+ if(navigator.onLine===false)return; /* sense internet, el joc guardat a l'aparell continua funcionant aquí */
+ var d={p:llig(K),t:llig('rj-theme'),a:location.hash.length<60?location.hash.slice(1):''},c='';
+ if(d.p||d.t)try{c='#rj='+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}catch(e){}
+ location.replace(NOVA+(vella?location.pathname.slice(8)||'/':location.pathname).replace(/index\.html$/,'')+location.search+(c||location.hash));
+ document.documentElement.style.visibility='hidden';return;
+}
+if(h!=='rocjocs.com'||location.hash.indexOf('#rj=')!==0)return;
+try{
+ var o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(4).replace(/-/g,'+').replace(/_/g,'/')))));
+ history.replaceState(null,'',location.pathname+location.search+(/^[\w-]+$/.test(o.a||'')?'#'+o.a:''));
+ /* només s'accepta si ve de les adreces de RocJocs */
+ if(!/^https:\/\/(rocjocs\.github\.io|www\.rocjocs\.com)(\/|$)/.test(document.referrer))return;
+ if(o.t&&/^[a-z]{3,8}$/.test(o.t)&&!llig('rj-theme'))posa('rj-theme',o.t);
+ if(!o.p||o.p.length>400000)return;
+ var s=JSON.parse(o.p);if(!s||typeof s.name!=='string'||!s.name)return;
+ s.name=s.name.replace(/[<>&"]/g,'').slice(0,10)||'Alumne';
+ var marca=o.p.length+'.'+o.p.split('').reduce(function(x,q){return(x*31+q.charCodeAt(0))|0;},7);
+ if(llig('rj-rebut')===marca)return; /* aquesta partida ja va passar */
+ var jo=null;try{jo=JSON.parse(llig(K));}catch(e){}
+ var val=function(x){return x&&x.name?(x.medals||[]).length*1000+Object.keys(x.got||{}).length*10+(x.team||[]).length:-1;};
+ if(val(s)>val(jo)){if(jo&&jo.name)posa(K+'-abans',JSON.stringify(jo));posa(K,JSON.stringify(s));}
+ else posa(K+'-vella',JSON.stringify(s));
+ posa('rj-rebut',marca);
+}catch(e){}
+})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="icona-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
@@ -11,20 +45,20 @@
 <title>RocJocs · Jocs educatius de Llengua Catalana</title>
 <meta name="description" content="RocJocs: jocs educatius del professor Jaume. Juga a Lletramon, una aventura en píxel art per aprendre Llengua Catalana.">
 <meta name="author" content="RocJocs">
-<link rel="canonical" href="https://rocjocs.github.io/RocJocs/">
+<link rel="canonical" href="https://rocjocs.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RocJocs">
-<meta property="og:image" content="https://rocjocs.github.io/RocJocs/og-image.jpg">
+<meta property="og:image" content="https://rocjocs.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RocJocs: jocs educatius de Llengua Catalana">
-<meta name="twitter:image" content="https://rocjocs.github.io/RocJocs/og-image.jpg">
+<meta name="twitter:image" content="https://rocjocs.com/og-image.jpg">
 <meta property="og:title" content="RocJocs · Jocs educatius de Llengua Catalana">
 <meta property="og:description" content="RocJocs: jocs educatius del professor Jaume. Juga a Lletramon, una aventura en píxel art per aprendre Llengua Catalana.">
-<meta property="og:url" content="https://rocjocs.github.io/RocJocs/">
+<meta property="og:url" content="https://rocjocs.com/">
 <meta property="og:locale" content="ca_ES">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RocJocs","url":"https://rocjocs.github.io/RocJocs/","inLanguage":"ca","description":"RocJocs: jocs educatius del professor Jaume. Juga a Lletramon, una aventura en píxel art per aprendre Llengua Catalana."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RocJocs","url":"https://rocjocs.com/","inLanguage":"ca","description":"RocJocs: jocs educatius del professor Jaume. Juga a Lletramon, una aventura en píxel art per aprendre Llengua Catalana."}</script>
 <meta name="claude:search" content="Pàgina d'inici de RocJocs, amb els jocs educatius del professor Jaume. Mostra el joc Lletramon, una aventura en píxel art de Llengua Catalana, amb un botó per jugar-hi directament sense entrar a cap xat, i la targeta de Lletramon CG, que sortirà pròximament.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
