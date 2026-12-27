@@ -167,6 +167,15 @@ header,main,footer{position:relative;z-index:1}
 body.dark .sobre a{color:#7fd8d0}
 body.dark .sobre{background:#1a2020;border-color:#2a3333;color:#e8ecec}
 </style>
+<style>
+.how.codi p.intro{margin:0;font-size:15px;line-height:1.5;color:inherit;text-align:left}
+.how.codi ol,.how.codi ul.nota{display:block;margin:0;padding-left:24px;font-size:15px;line-height:1.6}
+.how.codi ol{list-style:decimal}.how.codi ul.nota{list-style:disc}
+.how.codi ol li,.how.codi ul.nota li{display:list-item;margin-bottom:7px;line-height:1.6}
+.how.codi ol li::marker{font-weight:800;color:#14707a}
+.how.codi .ex{white-space:nowrap;background:#ffcb05;color:#16161d;border-radius:6px;padding:3px 8px;font-size:14px}
+body.dark .how.codi ol li::marker{color:#7fd8d0}
+</style>
 <main>
   <article class="card">
     <svg class="logo" viewBox="0 0 100 40" role="img" aria-label="Lletramon, Edició TFM">
@@ -231,6 +240,29 @@ if(document.fonts){document.fonts.ready.then(fit);if(document.fonts.addEventList
     <li><span><kbd>MENÚ</kbd></span>Obrir el menú del joc.</li>
   </ul>
   <p>Les opcions i els botons també es poden tocar directament a la pantalla.</p>
+</section>
+  <section class="how codi" id="guardar" aria-labelledby="gd-t">
+  <h2 id="gd-t">Guardar la partida</h2>
+  <p class="intro">La partida es guarda a l'aparell on jugues. Si la vols continuar a un altre (per exemple, de l'institut a casa), et fa falta un <b>codi</b>.</p>
+  <h3>Aconsegueix el teu codi</h3>
+  <ol>
+    <li>Dins el joc, obre el <kbd>MENÚ</kbd> i tria <kbd>GUARDAR</kbd>.</li>
+    <li>Digues que sí quan et demani si vols un codi.</li>
+    <li>Apunta'l! Són tres paraules i dos nombres, com ara <b class="ex">GAT-LLUNA-TINTA-47</b></li>
+  </ol>
+  <h3>Continua a un altre aparell</h3>
+  <ol>
+    <li>Abans de canviar d'aparell, torna a <kbd>GUARDAR</kbd>.</li>
+    <li>A l'altre, obre el joc i tria <kbd>TENC UN CODI</kbd> al menú principal.</li>
+    <li>Escriu el codi i el teu nom. Ja hi ets!</li>
+  </ol>
+  <h3>Has de saber que...</h3>
+  <ul class="nota">
+    <li>El codi també surt al teu <kbd>CARNET</kbd>, dins el menú del joc.</li>
+    <li>Si a l'altre aparell ja hi ha una partida sense codi, s'esborrarà. El joc t'avisa abans.</li>
+    <li>No el comparteixis: qui tengui el teu codi pot obrir la teva partida.</li>
+    <li>Si el perds i ja no tens la partida a cap aparell, no es pot recuperar.</li>
+  </ul>
 </section>
   <section class="sobre" id="sobre" aria-labelledby="sb-t">
   <h2 id="sb-t">Sobre RocJocs</h2>
@@ -435,6 +467,7 @@ body .burger[aria-expanded="true"] i{background:#fff}
   <a href="#lletramon-cg" id="cg-link"><span class="ico cg-ico"><svg class="q" viewBox="0 0 120 140" aria-hidden="true"><g transform="translate(60,68)"><use href="#cgQ" transform="translate(0,0)" fill="#8d55ff" stroke="#8d55ff" stroke-width="18"/><use href="#cgQ" transform="translate(0,0)" fill="#160a35" stroke="#160a35" stroke-width="7"/><use href="#cgQ" transform="translate(0,0)" fill="url(#cgG)" stroke="url(#cgG)" stroke-width="0"/></g></svg></span><span class="dr-prox"><svg class="dr-cg" viewBox="4 8 350 134" role="img" aria-label="Lletramon CG, pròximament"><g transform="translate(121,72)"><use href="#cgL" transform="translate(0,5)" fill="#0c0620" stroke="#0c0620" stroke-width="14"/><use href="#cgL" transform="translate(0,0)" fill="#8d55ff" stroke="#8d55ff" stroke-width="12"/><use href="#cgL" transform="translate(0,0)" fill="#160a35" stroke="#160a35" stroke-width="5"/><use href="#cgL" transform="translate(0,0)" fill="url(#cgG)" stroke="url(#cgG)" stroke-width="0"/></g><g transform="translate(291,71)"><use href="#cgC" transform="translate(0,5)" fill="#0c0620" stroke="#0c0620" stroke-width="14"/><use href="#cgC" transform="translate(0,0)" fill="#ffe11a" stroke="#ffe11a" stroke-width="12"/><use href="#cgC" transform="translate(0,0)" fill="#260a5c" stroke="#260a5c" stroke-width="5"/><use href="#cgC" transform="translate(0,0)" fill="url(#cgR)" stroke="url(#cgR)" stroke-width="0"/></g></svg></span></a>
   <h2 class="dr-sec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2h.01"/></svg>Ajuda</h2>
   <a href="#com-es-juga" id="how-link"><span class="ico how-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><span><b>Com es juga?</b><small>Controls i ajuda</small></span></a>
+  <a href="#guardar" id="gd-link"><span class="ico how-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 10.500a4 4 0 0 1-.5 8"/><path d="M12 20v-7M9 15.500l3-3 3 3"/></svg></span><span><b>Guardar la partida</b><small>Com funciona el codi</small></span></a>
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6LnN0qu2Z6w0_tnLUxQifjtunEfW-v8hEU8Wkbp36l6dVXQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" id="ct-link"><span class="ico ct-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><b>Contacte</b><small>Envia'm la teva opinió</small></span></a>
   <div class="dr-foot">
     <img class="dr-jaume" alt="">
@@ -455,6 +488,7 @@ body .burger[aria-expanded="true"] i{background:#fff}
  var hm=document.getElementById('home-link');if(hm)hm.addEventListener('click',function(e){e.preventDefault();set(false);window.scrollTo(0,0);});
  var cgl=document.getElementById('cg-link');if(cgl)cgl.addEventListener('click',function(){set(false);});
  var sbl=document.getElementById('sb-link');if(sbl)sbl.addEventListener('click',function(){set(false);});
+ var gdl=document.getElementById('gd-link');if(gdl)gdl.addEventListener('click',function(){set(false);});
  var hl=document.getElementById('how-link');if(hl)hl.addEventListener('click',function(){set(false);});var cl=document.getElementById('ct-link');if(cl)cl.addEventListener('click',function(){set(false);});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on')){set(false);b.focus();}});
 })();
