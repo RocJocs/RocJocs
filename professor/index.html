@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>Tauler del professor · RocJocs</title><link rel="icon" type="image/png" href="/icona-96.png">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14151d);--ink:light-dark(#16161d,#f3f3f7);--mut:light-dark(#555a69,#b2b6c6);--ln:light-dark(#dfe2ea,#343747);--pl:light-dark(#f4f5f8,#1f212c);--gr:#ffcb05;--bl:light-dark(#2f46c4,#9fb0ff);--b:light-dark(#bfe8c9,#1f5f38);--m:light-dark(#ffe59a,#6e5510);--d:light-dark(#ffc4bb,#842f26);--viu:light-dark(#1f8f4a,#4cd07d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:0 max(16px,3vw)}
+h1{font-size:clamp(28px,5.4vw,44px);line-height:1.08;margin:0;font-weight:800;text-wrap:balance}h2{font-size:23px;line-height:1.2;margin:0 0 4px;font-weight:800}h3{font-size:18px;margin:20px 0 6px}p{margin:0}
+button,select,input{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:9px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 14px}button,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+input{font-weight:400;width:100%;padding:0 12px}input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--bl)}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}.mut{color:var(--mut)}.pet{font-size:14px}
+.pri{background:var(--gr);color:#16161d;border-color:#16161d}.link{border:0;background:none;color:var(--bl);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.err{color:light-dark(#b3261e,#ff9c92);font-weight:600}.err:empty{display:none}
+label.c{display:grid;gap:4px;font-weight:600}label.k{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+form{display:grid;gap:14px}.eines{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.porta{max-width:440px;margin:6vh auto 40px;padding:0 16px;display:grid;gap:18px}
+header.cap0{background:var(--gr);color:#16161d;padding:14px 0 22px}header.cap0 button,header.cap0 select{background:#fff;color:#16161d;border-color:#16161d}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px;font-weight:800}
+.xif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;max-width:660px}.xif b{display:block;font-size:clamp(25px,6vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}.xif span{font-size:14px;line-height:1.25;display:block}
+main section{padding:26px 0 6px}.cap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:12px}.cap>div:first-child{flex:1 1 300px}
+.buit{background:var(--pl);border-radius:12px;padding:20px;margin-top:22px;display:grid;gap:12px;justify-items:start}
+.avis{background:var(--m);border-radius:10px;padding:12px 16px;margin-top:18px}
+.tw{overflow-x:auto;margin:0 calc(-1*max(16px,3vw));padding:0 max(16px,3vw)}
+table{border-collapse:separate;border-spacing:3px;width:100%}th{font-size:14px;font-weight:600;text-align:center;padding:4px 2px;vertical-align:bottom;line-height:1.2}
+td{height:44px;text-align:center;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 6px;background:var(--pl)}
+.g .al{position:sticky;left:0;z-index:1;text-align:left;min-width:124px;background:var(--pl)}th.al{background:var(--bg)!important}
+.g .al button{border:0;background:none;padding:4px 0;font-weight:800;color:var(--bl);text-align:left;line-height:1.15;width:100%}.g .al small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+.g .on{text-align:left;min-width:168px;font-size:14px;line-height:1.2;font-weight:600}.on i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ln);margin-right:7px}.on.viu i{background:var(--viu)}
+.g .t{min-width:58px}td.b{background:var(--b)}td.m{background:var(--m)}td.d{background:var(--d)}tr.zero td{color:var(--mut);font-weight:400}
+.lleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0}.lleg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+ol.f{list-style:none;padding:0;margin:14px 0 0}ol.f li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--ln)}ol.f b.p{white-space:nowrap;font-size:24px;line-height:1.2;grid-row:span 2}
+footer{padding:30px 0 60px;font-size:15px}
+dialog{border:0;border-radius:14px;padding:0;width:min(600px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(10,10,20,.6)}
+.fh{background:var(--gr);color:#16161d;padding:14px 18px;display:flex;gap:12px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}.fh h2{margin:0}.fh button{background:#fff;color:#16161d;border-color:#16161d}.fb{padding:16px 18px 22px;display:grid;gap:14px}
+.dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dd b{display:block;font-size:20px;line-height:1.2}.dd span{font-size:14px}
+.tf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 80px;gap:10px;align-items:center;padding:5px 0;font-size:15px}.barra{height:16px;background:var(--pl);border-radius:4px;overflow:hidden}.barra i{display:block;height:100%}.barra i.b{background:light-dark(#2f9e55,#4cc476)}.barra i.m{background:light-dark(#dfa400,#f0be3a)}.barra i.d{background:light-dark(#d64a3a,#f0796a)}.tf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.er{border-top:1px solid var(--ln);padding:10px 0;font-size:15px}
+.codis{display:grid;gap:8px}.codis div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center}.codis b{font-variant-numeric:tabular-nums;font-size:15px}
+.lic{border-top:1px solid var(--ln);padding:14px 0;display:grid;gap:8px}.lic b.x{font-size:19px}
+code{font:700 1em ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
+#avis{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:9px;font-weight:600;max-width:92vw;visibility:hidden;z-index:20}#avis.on{visibility:visible}
+#targetes{display:none}
+@media print{body>*:not(#targetes){display:none!important}#targetes{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;color:#000}#targetes div{border:1px dashed #888;padding:6mm 4mm;text-align:center;break-inside:avoid;font-size:10pt;line-height:1.35}#targetes b{display:block;font-size:14pt;margin:2mm 0;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="porta" class="porta"></div>
+<div id="app" hidden>
+<header class="cap0"><div class="w"><div class="top"><span>RocJocs · Tauler del professor</span><span class="eines"><label for="classe" id="lclasse">Classe <select id="classe"></select></label><button id="bnova">Nova classe</button><button id="surt">Surt</button></span></div>
+<h1 id="tit"></h1><div class="xif" id="xif"></div></div></header>
+<main class="w"><p class="avis" id="lavis" hidden></p><div class="buit" id="buit" hidden></div>
+<section id="cos"><div class="cap"><div><h2>Com van</h2><p class="mut">Percentatge d'encerts de cada tema. Toca un alumne per veure'l de prop. <span id="act"></span></p></div>
+<div class="eines"><select id="ordre" aria-label="Ordre dels alumnes"><option value="n">Per ordre de targeta</option><option value="a">Primer els que juguen ara</option><option value="p">Primer els que necessiten ajuda</option><option value="u">Primer els que fa més que no entren</option></select><button id="refa">Actualitza</button><button id="excel">Baixa la taula</button></div></div>
+<div id="gra" class="tw"></div>
+<p class="lleg mut"><span><i style="background:var(--b)"></i>75 % o més</span><span><i style="background:var(--m)"></i>de 50 a 74 %</span><span><i style="background:var(--d)"></i>menys de 50 %</span><span>· encara no hi ha arribat</span></p></section>
+<section id="cos2"><h2>Les preguntes que més fallen</h2><p class="mut">El percentatge és de respostes incorrectes.</p><ol class="f" id="top"></ol></section>
+<section id="gest"><h2>Gestió de la classe</h2><p class="mut" id="estat"></p><div class="eines" style="margin-top:12px"><button id="bcodis">Codis i targetes</button><button id="obreC"></button><button id="borraC">Esborra la classe</button></div></section>
+<footer class="mut">El joc envia els resultats cada dos minuts mentre es juga, i una medalla nova al moment. No s'hi guarda cap nom.</footer></main></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="avis" role="status"></div><div id="targetes"></div>
+<script>{
+/* ===== comú: Firestore i sessió, per REST ===== */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pc=(a,b)=>b?Math.round(100*a/b):null;
+const ara=()=>Date.now()/1000|0,dia=t=>new Date(t*1000).toLocaleDateString('ca',{day:'numeric',month:'long',year:'numeric'});
+const LL='BCDFGHJKLMNPQRSTVWXZ23456789',atzar=n=>{const b=new Uint8Array(n*2);let o='';while(o.length<n){crypto.getRandomValues(b);for(const x of b)if(x<252&&o.length<n)o+=LL[x%28];}return o;};
+const ENC=v=>typeof v==='string'?{stringValue:v}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?{integerValue:String(Math.round(v))}:v instanceof Date?{timestampValue:v.toISOString()}:{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,ENC(x)]))}};
+const DEC=v=>'stringValue'in v?v.stringValue:'booleanValue'in v?v.booleanValue:'integerValue'in v?+v.integerValue:'timestampValue'in v?Date.parse(v.timestampValue)/1000:'mapValue'in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,DEC(x)])):null;
+class Mal extends Error{constructor(m,c){super(m);this.c=c;}}
+const REAL=(()=>{
+ const PRJ='rocjocs',KEY='AIzaSyCLD_WUREs_1sDIJJH_64q0fo1F4cEIQPM',NOM='projects/'+PRJ+'/databases/(default)/documents',BASE='https://firestore.googleapis.com/v1/'+NOM;
+ let S=null;try{S=JSON.parse(sessionStorage.getItem('rjprof'));}catch(e){}
+ const desa=()=>{try{S?sessionStorage.setItem('rjprof',JSON.stringify(S)):sessionStorage.removeItem('rjprof');}catch(e){}};
+ const xarxa=async(u,o)=>{try{return await fetch(u,o);}catch(e){throw new Mal('No puc connectar. Comprova internet.','xarxa');}};
+ async function compte(op,cos){
+  const r=await xarxa('https://identitytoolkit.googleapis.com/v1/accounts:'+op+'?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cos)}),d=await r.json().catch(()=>({}));
+  if(r.ok)return d;const m=(d.error&&d.error.message)||'';
+  throw new Mal(/EMAIL_EXISTS/.test(m)?'Aquest correu ja té compte. Entra amb la teva contrasenya.':/WEAK|PASSWORD_DOES/.test(m)?'La contrasenya és massa curta: posa-n\'hi una de 8 caràcters o més.':/ADMIN_ONLY|OPERATION_NOT|CONFIGURATION/.test(m)?'Encara no es poden crear comptes. Escriu a rocjocsj@gmail.com.':/TOO_MANY/.test(m)?'Massa intents. Espera una estona i torna-hi.':/INVALID_EMAIL/.test(m)&&op!=='signInWithPassword'?'Aquest correu no està ben escrit.':/INVALID|NOT_FOUND|MISSING|DISABLED/.test(m)?'El correu o la contrasenya no són correctes.':'No ha anat bé ('+(m||r.status)+').',m);}
+ const agafa=d=>{S={u:d.localId||d.user_id,t:d.idToken||d.id_token,r:d.refreshToken||d.refresh_token,f:Date.now()+(+(d.expiresIn||d.expires_in)-120)*1000};desa();};
+ async function T(){if(!S)throw new Mal('La sessió ha acabat. Torna a entrar.','sessio');if(Date.now()>S.f){const r=await xarxa('https://securetoken.googleapis.com/v1/token?key='+KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(S.r)});if(!r.ok){S=null;desa();throw new Mal('La sessió ha acabat. Torna a entrar.','sessio');}agafa(await r.json());}return S.t;}
+ async function crida(u,cos){const r=await xarxa(u,{method:cos?'POST':'GET',cache:'no-store',headers:Object.assign({Authorization:'Bearer '+await T()},cos?{'Content-Type':'application/json'}:{}),body:cos?JSON.stringify(cos):undefined});
+  if(r.status===404)return null;if(r.status===401){S=null;desa();throw new Mal('La sessió ha acabat. Torna a entrar.','sessio');}if(r.status===429)throw new Mal('Avui s\'ha arribat al límit d\'ús del servidor. Torna-hi demà.','quota');if(!r.ok)throw new Mal('El servidor no ho ha permès.',r.status===403?'permis':r.status===409||r.status===400?'xoc':'error');return r.json();}
+ const doc=d=>Object.assign(DEC({mapValue:{fields:d.fields||{}}}),{_:d.name.split('/').pop()});
+ return{
+  uid:()=>S&&S.u,surt(){S=null;desa();},
+  async entra(c,k){agafa(await compte('signInWithPassword',{email:c,password:k,returnSecureToken:true}));},
+  async registra(c,k){agafa(await compte('signUp',{email:c,password:k,returnSecureToken:true}));},
+  async recupera(c){await compte('sendOobCode',{requestType:'PASSWORD_RESET',email:c});},
+  async dona(p){const d=await crida(BASE+'/'+p);return d&&doc(d);},
+  /* cerca(pare,col,camp,op,valor) */
+  async cerca(pare,col,f){const d=await crida(BASE+(pare?'/'+pare:'')+':runQuery',{structuredQuery:Object.assign({from:[{collectionId:col}]},f?{where:{fieldFilter:{field:{fieldPath:f[0]},op:f[1],value:ENC(f[2])}}}:{})});return d.filter(x=>x.document).map(x=>doc(x.document));},
+  /* fes([{crea|canvia|esborra:camí,d:{...},m:[camps]}]) : tot o res */
+  async fes(L){await crida(BASE+':commit',{writes:L.map(x=>x.esborra?{delete:NOM+'/'+x.esborra}:{update:{name:NOM+'/'+(x.crea||x.canvia),fields:ENC(x.d).mapValue.fields},...(x.canvia?{updateMask:{fieldPaths:x.m||Object.keys(x.d)}}:{}),currentDocument:{exists:!x.crea}})});}
+ };
+})();
+const API=typeof MOSTRA==='undefined'?REAL:MOSTRA,ADMIN='mOkw8QSTgKgeJorrUEFB20PaND63';
+let avT=0;const diu=t=>{const a=$('avis');a.textContent=t;a.classList.add('on');clearTimeout(avT);avT=setTimeout(()=>a.classList.remove('on'),3500);};
+function dlg(tit,html){const d=$('dlg');d.innerHTML='<div class="fh"><h2 id="dt">'+esc(tit)+'</h2><button type="button" data-tanca>Tanca</button></div><div class="fb">'+html+'</div>';d.querySelector('[data-tanca]').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0;return d;}
+function segur(tit,txt,si,fn){const d=dlg(tit,'<p>'+esc(txt)+'</p><p class="err" role="alert"></p><div class="eines"><button class="pri" data-si>'+esc(si)+'</button><button data-no>No, torna</button></div>');d.querySelector('[data-no]').onclick=()=>d.close();d.querySelector('[data-si]').onclick=e=>feina(e.target,d.querySelector('.err'),async()=>{await fn();d.close();});}
+async function feina(b,err,fn){if(b.disabled)return;b.disabled=true;if(err)err.textContent='';try{await fn();}catch(e){if(e.c==='sessio'){try{$('dlg').close();}catch(_){}inici();}const m=e instanceof Mal?e.message:'Hi ha hagut un error. Torna-ho a provar.';if(err&&err.isConnected)err.textContent=m;else diu(m);if(!(e instanceof Mal))console.error(e);}finally{b.disabled=false;}}
+const copia=async t=>{try{await navigator.clipboard.writeText(t);diu('Copiat');}catch(e){diu(t);}};
+/* ===== tauler del professor ===== */
+const PROVA=typeof MOSTRA!=='undefined',CADA=PROVA?6:120,VIU=300,TEMES=[['Adjectiu','Adj.'],['Descripció','Desc.'],['Llengua i registres','Reg.'],['Accentuació','Acc.'],['Vocal neutra','Neu.'],['Narració','Narr.']],LT='adrcnx';
+const MOTS='PANDA LLEO GAT RATA FOCA MUSSOL TIGRE KOALA GRILL PUMA ZEBRA OVELLA CIGNE FALCO GUINEU CONILL DOFI BALENA TORTUGA CAVALL CABRA GRANOT GAVINA COLOM ERIC CASTOR LLUDRIA ALCE LINX IGUANA PELICA FLAMENC ORENETA PARDAL MERLA LLAGOSTA CRANC POP PEIX MEDUSA ESTEL LLUNA SOL NUVOL PLUJA NEU VENT RAIG ONA ILLA FAR BARCA BOSC PI ROURE ROSA GIRASOL MENTA POMA PERA CIRERA LLIMONA PLATAN RAIM SINDRIA NOU BOLET TAMBOR VIOLI FLAUTA PIANO GUITARRA CAMPANA CLAU LLIBRE PLOMA TINTA PAPER PINZELL GLOBUS CASTELL TORRE PONT MOLI COET PLANETA COMETA ROBOT IMANT'.split(' ');
+const cl=p=>p===null?'':p>=75?'b':p>=50?'m':'d',num=(v,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+v)?+v:0));
+let JO=null,CLA=[],C=null,DOC=new Map(),darrer=0,ALU=[],PRE=[],rell=0,quanAct=0;
+const noms=id=>{try{return JSON.parse(localStorage.getItem('rj-noms-'+id))||{};}catch(e){return{};}},desaNoms=(id,o)=>{try{o?localStorage.setItem('rj-noms-'+id,JSON.stringify(o)):localStorage.removeItem('rj-noms-'+id);}catch(e){}};
+const vig=()=>JO&&JO.lic&&JO.lic.a&&JO.lic.f>ara(),codiAl=a=>a._+'-'+C._;
+
+/* ---------- entrar, registrar-se i llicència ---------- */
+function veu(q){for(const i of['porta','app'])$(i).hidden=i!==q;}
+function porta(mode){
+ veu('porta');clearInterval(rell);const P=$('porta');
+ if(mode==='nou')P.innerHTML='<h1>Crea el teu compte</h1><p class="mut">Necessites el codi de llicència del teu centre.</p><form><label class="c">Codi de llicència<input name="lic" autocomplete="off" autocapitalize="characters" placeholder="RJ-7K4P-X29M" required></label><label class="c">Correu<input name="correu" type="email" autocomplete="username" required></label><label class="c">Contrasenya<input name="clau" type="password" autocomplete="new-password" minlength="8" required><span class="mut pet" style="font-weight:400">8 caràcters o més. No la pot veure ningú, tampoc RocJocs.</span></label><label class="k"><input type="checkbox" name="cond" required><span>He llegit i accept les <button type="button" class="link" data-cond style="min-height:0;padding:0">condicions i el tractament de dades</button>.</span></label><button class="pri">Crea el compte</button><p class="err" role="alert"></p></form><p>Ja en tens? <button class="link" data-va="entra">Entra</button></p>';
+ else if(mode==='lic')P.innerHTML='<h1>'+(JO&&JO.lic?'La llicència ha caducat':'Falta la llicència')+'</h1><p class="mut">Escriu el codi de llicència del teu centre per continuar.</p><form><label class="c">Codi de llicència<input name="lic" autocomplete="off" autocapitalize="characters" placeholder="RJ-7K4P-X29M" required></label><button class="pri">Activa la llicència</button><p class="err" role="alert"></p></form><p>'+(JO&&JO.lic?'<button class="link" data-va="app">Torna a les meves classes</button> · ':'')+'<button class="link" data-va="surt">Surt</button></p>';
+ else P.innerHTML='<h1>Tauler del professor</h1><form><label class="c">Correu<input name="correu" type="email" autocomplete="username" required></label><label class="c">Contrasenya<input name="clau" type="password" autocomplete="current-password" required></label><button class="pri">Entra</button><p class="err" role="alert"></p></form><p><button class="link" data-va="oblit">He oblidat la contrasenya</button></p><p>És la primera vegada? <button class="link" data-va="nou">Crea el teu compte</button></p>';
+ const f=P.querySelector('form'),er=P.querySelector('.err'),v=n=>f.elements[n].value.trim();
+ P.querySelectorAll('[data-va]').forEach(b=>b.onclick=()=>{const q=b.dataset.va;if(q==='surt'){API.surt();JO=null;porta();}else if(q==='app')obre();else if(q==='oblit'){if(!v('correu')){er.textContent='Escriu primer el teu correu.';f.elements.correu.focus();return;}feina(b,er,async()=>{await API.recupera(v('correu'));diu('Si aquest correu té compte, t\'hi arribarà un enllaç per canviar la contrasenya.');});}else porta(q);});
+ const co=P.querySelector('[data-cond]');if(co)co.onclick=condicions;
+ f.onsubmit=e=>{e.preventDefault();feina(f.querySelector('.pri'),er,async()=>{
+  if(mode==='nou'){await API.registra(v('correu'),f.elements.clau.value);JO={lic:null};try{await activa(v('lic'));}catch(x){porta('lic');$('porta').querySelector('.err').textContent=x.message;return;}await inici();}
+  else if(mode==='lic'){await activa(v('lic'));await inici();diu('Llicència activada');}
+  else{await API.entra(v('correu'),f.elements.clau.value);await inici();}});};
+}
+function condicions(){dlg('Condicions i tractament de dades','<p class="avis" style="margin:0"><b>Esborrany.</b> El contracte definitiu l\'ha de revisar un professional abans d\'emprar-ho amb alumnes.</p><p><b>Què es guarda de cada alumne:</b> un codi a l\'atzar, encerts i errors, medalles, lloc del joc, temps i darrera connexió. Mai el nom, el correu ni res que escrigui.</p><p><b>Qui ho veu:</b> només el professor que ha creat la classe.</p><p><b>Qui en respon:</b> el centre és el responsable de les dades i RocJocs les tracta per encàrrec seu. El professor ha de tenir el vistiplau del centre.</p><p><b>Què has de fer tu:</b> guardar fora d\'internet la llista de qui té cada codi i esborrar la classe en acabar el curs.</p><p><b>Del professor es guarda</b> el correu, per poder entrar.</p>');}
+async function activa(t){
+ const c=t.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^RJ/,'');if(c.length!==8)throw new Mal('El codi de llicència és com RJ-7K4P-X29M.');
+ const id='RJ-'+c.slice(0,4)+'-'+c.slice(4);
+ for(let k=0;;k++){
+  const l=await API.dona('llicencies/'+id);if(!l)throw new Mal('No trob cap llicència amb aquest codi.');
+  if(!l.a||l.f<=ara())throw new Mal('Aquesta llicència ha caducat.');
+  const jo=await API.dona('professors/'+API.uid());if(jo&&jo.l===id)return;
+  if(l.u>=l.p)throw new Mal('Aquesta llicència ja té tots els professors ocupats.');
+  try{await API.fes([{canvia:'llicencies/'+id,d:{u:l.u+1}},jo?{canvia:'professors/'+API.uid(),d:{l:id}}:{crea:'professors/'+API.uid(),d:{l:id,v:1,t:ara()}}]);return;}catch(e){if(k>1||!['permis','xoc'].includes(e.c))throw e;}
+ }
+}
+async function inici(){
+ if(!API.uid()){porta();return;}
+ const jo=await API.dona('professors/'+API.uid());JO=jo||{};JO.lic=jo?await API.dona('llicencies/'+jo.l):null;
+ if(!JO.lic){porta('lic');return;}
+ await obre();
+}
+async function obre(id){
+ veu('app');CLA=(await API.cerca('','classes',['p','EQUAL',API.uid()])).sort((a,b)=>b.t-a.t);
+ /* si el centre ha canviat de codi, les classes passen a la llicència nova */
+ if(vig()){const V=CLA.filter(c=>c.l!==JO.l);if(V.length){await API.fes(V.map(c=>({canvia:'classes/'+c._,d:{l:JO.l}})));V.forEach(c=>c.l=JO.l);}}
+ $('classe').innerHTML=CLA.map(c=>'<option value="'+esc(c._)+'">'+esc(c.nom)+(c.o?'':' (tancada)')+'</option>').join('');
+ C=CLA.find(c=>c._===id)||CLA.find(c=>C&&c._===C._)||CLA[0]||null;if(C)$('classe').value=C._;await canviaC();
+ clearInterval(rell);rell=setInterval(()=>{if(document.visibilityState==='visible'&&C&&ara()-quanAct>=CADA)llegeix().catch(()=>{});else if(ALU.length)hora();},PROVA?3000:15000);
+}
+async function canviaC(){DOC=new Map();darrer=0;if(C)await llegeix();else{munta();pinta();}}
+/* només es demanen els alumnes que han canviat des de la darrera vegada */
+async function llegeix(){
+ const id=C._,L=await API.cerca('classes/'+id,'alumnes',darrer?['t','GREATER_THAN',new Date(darrer*1000)]:null);if(!C||C._!==id)return;
+ for(const d of L){DOC.set(d._,d);darrer=Math.max(darrer,d.t);}quanAct=ara();munta();pinta();
+}
+/* tot el que ve dels alumnes es tracta com a text i números, mai com a codi */
+function munta(){
+ const P={};
+ ALU=[...DOC.values()].sort((a,b)=>a.i-b.i).map(d=>{
+  const a={_:d._,i:d.i,med:0,min:0,t0:d.t>1e6?d.t:0,on:'',q:{},ap:[]};let mt=-1;
+  for(const [ap,s] of Object.entries(d.j||{})){let j;try{j=JSON.parse(s);}catch(e){continue;}if(!j||typeof j!=='object')continue;
+   a.med=Math.max(a.med,num(j.med,0,7)|0);const mn=num(j.min,0,1e5);a.min+=mn;if(mn>mt){mt=mn;a.on=String(j.on||'').slice(0,30);}let tot=0;
+   for(const k of Object.keys(j.q||{}).slice(0,3000)){const x=j.q[k];if(!Array.isArray(x)||typeof x[0]!=='string'||x[0].length!==1||!LT.includes(x[0]))continue;const v=num(x[1],0,999)|0,e=Math.min(v,num(x[2],0,999)|0);if(!v)continue;tot+=v;
+    const y=a.q[k]||(a.q[k]={tm:LT.indexOf(x[0]),v:0,e:0});y.v+=v;y.e+=e;
+    const z=P[k]||(P[k]={k,tm:y.tm,v:0,e:0,q:'',b:'',m:{}});z.v+=v;z.e+=e;if(x[3]){z.q=String(x[3]).slice(0,150);z.b=String(x[4]||'').slice(0,60);}if(x[5]){const w=String(x[5]).slice(0,40);z.m[w]=(z.m[w]||0)+e;}}
+   a.ap.push({id:ap,tot,min:mn});}
+  a.t=TEMES.map((_,i)=>{let v=0,e=0;for(const k in a.q)if(a.q[k].tm===i){v+=a.q[k].v;e+=a.q[k].e;}return{v,ok:v-e,p:pc(v-e,v)};});
+  a.v=a.t.reduce((x,y)=>x+y.v,0);a.ok=a.t.reduce((x,y)=>x+y.ok,0);a.p=pc(a.ok,a.v);a.min=Math.round(a.min);return a;});
+ PRE=Object.values(P).map(z=>Object.assign(z,{p:pc(z.e,z.v),mal:Object.entries(z.m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||''}));
+}
+const viu=a=>a.t0&&ara()-a.t0<VIU,hores=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+const MIN={ELS:1,LES:1,DE:1,DELS:1,LA:1,EL:1,DEL:1,L:1,D:1},maj=t=>t.toLowerCase().replace(/(^|[ '])(\p{L}+)/gu,(m,s,w)=>s+(s&&MIN[w.toUpperCase()]?w:w[0].toUpperCase()+w.slice(1)));
+function quan(a){if(!a.t0)return 'encara no ha entrat';const s=ara()-a.t0;if(viu(a))return 'juga ara';if(s<3600)return 'fa '+Math.max(1,Math.round(s/60))+' min';const d=new Date();d.setHours(0,0,0,0);const n=Math.max(0,Math.ceil((d/1000-a.t0)/86400));return n===0?'avui':n===1?'ahir':'fa '+n+' dies';}
+const hora=()=>{$('act').textContent='Actualitzat a les '+new Date(quanAct*1000).toLocaleTimeString('ca',{hour:'2-digit',minute:'2-digit'});};
+function pinta(){
+ const J=ALU.filter(a=>a.t0),hi=J.length>0,N=C?noms(C._):{},ok=vig();
+ $('lclasse').hidden=$('refa').hidden=!CLA.length;$('bnova').disabled=!ok;
+ $('lavis').hidden=ok&&JO.lic.f-ara()>30*86400;$('lavis').innerHTML=ok?'La llicència de <b>'+esc(JO.lic.c)+'</b> caduca el '+dia(JO.lic.f)+'.':'<b>La llicència ha caducat.</b> El joc ja no envia res, però encara pots veure, baixar i esborrar els resultats. <button class="link" data-lic>Posar un codi nou</button>';
+ const lb=$('lavis').querySelector('[data-lic]');if(lb)lb.onclick=()=>porta('lic');
+ for(const i of['cos','gest'])$(i).hidden=!C;$('cos2').hidden=$('xif').hidden=!hi;$('buit').hidden=!!C&&hi;
+ if(!C){$('tit').textContent='Encara no tens cap classe';$('act').textContent='';$('buit').innerHTML='<h2>Crea la primera classe</h2><p>Digues quants d\'alumnes té i et donaré una targeta amb un codi per a cada un.</p><button class="pri">Nova classe</button>';$('buit').querySelector('button').onclick=novaC;$('buit').querySelector('button').disabled=!ok;return;}
+ hora();
+ if(!hi){$('tit').textContent=C.nom+': a punt per començar';$('buit').innerHTML='<h2>Reparteix les targetes</h2><p>Cada alumne copia el seu codi al joc: en fer una partida nova o, si ja en té, al menú «La meva classe». Aquí els veuràs aparèixer.</p><button class="pri">Veure i imprimir els codis</button>';$('buit').querySelector('button').onclick=codis;}
+ const M=TEMES.map((_,t)=>{let v=0,o=0;ALU.forEach(a=>{v+=a.t[t].v;o+=a.t[t].ok;});return pc(o,v);}),amb=M.filter(x=>x!==null),pit=amb.length?M.indexOf(Math.min(...amb)):-1;let v=0,o=0;ALU.forEach(a=>{v+=a.v;o+=a.ok;});
+ if(hi){$('tit').textContent=pit<0?C.nom+': encara no han respost cap pregunta':M[pit]>=90?C.nom+' va molt bé en tot':'El que més costa a '+C.nom+': '+TEMES[pit][0].toLowerCase();
+  $('xif').innerHTML=[[ALU.filter(viu).length,'juguen ara, de '+ALU.length],[v?pc(o,v)+' %':'·','d\'encerts en total'],[J.filter(a=>a.med===7).length,'tenen les set medalles']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');}
+ const od=$('ordre').value,L=ALU.slice().sort((a,b)=>od==='p'?(a.p??101)-(b.p??101)||a.i-b.i:od==='u'?a.t0-b.t0||a.i-b.i:od==='a'?b.t0-a.t0||a.i-b.i:a.i-b.i),cel=p=>'<td class="t '+cl(p)+'">'+(p===null?'·':p)+'</td>';
+ const sx=$('gra').scrollLeft;
+ $('gra').innerHTML='<table class="g"><thead><tr><th class="al" scope="col">Alumne</th><th scope="col">On és</th><th scope="col">Medalles</th><th scope="col">Temps</th>'+TEMES.map(t=>'<th scope="col"><abbr title="'+t[0]+'" style="text-decoration:none">'+t[1]+'</abbr></th>').join('')+'</tr></thead><tbody>'+L.map(a=>'<tr'+(a.t0?'':' class="zero"')+'><td class="al"><button data-a="'+esc(a._)+'">'+esc(a._)+(N[a._]?'<small>'+esc(N[a._])+'</small>':'')+'</button></td><td class="on'+(viu(a)?' viu':'')+'"><i></i>'+esc(quan(a))+(a.on?'<br>'+esc(maj(a.on)):'')+'</td><td>'+(a.t0?a.med+' de 7':'·')+'</td><td style="white-space:nowrap">'+(a.t0?hores(a.min):'·')+'</td>'+a.t.map(t=>cel(t.p)).join('')+'</tr>').join('')+'</tbody>'+(hi?'<tfoot><tr><td class="al">Tota la classe</td><td></td><td></td><td></td>'+M.map(cel).join('')+'</tr></tfoot>':'')+'</table>';$('gra').scrollLeft=sx;
+ $('gra').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>fitxa(b.dataset.a));
+ const T=PRE.filter(x=>x.e&&x.q).sort((a,b)=>(b.v>2)-(a.v>2)||b.p-a.p||b.e-a.e).slice(0,10);
+ $('top').innerHTML=T.length?T.map(x=>'<li><b class="p">'+x.p+' %</b><div><strong>'+esc(x.q)+'</strong> <span class="mut">'+TEMES[x.tm][0]+'</span></div><div class="mut">'+(x.mal?'Responen «'+esc(x.mal)+'». ':'')+'La bona és «'+esc(x.b)+'». '+x.e+(x.e===1?' error':' errors')+' de '+x.v+(x.v===1?' resposta':' respostes')+'.</div></li>').join(''):'<li><span></span><span>Encara no hi ha errors.</span></li>';
+ $('estat').textContent=C.o?'La classe està oberta: el joc hi envia els resultats.':'La classe està tancada: el joc no hi envia res més.';$('obreC').textContent=C.o?'Tanca la classe':'Torna a obrir la classe';$('obreC').disabled=!ok&&!C.o;
+}
+function fitxa(id){
+ const a=ALU.find(x=>x._===id);if(!a)return;const N=noms(C._),E=Object.entries(a.q).map(([k,x])=>Object.assign({p:PRE.find(y=>y.k===k)},x)).filter(x=>x.e&&x.p&&x.p.q).sort((x,y)=>y.e/y.v-x.e/x.v||y.e-x.e).slice(0,6);
+ const d=dlg(id+(N[id]?' · '+N[id]:''),'<div class="dd"><div><b>'+a.med+' de 7</b><span class="mut">medalles</span></div><div><b>'+hores(a.min)+'</b><span class="mut">de joc</span></div><div><b>'+esc(quan(a))+'</b><span class="mut">'+(a.on?esc(maj(a.on)):'darrera vegada')+'</span></div></div><div>'+a.t.map((t,i)=>'<div class="tf"><span>'+TEMES[i][0]+'</span><div class="barra"><i class="'+cl(t.p)+'" style="width:'+(t.p||0)+'%"></i></div><span>'+(t.p===null?'encara no':t.ok+' de '+t.v)+'</span></div>').join('')+'</div><div><h3 style="margin-top:0">El que ha de repassar</h3>'+(E.length?E.map(x=>'<div class="er"><strong>'+esc(x.p.q)+'</strong><br><span class="mut">L\'ha fallada '+x.e+(x.e===1?' vegada':' vegades')+' de '+x.v+'. La bona és «'+esc(x.p.b)+'».</span></div>').join(''):'<p class="mut">'+(a.v?'No ha fallat cap pregunta.':'Encara no ha respost cap pregunta.')+'</p>')+'</div><div><h3 style="margin-top:0">El seu codi</h3><p><code>'+esc(codiAl(a))+'</code></p>'+(a.ap.length>1?'<p class="mut pet">Ha jugat des de '+a.ap.length+' aparells i aquí es veu tot junt.</p>':'')+'<div class="eines" style="margin-top:10px"><button data-canvi>Dona-li un codi nou</button><button data-zero>Torna a començar de zero</button></div><p class="mut pet" style="margin-top:8px">El codi nou serveix si un altre alumne li fa servir. L\'antic deixa de funcionar.</p></div>');
+ const nouCodi=(txt,zero)=>()=>segur('Codi nou per a '+id,'El codi d\'ara deixarà de funcionar i li hauràs de donar la targeta nova. '+txt,'Sí, fes-ne un de nou',async()=>{const v=zero?{i:a.i,t:0,j:{}}:DOC.get(id),n=paraules(1)[0];await API.fes([{crea:'classes/'+C._+'/alumnes/'+n,d:{i:v.i,t:new Date(v.t*1000),j:v.j||{}}},{esborra:'classes/'+C._+'/alumnes/'+id}]);if(N[id]){N[n]=N[id];delete N[id];desaNoms(C._,N);}await canviaC();setTimeout(()=>codis(n),60);});d.querySelector('[data-canvi]').onclick=nouCodi('Els resultats es conserven.');d.querySelector('[data-zero]').onclick=nouCodi('Els resultats s\'esborren i no es poden recuperar.',true);
+}
+/* codis que no es repeteixin dins la classe */
+function paraules(n){const ja=new Set(DOC.size?[...DOC.keys()].map(k=>k.split('-')[0]):[]),L=MOTS.filter(m=>!ja.has(m)),o=[];const b=new Uint32Array(2);while(o.length<n){crypto.getRandomValues(b);const m=L.length?L.splice(b[0]%L.length,1)[0]:MOTS[b[0]%MOTS.length],c=m+'-'+(10+b[1]%90);if(!o.includes(c)&&!DOC.has(c))o.push(c);}return o;}
+function novaC(){
+ const d=dlg('Nova classe','<form><label class="c">Nom de la classe<input name="nom" maxlength="24" placeholder="2n B" required></label><label class="c">Quants d\'alumnes?<input name="n" type="number" inputmode="numeric" min="1" max="40" value="25" required></label><p class="mut">Et donaré un codi a l\'atzar per a cada un. No hi has de posar cap nom.</p><button class="pri">Crea la classe</button><p class="err" role="alert"></p></form>'),f=d.querySelector('form');
+ f.onsubmit=e=>{e.preventDefault();feina(f.querySelector('.pri'),f.querySelector('.err'),async()=>{const nom=f.elements.nom.value.trim(),n=num(f.elements.n.value,1,40)|0;if(!nom)return;let id;const vell=DOC;DOC=new Map();const P=paraules(n);DOC=vell;
+  for(let k=0;;k++){id=atzar(5);try{await API.fes([{crea:'classes/'+id,d:{p:API.uid(),nom,o:true,l:JO.l,t:ara()}}]);break;}catch(x){if(k>2||!['permis','xoc'].includes(x.c))throw x;}}
+  for(let k=0;k<P.length;k+=8)await API.fes(P.slice(k,k+8).map((c,i)=>({crea:'classes/'+id+'/alumnes/'+c,d:{i:k+i+1,t:new Date(0),j:{}}})));d.close();await obre(id);codis();});};
+}
+function codis(nou){
+ const N=noms(C._),L=ALU,d=dlg('Codis de '+C.nom,'<p>Imprimeix les targetes, reparteix-les i apunta en paper qui té cada una.</p><div class="eines"><button class="pri" data-imp>Imprimeix les targetes</button><button data-mes>Afegeix un alumne</button></div><p class="err" role="alert"></p><p class="mut pet">Si vols, hi pots posar un nom o un número per reconèixer-los. <b>Només es guarda en aquest navegador</b>: no va a internet. No ho facis en un ordinador que emprin els alumnes.</p><div class="codis">'+L.map(a=>'<div'+(nou===a._?' style="background:var(--m);border-radius:9px;padding:4px 8px"':'')+'><b><code>'+esc(codiAl(a))+'</code></b><input data-n="'+esc(a._)+'" value="'+esc(N[a._]||'')+'" maxlength="24" aria-label="Nom per a '+esc(a._)+', només aquí"></div>').join('')+'</div>');
+ d.querySelectorAll('[data-n]').forEach(i=>i.onchange=()=>{const v=i.value.trim();if(v)N[i.dataset.n]=v;else delete N[i.dataset.n];desaNoms(C._,N);pinta();});
+ d.querySelector('[data-imp]').onclick=()=>{if(PROVA){diu('A la mostra no es pot imprimir. A la web de veres, sí.');return;}$('targetes').innerHTML=L.filter(a=>!nou||a._===nou).map(a=>'<div>'+esc(C.nom)+' · Lletramon<b>'+esc(codiAl(a))+'</b>Entra a <strong>rocjocs.com</strong> i copia aquest codi.<br>No el deixis a ningú i no hi posis el teu nom.</div>').join('');window.print();};
+ d.querySelector('[data-mes]').onclick=e=>feina(e.target,d.querySelector('.err'),async()=>{if(ALU.length>=60)throw new Mal('Una classe pot tenir 60 alumnes com a molt.');const n=paraules(1)[0];await API.fes([{crea:'classes/'+C._+'/alumnes/'+n,d:{i:Math.max(0,...ALU.map(a=>a.i))+1,t:new Date(0),j:{}}}]);await canviaC();codis(n);});
+}
+function excel(){if(PROVA){diu('A la mostra no es pot baixar. A la web de veres, sí.');return;}const N=noms(C._),am=Object.keys(N).length,q=t=>{t=String(t);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';},R=[['Codi'].concat(am?['Nom (només teu)']:[],['Darrera vegada','Lloc','Medalles','Minuts','% encerts'],TEMES.map(t=>t[0]+' (%)'))].concat(ALU.map(a=>[a._].concat(am?[N[a._]||'']:[],[a.t0?new Date(a.t0*1000).toLocaleString('ca'):'',maj(a.on),a.med,a.min,a.p??''],a.t.map(t=>t.p??''))));
+ const b=new Blob(['\ufeff'+R.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='seguiment-'+C.nom.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'-')+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),2000);}
+$('classe').onchange=()=>{C=CLA.find(c=>c._===$('classe').value);canviaC().catch(e=>diu(e.message));};
+$('refa').onclick=e=>feina(e.target,null,llegeix);$('bnova').onclick=novaC;$('ordre').onchange=pinta;$('bcodis').onclick=()=>codis();$('excel').onclick=excel;
+$('surt').onclick=()=>{API.surt();JO=C=null;porta();};
+$('obreC').onclick=e=>feina(e.target,null,async()=>{await API.fes([{canvia:'classes/'+C._,d:{o:!C.o}}]);await obre(C._);diu(C.o?'Classe oberta':'Classe tancada');});
+$('borraC').onclick=()=>segur('Esborrar '+C.nom,'S\'esborraran la classe, els codis i tots els resultats. No es pot desfer. Si els necessites, baixa abans la taula.','Sí, esborra-ho tot',async()=>{const id=C._,L=(await API.cerca('classes/'+id,'alumnes',null)).map(d=>({esborra:'classes/'+id+'/alumnes/'+d._}));if(L.length)await API.fes(L);await API.fes([{esborra:'classes/'+id}]);desaNoms(id,null);C=null;await obre();diu('Classe esborrada');});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&C&&API.uid()&&!$('app').hidden&&ara()-quanAct>=CADA)llegeix().catch(()=>{});});
+inici().catch(e=>{porta();diu(e.message);});
+}</script></body></html>
