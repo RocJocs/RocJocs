@@ -983,7 +983,7 @@ async function tgLliga(){
  if(state!==st||st.nuvol||rsNet((st.got||{}).al)!==al||(doc&&!doc.d))return;
  const L=st.nuvol={c:k,r:0,h:'',p:''};if(doc)nuNova={doc,L};else nuPlan(1500);saveRaw();
 }
-const NU_CADA=60000,NU_AULA=180000;
+const NU_CADA=60000,NU_AULA=300000;
 let NUVOL=null,nuT=0,nuBusy=false,nuNova=null,nuAvis=false,nuQ=Promise.resolve();
 const nuFetch=async(u,o)=>{const a=typeof AbortController==='function'?new AbortController():null,t=a&&setTimeout(()=>a.abort(),8000);try{return await fetch(u,Object.assign({},o,a?{signal:a.signal}:null));}finally{if(t)clearTimeout(t);}};
 if(NUVOL_CFG){
@@ -1039,7 +1039,7 @@ async function nuSync(){
 /* ===== LA CLASSE: seguiment per al professor =====
    Només si l'alumne hi posa el codi de la seva targeta (PANDA-47-7K4MX). Al núvol hi van encerts i errors, medalles, lloc i temps;
    mai el nom ni res que hagi escrit a mà. Cada aparell escriu a la seva casella de classes/7K4MX/alumnes/PANDA-47. */
-const RS_CADA=120000; /* cada quant s'envia mentre es juga */
+const RS_CADA=240000; /* cada quant s'envia mentre es juga */
 const RSK=SAVE+'-classe',RS_RE=/^([A-Z]{3,10})-?([0-9]{2})-?([A-Z0-9]{5})$/;
 const RSD=(()=>{try{const d=JSON.parse(localStorage.getItem(RSK));if(d&&typeof d==='object')return d;}catch(e){}return {};})();
 let rsT=0,rsQuan=0,rsBusy=false,rsNo=0,rsTxt='',rsNova=null,rsNovaR=0;
@@ -1071,7 +1071,7 @@ function rsApunta(tema,be,q,bona,dita){
 const rsMed=()=>(state.medals||[]).filter(Boolean).length;
 const rsPaquet=(m,st)=>{const o=st||state,f=q=>JSON.stringify({v:2,med:(o.medals||[]).filter(Boolean).length,min:Math.round(m.min),on:(carLloc(o.map)[1]||'POBLE TINTA'),q});let j=f(m.q);
  if(j.length>48000){const q={};for(const k in m.q)q[k]=m.q[k].slice(0,3);j=f(q);}return j;};
-/* com a molt un enviament cada dos minuts; amb medalla nova, de seguida */
+/* com a molt un enviament cada quatre minuts; amb medalla nova, de seguida */
 function rsPlan(ms){if(!NUVOL_CFG||!rsCl())return;const q=Date.now()+(ms||RS_CADA);if(rsT){if(q>=rsQuan)return;clearTimeout(rsT);}rsQuan=q;rsT=setTimeout(()=>{rsT=0;rsEnvia();},q-Date.now());}
 /* el servidor hi posa l'hora i comprova que la classe sigui oberta i la llicència vigent */
 async function rsPosa(codi,id,j,keep){
@@ -1086,6 +1086,7 @@ async function rsEnvia(keep){
  try{r=await rsPosa(c,m.id,j,keep);}catch(e){}
  rsBusy=false;
  if(r&&r.ok){m.s=h;rsNo=0;rsGuarda();}
+ else if(r&&r.status===429)rsPlan(9e5+Math.random()*9e5); /* límit del dia: hi torna d'aquí a una estona */
  else{if(r&&r.status>=400&&r.status<500)rsNo++;if(rsNo<3)rsPlan();} /* classe tancada: ho prova tres vegades i ho deixa anar */
 }
 /* temps de joc: només compta si s'està jugant de veres */
@@ -14395,7 +14396,7 @@ function btRedCheck(red,txt){
 }
 function btRedacta(){return new Promise(res=>{
  const a=$('#bta');a.innerHTML='';a.style.display='flex';BT.mode='write';$('#btt').style.display='none';
- const inp=document.createElement('textarea');inp.id='btin';inp.rows=3;inp.maxLength=140;inp.placeholder='Redacta la teva resposta...';inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
+ const inp=document.createElement('textarea');inp.id='btin';inp.setAttribute('autocorrect','off');inp.setAttribute('writingsuggestions','false');inp.rows=3;inp.maxLength=140;inp.placeholder='Redacta la teva resposta...';inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
  const b=document.createElement('button');b.type='button';b.className='btok';b.textContent='OK';
  const done=()=>{const v=inp.value.replace(/\s+/g,' ').trim();if(!v)return;BT.mode='none';a.style.display='none';$('#btt').style.display='';res(v);};
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done();}});
@@ -28553,6 +28554,8 @@ $('#btb').addEventListener('click',e=>{e.stopPropagation();btAdvance();});
 const btShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const btXP=(f,now)=>{const i=$('#btp_box .xpb i');if(now){i.style.transition='none';}i.style.width=Math.round(f*100)+'%';if(now){void i.offsetWidth;i.style.transition='';}};
 const btNorm=s=>String(s).trim();
+/* espais afegits i majúscules del teclat: només compten si la resposta en demana */
+const txNet=(t,w)=>{t=String(t).replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/[\u00a0\u202f]/g,' ').trim();if(!w.some(a=>/\s/.test(a)))t=t.replace(/\s+/g,'');if(w.every(a=>a===a.toLowerCase()))t=t.toLowerCase();return t;};
 const btCi=s=>btNorm(s).toLowerCase().replace(/[\u2018\u2019\u00b4]/g,"'").replace(/[.!]+$/,'').replace(/\s+/g,' ').trim();
 const btLow=s=>s.toLowerCase(),btStrip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function btExplain(q,txt){
@@ -28582,7 +28585,7 @@ function btOrder(q){return new Promise(res=>{
 });}
 function btInput(){return new Promise(res=>{
  const a=$('#bta');a.innerHTML='';a.style.display='flex';BT.mode='write';$('#btt').style.display='none';
- const inp=document.createElement('input');inp.id='btin';inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('spellcheck','false');inp.placeholder='Escriu la resposta...';inp.maxLength=40;
+ const inp=document.createElement('input');inp.id='btin';inp.setAttribute('autocorrect','off');inp.setAttribute('writingsuggestions','false');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('spellcheck','false');inp.placeholder='Escriu la resposta...';inp.maxLength=40;
  const b=document.createElement('button');b.type='button';b.className='btok';b.textContent='OK';
  const done=()=>{const v=inp.value;if(!v.trim())return;BT.mode='none';a.style.display='none';$('#btt').style.display='';res(v);};
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done();}});
@@ -30455,7 +30458,7 @@ async function battleRun(n,practice){
    if(q.ord){await btAsk([{t:'ORDENA',tf:true}]);const res=await btOrder(q);good=res.good;rt=q.ord.join(' ');}
    else if(fo){const idx=await btAsk(['A','B','C','D'].map(t=>({t,tf:true,big:true})));good=fo[idx].c;rt='el dibuix '+'ABCD'[fo.findIndex(x=>x.c)];}
    else if(q.red){await btAsk([{t:'REDACTA',tf:true}]);const rc=btRedCheck(q.red,await btRedacta());good=rc.good;rt=q.red.model;q.msg=rc.msg;}
-   else if(q.w){await btAsk([{t:'RESPON',tf:true}]);const txt=await btInput();good=q.ci?q.w.some(a=>btCi(a)===btCi(txt)):q.w.some(a=>a===btNorm(txt));rt=q.w[0];wtxt=btNorm(txt);}
+   else if(q.w){await btAsk([{t:'RESPON',tf:true}]);const txt=txNet(await btInput(),q.w);good=q.ci?q.w.some(a=>btCi(a)===btCi(txt)):q.w.some(a=>a===btNorm(txt));rt=q.w[0];wtxt=btNorm(txt);}
    else{const o0=q.o.map((t,k)=>({t,c:k===q.a,tf:!!q.tf})),o=q.tf?o0:btShuf(o0);const idx=await btAsk(o);good=o[idx].c;rsTxt=o[idx].t;rt=o.find(x=>x.c).t;}
    if(!q.red)rsApunta(rsTema(q,n),good,q.q,fo?'(un dibuix)':rt,rsTxt);
    if(good){ok++;opHP=i+1>=base?0:opHP-opHP/(base-i);sfx('yes');}else{bad++;errades.push(q);sfx('back');}
@@ -31630,7 +31633,7 @@ function runExercise(n,f,onDone){
   if(i>=arr.length){onDone(ok,arr.length);return;}
   const v=arr[i];
   wExercise(n.name,'('+(i+1)+'/'+arr.length+') '+v.q,txt=>{
-   const t=exClean(txt),good=v.ci?v.w.some(a=>a.toLowerCase()===t.toLowerCase()):v.w.includes(t);i++;rsApunta(rsFitxa(f.id),good,v.q,v.w[0]);
+   const t=txNet(exClean(txt),v.w),good=v.ci?v.w.some(a=>a.toLowerCase()===t.toLowerCase()):v.w.includes(t);i++;rsApunta(rsFitxa(f.id),good,v.q,v.w[0]);
    if(good){ok++;wOpen(n.name,['Correcte!'],next);}
    else{sfx('no');wOpen(n.name,exFeedback(v,t),next);}
   });
