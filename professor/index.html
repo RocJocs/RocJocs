@@ -88,6 +88,8 @@ const REAL=(()=>{
   async dona(p){const d=await crida(BASE+'/'+p);return d&&doc(d);},
   /* cerca(pare,col,camp,op,valor) */
   async cerca(pare,col,f){const d=await crida(BASE+(pare?'/'+pare:'')+':runQuery',{structuredQuery:Object.assign({from:[{collectionId:col}]},f?{where:{fieldFilter:{field:{fieldPath:f[0]},op:f[1],value:ENC(f[2])}}}:{})});return d.filter(x=>x.document).map(x=>doc(x.document));},
+  /* totes les d'una col·lecció, amb la data de creació i la del darrer canvi */
+  async totes(col){const o=[];let t='';do{const d=await crida(BASE+'/'+col+'?pageSize=300'+(t?'&pageToken='+encodeURIComponent(t):''));for(const x of (d&&d.documents)||[])o.push(Object.assign(doc(x),{cr:Date.parse(x.createTime)/1000,up:Date.parse(x.updateTime)/1000}));t=(d&&d.nextPageToken)||'';}while(t&&o.length<6000);return o;},
   /* fes([{crea|canvia|esborra:camí,d:{...},m:[camps]}]) : tot o res */
   async fes(L){await crida(BASE+':commit',{writes:L.map(x=>x.esborra?{delete:NOM+'/'+x.esborra}:{update:{name:NOM+'/'+(x.crea||x.canvia),fields:ENC(x.d).mapValue.fields},...(x.canvia?{updateMask:{fieldPaths:x.m||Object.keys(x.d)}}:{}),currentDocument:{exists:!x.crea}})});}
  };
