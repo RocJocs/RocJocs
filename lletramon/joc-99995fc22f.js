@@ -963,7 +963,27 @@ const getSave=()=>{try{const s=JSON.parse(localStorage.getItem(SAVE));return s&&
    Al núvol només hi va el progrés (mai el nom). state.nuvol = {c: codi, r: revisió confirmada,
    h: empremta d'aquesta revisió, p: empremta del progrés, s: empremta del darrer enviament}. */
 /*NUVOL-CFG*/const NUVOL_CFG={projectId:'rocjocs',apiKey:'AIzaSyCLD_WUREs_1sDIJJH_64q0fo1F4cEIQPM'};/*FI-NUVOL-CFG*/
-const NU_CADA=60000;
+/* la partida de cada targeta es desa al núvol amb una clau treta del codi (PANDA-47-7K4MX -> AULA-XXXXXXXX-XXXX-99) */
+const tgClau=al=>{const h=sd=>{let a=0xdeadbeef^sd,b=0x41c6ce57^sd;for(let i=0;i<al.length;i++){const c=al.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0);};
+ let x=h(11),y=h(47),s='',t='';for(let i=0;i<8;i++){s+=String.fromCharCode(65+x%26);x=Math.floor(x/26);}for(let i=0;i<4;i++){t+=String.fromCharCode(65+y%26);y=Math.floor(y/26);}return 'AULA-'+s+'-'+t+'-'+(10+y%90);};
+const nuAula=L=>!!L&&/^AULA-/.test(L.c),nuDiu=o=>o&&o.nuvol?nuAula(o.nuvol)?String((o.got||{}).al||''):o.nuvol.c:'';
+/* els resultats viatgen amb la partida: així l'alumne compta com un sol aparell encara que canviï d'ordinador */
+const tgRs=o=>{if(!nuAula(o.nuvol))return undefined;const m=RSD[rsNet((o.got||{}).al)];if(!m)return undefined;const f=n=>{const q={};for(const k in m.q)q[k]=n?m.q[k].slice(0,n):m.q[k];return{id:m.id,q,min:m.min,t:m.t};};const a=f(0);return JSON.stringify(a).length>24000?f(3):a;};
+function tgAgafa(o){
+ const c=rsNet((o.got||{}).al),x=o.rs;if(!c||!x||typeof x!=='object'||!/^a[a-z0-9]{4,12}$/.test(x.id)||!x.q||typeof x.q!=='object')return;
+ const v=RSD[c],m={id:x.id,q:{},min:Math.max(0,+x.min||0),t:+x.t||0,s:''};
+ for(const k in x.q)if(Array.isArray(x.q[k]))m.q[k]=x.q[k];
+ if(v&&v.id===m.id){for(const k in v.q)if(!m.q[k]||v.q[k][1]>=m.q[k][1])m.q[k]=v.q[k];m.min=Math.max(m.min,v.min);m.t=Math.max(m.t,v.t);}
+ RSD[c]=m;rsGuarda();
+}
+/* qui ja tenia targeta però cap partida al núvol */
+async function tgLliga(){
+ const st=state,al=rsNet((st.got||{}).al);if(!NUVOL||st.nuvol||!al)return;const k=tgClau(al);let doc;
+ try{doc=await NUVOL.get(k);}catch(e){return;}
+ if(state!==st||st.nuvol||rsNet((st.got||{}).al)!==al||(doc&&!doc.d))return;
+ const L=st.nuvol={c:k,r:0,h:'',p:''};if(doc)nuNova={doc,L};else nuPlan(1500);saveRaw();
+}
+const NU_CADA=60000,NU_AULA=300000;
 let NUVOL=null,nuT=0,nuBusy=false,nuNova=null,nuAvis=false,nuQ=Promise.resolve();
 const nuFetch=async(u,o)=>{const a=typeof AbortController==='function'?new AbortController():null,t=a&&setTimeout(()=>a.abort(),8000);try{return await fetch(u,Object.assign({},o,a?{signal:a.signal}:null));}finally{if(t)clearTimeout(t);}};
 if(NUVOL_CFG){
@@ -973,7 +993,7 @@ if(NUVOL_CFG){
   async put(c,d,rev,keep){const r=await nuFetch(url(c),{method:'PATCH',keepalive:!!keep,headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:d},r:{integerValue:String(rev)}}})});if(r.ok)return true;if(r.status===403)return false;throw new Error('put '+r.status);}
  };
 }
-const nuPick=o=>JSON.stringify({medals:o.medals||[],course:o.course|0,char:o.char|0,x:o.x,y:o.y,items:o.items||{},got:o.got||{},team:o.team||[],comp:o.comp|0,seen:o.seen||{},map:o.map});
+const nuPick=o=>JSON.stringify({medals:o.medals||[],course:o.course|0,char:o.char|0,x:o.x,y:o.y,items:o.items||{},got:o.got||{},team:o.team||[],comp:o.comp|0,seen:o.seen||{},map:o.map,rs:tgRs(o)});
 const nuState=(o,name,nuvol)=>{const s={name,medals:o.medals||[],course:o.course|0,char:o.char|0,x:o.x,y:o.y,items:o.items||{},got:o.got||{},team:o.team||[],comp:o.comp|0,seen:o.seen||{},map:o.map};if(nuvol)s.nuvol=nuvol;return s;};
 const nuHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+'.'+s.length;};
 const nuProg=o=>nuHash(JSON.stringify([o.medals||[],o.items||{},o.got||{},o.team||[],o.seen||{},o.comp|0,o.char|0,o.course|0]));
@@ -982,7 +1002,7 @@ const putSave=()=>{saveRaw();nuPlan();};
 /* pujada automàtica: com a molt una cada minut */
 function nuPlan(ms){
  if(!NUVOL||!state.nuvol)return;
- if(ms==null){if(nuT)return;ms=NU_CADA;}else clearTimeout(nuT);
+ if(ms==null){if(nuT)return;ms=nuAula(state.nuvol)?NU_AULA:NU_CADA;}else clearTimeout(nuT);
  nuT=setTimeout(()=>{nuT=0;nuPush();},ms);
 }
 function nuPush(){return nuQ=nuQ.then(()=>nuSend(false));}
@@ -1004,13 +1024,14 @@ async function nuCheck(L){
  const doc=await NUVOL.get(L.c);
  if(state.nuvol!==L)return;
  if(!doc){L.r=0;L.h='';saveRaw();return;}
+ if(!doc.d){delete state.nuvol;saveRaw();return;} /* el professor ha esborrat la classe o ha canviat la targeta */
  if(doc.r===L.r)return;
  const h=nuHash(doc.d);
  if(doc.r<L.r||h===L.s||h===nuHash(nuPick(state))){L.r=doc.r;L.h=h;try{L.p=nuProg(JSON.parse(doc.d));}catch(e){}saveRaw();return;}
  nuNova={doc,L};
 }
 async function nuSync(){
- const L=state.nuvol;if(!NUVOL||!L)return;
+ const L=state.nuvol;if(NUVOL&&!L)tgLliga();if(!NUVOL||!L)return;
  try{await nuCheck(L);if(state.nuvol===L&&!nuNova&&nuHash(nuPick(state))!==L.h)nuPlan(4000);}catch(e){}
 }
 
@@ -1018,10 +1039,10 @@ async function nuSync(){
 /* ===== LA CLASSE: seguiment per al professor =====
    Només si l'alumne hi posa el codi de la seva targeta (PANDA-47-7K4MX). Al núvol hi van encerts i errors, medalles, lloc i temps;
    mai el nom ni res que hagi escrit a mà. Cada aparell escriu a la seva casella de classes/7K4MX/alumnes/PANDA-47. */
-const RS_CADA=120000; /* cada quant s'envia mentre es juga */
+const RS_CADA=240000; /* cada quant s'envia mentre es juga */
 const RSK=SAVE+'-classe',RS_RE=/^([A-Z]{3,10})-?([0-9]{2})-?([A-Z0-9]{5})$/;
 const RSD=(()=>{try{const d=JSON.parse(localStorage.getItem(RSK));if(d&&typeof d==='object')return d;}catch(e){}return {};})();
-let rsT=0,rsQuan=0,rsBusy=false,rsNo=0,rsTxt='',rsNova=null;
+let rsT=0,rsQuan=0,rsBusy=false,rsNo=0,rsTxt='',rsNova=null,rsNovaR=0;
 const rsGuarda=()=>{try{localStorage.setItem(RSK,JSON.stringify(RSD));}catch(e){}};
 const rsNet=t=>{const m=RS_RE.exec(String(t||'').normalize('NFD').toUpperCase().replace(/[^A-Z0-9-]/g,''));return m?m[1]+'-'+m[2]+'-'+m[3]:'';};
 const rsCl=()=>state.got&&rsNet(state.got.al)||null;
@@ -1050,7 +1071,7 @@ function rsApunta(tema,be,q,bona,dita){
 const rsMed=()=>(state.medals||[]).filter(Boolean).length;
 const rsPaquet=(m,st)=>{const o=st||state,f=q=>JSON.stringify({v:2,med:(o.medals||[]).filter(Boolean).length,min:Math.round(m.min),on:(carLloc(o.map)[1]||'POBLE TINTA'),q});let j=f(m.q);
  if(j.length>48000){const q={};for(const k in m.q)q[k]=m.q[k].slice(0,3);j=f(q);}return j;};
-/* com a molt un enviament cada dos minuts; amb medalla nova, de seguida */
+/* com a molt un enviament cada quatre minuts; amb medalla nova, de seguida */
 function rsPlan(ms){if(!NUVOL_CFG||!rsCl())return;const q=Date.now()+(ms||RS_CADA);if(rsT){if(q>=rsQuan)return;clearTimeout(rsT);}rsQuan=q;rsT=setTimeout(()=>{rsT=0;rsEnvia();},q-Date.now());}
 /* el servidor hi posa l'hora i comprova que la classe sigui oberta i la llicència vigent */
 async function rsPosa(codi,id,j,keep){
@@ -1065,13 +1086,14 @@ async function rsEnvia(keep){
  try{r=await rsPosa(c,m.id,j,keep);}catch(e){}
  rsBusy=false;
  if(r&&r.ok){m.s=h;rsNo=0;rsGuarda();}
+ else if(r&&r.status===429)rsPlan(9e5+Math.random()*9e5); /* límit del dia: hi torna d'aquí a una estona */
  else{if(r&&r.status>=400&&r.status<500)rsNo++;if(rsNo<3)rsPlan();} /* classe tancada: ho prova tres vegades i ho deixa anar */
 }
 /* temps de joc: només compta si s'està jugant de veres */
 let rsAct=0;for(const k of['keydown','pointerdown'])addEventListener(k,()=>{rsAct=Date.now();},{capture:true,passive:true});
 setInterval(()=>{if(scene!=='world'||document.visibilityState!=='visible'||Date.now()-rsAct>120000)return;const m=rsMeu();if(!m)return;m.min=Math.round((m.min+.5)*10)/10;m.t=Date.now()/1000|0;rsGuarda();rsPlan();},30000);
 /* medalla nova: s'envia al moment */
-let rsMd=-1;setInterval(()=>{const n=rsMed();if(rsMd>=0&&n>rsMd&&rsCl()){const m=rsMeu();m.t=Date.now()/1000|0;rsPlan(1500);}rsMd=n;},3000);
+let rsMd=-1;setInterval(()=>{const n=rsMed();if(rsMd>=0&&n>rsMd&&rsCl()){const m=rsMeu();m.t=Date.now()/1000|0;rsPlan(1500);if(nuAula(state.nuvol))nuPlan(2500);}rsMd=n;},3000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rsEnvia(true);});
 addEventListener('online',()=>rsPlan(3000));
 /* pantalla: el codi de la targeta */
@@ -1079,17 +1101,38 @@ function rsObrir(fi){NUP={rs:1,fi};nuMostra('classe');}
 function rsCancel(){const P=NUP;sfx('back');nuTanca();if(P.fi){rsNova=null;P.fi();}else paintMenu();}
 async function rsOk(){
  const P=NUP,sv=P.fi?null:getSave();
- if(!nuin.value.trim()&&sv&&sv.got&&sv.got.al){delete sv.got.al;try{localStorage.setItem(SAVE,JSON.stringify(sv));}catch(e){}nuTanca();buildMenu();$('#mmdesc').textContent='Fet! Ara jugues pel teu compte.';sfx('ok');return;}
+ if(!nuin.value.trim()&&sv&&sv.got&&sv.got.al){delete sv.got.al;if(nuAula(sv.nuvol))delete sv.nuvol;try{localStorage.setItem(SAVE,JSON.stringify(sv));}catch(e){}nuTanca();buildMenu();$('#mmdesc').textContent='Fet! Ara jugues pel teu compte.';sfx('ok');return;}
+ if(P.step==='trobada'){P.rs=0;sfx('ok');P.code=P.k;return nuTroba(P,P.k);}
+ if(P.step==='nova'){tgPosa(P,P.doc.r);return;}
  const c=rsNet(nuin.value);if(!c){nuErr('Copia el codi sencer, com PANDA-47-7K4MX.');sfx('err');return;}
- P.wait=true;nuErr('Comprovant el codi...',true);
- const m=RSD[c]||{id:rsId(),q:{},min:0,t:0,s:''};let r;
- try{r=await rsPosa(c,m.id,rsPaquet(m,sv||{medals:[],map:'inst'}));}catch(e){if(NUP!==P)return;P.wait=false;nuErr('No puc connectar. Comprova internet.');sfx('err');return;}
- if(NUP!==P)return;P.wait=false;
- if(!r.ok){nuErr(r.status>=500||r.status===429?'Ara no pot ser. Torna-ho a provar d\'aquí a una estona.':'Codi no trobat o classe tancada. Mira la targeta.');sfx('err');return;}
- RSD[c]=m;rsGuarda();rsNo=0;sfx('ok');nuTanca();
- if(P.fi){rsNova=c;P.fi();return;}
- if(sv){sv.got=sv.got||{};sv.got.al=c;try{localStorage.setItem(SAVE,JSON.stringify(sv));}catch(e){}}
- buildMenu();$('#mmdesc').textContent='Fet! Ara el teu professor veurà com avances. El teu codi és '+c+'.';
+ P.wait=true;nuErr('Comprovant el codi...',true);P.cl=c;P.k=tgClau(c);
+ const mal=t=>{if(NUP!==P)return;P.wait=false;if(P.cerca){P.rs=0;P.cerca=0;}nuErr(t);sfx('err');};let doc,o=null,r;
+ try{doc=await NUVOL.get(P.k);if(doc&&doc.d)o=JSON.parse(doc.d);}catch(e){mal('No puc connectar. Comprova internet.');return;}
+ if(NUP!==P)return;if(!o||typeof o!=='object'||rsNet((o.got||{}).al)!==c)o=null;
+ /* si ja hi ha partida, els resultats continuen a la mateixa casella */
+ const aqui=!!(sv&&sv.nuvol&&sv.nuvol.c===P.k),m=o&&o.rs&&(!RSD[c]||!aqui)&&/^a[a-z0-9]{4,12}$/.test(o.rs.id)?null:RSD[c]||{id:rsId(),q:{},min:0,t:0,s:''};
+ if(m||!o){try{r=await rsPosa(c,m.id,rsPaquet(m,sv&&!P.fi?sv:{medals:[],map:'inst'}));}catch(e){mal('No puc connectar. Comprova internet.');return;}
+  if(NUP!==P)return;
+  if(!r.ok&&!o){mal(r.status>=500||r.status===429?'Ara no pot ser. Torna-ho a provar d\'aquí a una estona.':'Codi no trobat o classe tancada. Mira la targeta.');return;}
+  if(r.ok&&!RSD[c]){RSD[c]=m;rsGuarda();}}
+ P.wait=false;rsNo=0;P.doc=doc||{r:0};P.o=o;
+ if(o&&!(aqui&&!P.fi&&!P.cerca)){const n=(Array.isArray(o.medals)?o.medals:[]).filter(Boolean).length;P.avis=P.avis0='Té '+(n===1?'una medalla':n?n+' medalles':'encara cap medalla')+' i és a '+maj1(carLloc(o.map)[1]||'POBLE TINTA')+'. '+(P.fi?'Vols continuar-la?':P.cerca?'Vols continuar-la?':'Vols continuar-la, o quedar-te la d\'aquest aparell?');sfx('ok');nuMostra('trobada');if(P.cerca)$('#nuno').textContent='TORNA';return;}
+ if(P.cerca){mal('Aquest codi encara no té cap partida. Tria NOVA PARTIDA.');return;}
+ tgPosa(P,P.doc.r);
+}
+const maj1=t=>t.toLowerCase().replace(/(^|[ '])(\p{L}+)/gu,(m,a,w)=>a+(a&&/^(els|les|de|dels|la|el|del|l|d)$/.test(w)?w:w[0].toUpperCase()+w.slice(1)));
+/* no la vol: abans de substituir-la, s'avisa */
+function tgNova(){const P=NUP;if(P.cerca){sfx('back');nuTanca();paintMenu();return;}sfx('ok');P.avis=P.fi?'Si en comences una de nova, la que ja tenies amb aquest codi s\'esborrarà.':'La partida d\'aquest aparell substituirà la que ja tenies amb aquest codi.';nuMostra('nova');}
+/* la targeta queda lligada a la partida nova o a la d'aquest aparell */
+function tgPosa(P,rev){
+ const c=P.cl,sv=P.fi?null:getSave();if(P.o)tgAgafa(P.o);
+ sfx('ok');nuTanca();
+ if(P.fi){rsNova=c;rsNovaR=rev;P.fi();return;}
+ let vell='';
+ if(sv){vell=sv.nuvol&&!nuAula(sv.nuvol)?sv.nuvol.c:'';const ja=sv.nuvol&&sv.nuvol.c===P.k;if(vell&&!ja)nuPushSave(sv);sv.got=sv.got||{};sv.got.al=c;if(!ja){sv.nuvol={c:P.k,r:rev,h:'',p:''};}
+  const desa=()=>{try{localStorage.setItem(SAVE,JSON.stringify(sv));}catch(e){}};desa();
+  if(!ja){const d=nuPick(sv);NUVOL.put(P.k,d,rev+1).then(ok=>{const a=getSave();if(ok&&a&&a.nuvol&&a.nuvol.c===P.k&&a.nuvol.r===rev&&scene!=='world'){a.nuvol={c:P.k,r:rev+1,h:nuHash(d),s:nuHash(d),p:nuProg(a)};localStorage.setItem(SAVE,JSON.stringify(a));}}).catch(()=>{});}}
+ buildMenu();$('#mmdesc').textContent='Fet! La partida es desarà tota sola amb el codi '+c+'.'+(vell?' El codi '+vell+' ja no s\'actualitzarà.':'');
 }
 /* ---------- Transicions entre pantalles ---------- */
 const fade=$('#fade');let busy=false;
@@ -1120,7 +1163,7 @@ function paintMenu(){
  const it=menuItems[menuIdx],sv=getSave(),info=$('#mminfo');
  $('#mmdesc').textContent=it.d;
  if((it.k==='cont'||it.k==='del')&&sv){
-  $('#mmname').textContent=sv.name;$('#mmcode').textContent=NUVOL&&sv.nuvol?sv.nuvol.c:'';const s=$('#mmspr');s.innerHTML='';s.appendChild(charSprite(sv.char|0));
+  $('#mmname').textContent=sv.name;$('#mmcode').textContent=NUVOL?nuDiu(sv):'';const s=$('#mmspr');s.innerHTML='';s.appendChild(charSprite(sv.char|0));
   info.classList.remove('hidden');
  }else info.classList.add('hidden');
 }
@@ -1147,7 +1190,7 @@ function creador(fi){
 function pickMenu(){
  sfx('ok');
  const k=menuItems[menuIdx].k;
- if(k==='new'){rsNova=null;const va=()=>creador(()=>toLoad(startNew));if(NUVOL&&navigator.onLine!==false)rsObrir(va);else va();}
+ if(k==='new'){rsNova=null;{const sv=getSave();if(sv&&sv.nuvol)nuPushSave(sv);}const va=()=>creador(()=>toLoad(startNew));if(NUVOL&&navigator.onLine!==false)rsObrir(va);else va();}
  else if(k==='classe')rsObrir();
  else if(k==='codi')nuObrir();
  else if(k==='del'){confirmDel=true;dyi=1;$('#mmdesc').textContent='Estàs segur que vols esborrar aquesta partida?';$('#mmyn').classList.remove('hidden');paintDel();}
@@ -1155,7 +1198,7 @@ function pickMenu(){
 }
 function paintDel(){$$('#mmyn .mi').forEach((b,n)=>{b.classList.add('cur');b.classList.toggle('sel',n===dyi);});}
 function answerDel(){
- if(dyi===0){const sv=getSave(),c=NUVOL&&sv&&sv.nuvol&&sv.nuvol.c;if(c)nuPushSave(sv);try{localStorage.removeItem(SAVE);}catch(e){}sfx('del');buildMenu();$('#mmdesc').textContent="La partida s'ha esborrat."+(c?' La pots recuperar amb el codi '+c+'.':'');}
+ if(dyi===0){const sv=getSave(),c=NUVOL&&sv&&nuDiu(sv);if(c)nuPushSave(sv);try{localStorage.removeItem(SAVE);}catch(e){}sfx('del');buildMenu();$('#mmdesc').textContent="La partida s'ha esborrat."+(c?' La pots recuperar amb el codi '+c+'.':'');}
  else{sfx('back');confirmDel=false;$('#mmyn').classList.add('hidden');paintMenu();}
 }
 $$('#mmyn .mi').forEach((b,n)=>b.addEventListener('click',e=>{e.stopPropagation();dyi=n;paintDel();answerDel();}));
@@ -1639,7 +1682,7 @@ function triaPinta(){
 }
 
 /* final */
-function finish(){if(rsNova){state.got.al=rsNova;rsNova=null;}state.x=undefined;state.y=undefined;putSave();go(showControls);}
+function finish(){if(rsNova){state.got.al=rsNova;if(NUVOL)state.nuvol={c:tgClau(rsNova),r:rsNovaR,h:'',p:''};rsNova=null;}state.x=undefined;state.y=undefined;putSave();if(nuAula(state.nuvol))nuPlan(3000);go(showControls);}
 let ctrlReady=0;
 function showControls(){show('controls');ctrlReady=Date.now()+700;mapesPrepara(()=>scene==='controls');}
 function ctrlGo(){if(scene!=='controls'||busy||Date.now()<ctrlReady)return;sfx('ok');go(()=>enterWorld(false));}
@@ -31797,7 +31840,7 @@ function carnetOpen(){if(W.map||W.carnet||W.bag||W.party||W.pick||busy||WD.open|
  c.querySelector('.c_ph').appendChild(charSprite(state.char));
  const bs=c.querySelectorAll('.c_fl b');bs[0].textContent=state.name||'—';bs[1].textContent=state.course?COURSES[state.course-1]+" d'ESO":'—';
  if((state.got||{}).campio)carnetCopa(c.querySelector('.c_cd'));
- if(NUVOL&&state.nuvol){const f=c.querySelector('.c_st');f.textContent='CODI '+state.nuvol.c;f.classList.add('codi');}
+ if(NUVOL&&state.nuvol){const f=c.querySelector('.c_st');f.textContent='CODI '+nuDiu(state);f.classList.add('codi');}
  W.carnet=true;W.lock=1;W.held=[];c.classList.remove('hidden');$('#world').classList.add('dlg');sfx('open');}
 let CARN_BACK=false;const MEDALS=7;
 let MFX_T=0;
@@ -31934,7 +31977,7 @@ const nuNorm=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u
 const nuClean=()=>!state.nuvol||nuProg(state)===state.nuvol.p;
 const nuMarca=L=>{L.h=L.s=nuHash(nuPick(state));L.p=nuProg(state);};
 const nuIdle=()=>scene==='world'&&!busy&&!WD.open&&!W.confirm&&!W.lock&&!W.intro&&!W.ex&&!W.quiz&&!W.bt&&!W.smenu&&!W.door&&!W.p.moving&&!W.fl&&!W.quad&&!W.ldx&&!W.map&&!W.carnet&&!W.party&&!W.bag&&!W.pick;
-function nuApply(doc,L){state=nuState(JSON.parse(doc.d),state.name,{c:L.c,r:doc.r});nuMarca(state.nuvol);saveRaw();}
+function nuApply(doc,L){const o=JSON.parse(doc.d);tgAgafa(o);state=nuState(o,state.name,{c:L.c,r:doc.r});nuMarca(state.nuvol);saveRaw();}
 /* just abans d'entrar al món: si el núvol va més envant i aquí no hi ha res per pujar, s'agafa */
 function nuEntra(){if(nuNova&&nuNova.L===state.nuvol&&nuClean()){const n=nuNova;nuNova=null;try{nuApply(n.doc,n.L);nuAvis=true;}catch(e){}}}
 setInterval(()=>{
@@ -31963,8 +32006,9 @@ function nuGuardar(){
   if(!yes)return;
   wSave();sfx('item');
   if(!NUVOL){wOpen('',['La partida s\'ha guardat correctament.']);return;}
+  if(!state.nuvol&&rsCl()){nuEspera(tgLliga().then(()=>state.nuvol&&!nuNova?nuPush():0)).then(()=>{if(!nuNova)wOpen('',['La partida s\'ha guardat correctament.','El teu codi és {r}'+state.got.al+'{/r}.']);});return;}
   if(!state.nuvol){wAsk('Partida guardada! Vols un codi per continuar-la a un altre aparell?',si=>{if(si)nuCrea();});if(W.confirm){wyi=0;paintWyn();}return;}
-  nuEspera(nuPush()).then(r=>{if(nuNova)return;const c='{r}'+state.nuvol.c+'{/r}';
+  nuEspera(nuPush()).then(r=>{if(nuNova)return;const c='{r}'+nuDiu(state)+'{/r}';
    wOpen('',r==='error'?['Guardada en aquest aparell, però ara no puc connectar amb el núvol.','El teu codi és '+c+'. Ho tornaré a provar.']:['La partida s\'ha guardat correctament.','El teu codi és '+c+'.']);});
  });
 }
@@ -31984,22 +32028,23 @@ let NUP=null;
 function nuErr(t,info){const e=$('#nuerr');e.textContent=t;e.classList.toggle('info',!!info);}
 function nuMostra(step){
  NUP.step=step;NUP.wait=false;
- const T={codi:['EL TEU CODI','D\'ACORD','Escriu el codi de la teva partida.'],nom:['COM ET DIUS?','ENTRAR','El nom es queda només en aquest aparell.'],avis:['ATENCIÓ','CONTINUA',NUP.avis],classe:['EL TEU CODI D\'ALUMNE','ENTRA',NUP.fi?'Si el professor t\'ha donat una targeta, copia-hi el codi. No hi posis mai el teu nom.':'Copia el codi de la targeta. Si ho deixes buit, jugaràs pel teu compte.']}[step];
- $('#nuno').textContent=step==='classe'&&NUP.fi?'NO EN TENC':'TORNA';
+ const T={codi:['EL TEU CODI','D\'ACORD','Escriu el codi de la teva partida o el de la targeta del professor.'],nom:['COM ET DIUS?','ENTRAR','El nom es queda només en aquest aparell.'],avis:['ATENCIÓ','CONTINUA',NUP.avis],nova:['ATENCIÓ','D\'ACORD',NUP.avis],trobada:['HE TROBAT LA TEVA PARTIDA','CONTINUA',NUP.avis],classe:['EL TEU CODI D\'ALUMNE','ENTRA',NUP.fi?'Si el professor t\'ha donat una targeta, copia-hi el codi. No hi posis mai el teu nom.':'Copia el codi de la targeta. La partida s\'hi desarà tota sola. Si ho deixes buit, jugaràs pel teu compte.']}[step];
+ $('#nuno').textContent=step==='classe'&&NUP.fi?'NO EN TENC':step==='trobada'?(NUP.fi?'NOVA':'LA D\'AQUÍ'):'TORNA';
  $('#nutitle').textContent=T[0];$('#nuok').textContent=T[1];$('#nutext').textContent=T[2];nuErr('');
- nuin.classList.toggle('hidden',step==='avis');nuin.classList.toggle('nom',step==='nom');
+ const _sense=step==='avis'||step==='nova'||step==='trobada';nuin.classList.toggle('hidden',_sense);nuin.classList.toggle('nom',step==='nom');
  nuin.maxLength=step==='nom'?10:step==='classe'?20:40;nuin.placeholder=step==='nom'?'Nom':step==='classe'?'PANDA-47-7K4MX':'GAT-LLUNA-TINTA-47';nuin.value='';
  nubox.classList.remove('hidden');$('#mainmenu').classList.add('nu');
- try{if(step==='avis')nuin.blur();else nuin.focus();}catch(e){}
+ try{if(_sense)nuin.blur();else nuin.focus();}catch(e){}
 }
 function nuTanca(){NUP=null;nubox.classList.add('hidden');$('#mainmenu').classList.remove('nu');try{nuin.blur();}catch(e){}}
 function nuObrir(){NUP={};nuMostra('codi');}
-function nuEnrere(){if(NUP&&NUP.rs){rsCancel();return;}sfx('back');nuTanca();paintMenu();}
+function nuEnrere(){if(NUP&&NUP.wait&&NUP.rs)return;if(NUP&&NUP.rs&&NUP.step==='trobada'){tgNova();return;}if(NUP&&NUP.rs&&NUP.step==='nova'){sfx('back');NUP.avis=NUP.avis0;nuMostra('trobada');return;}if(NUP&&NUP.rs){rsCancel();return;}sfx('back');nuTanca();paintMenu();}
 function nuContinua(sv){state=nuState(sv,sv.name,sv.nuvol);nuSync();toLoad(()=>{nuEntra();enterWorld(true);});}
 async function nuPushSave(sv){const L=sv.nuvol;if(!NUVOL||!L)return false;const d=nuPick(sv);if(nuHash(d)===L.h)return true;try{return await NUVOL.put(L.c,d,L.r+1);}catch(e){return false;}}
 async function nuOk(){
  const P=NUP;if(!P||P.wait)return;if(P.rs)return rsOk();
  if(P.step==='codi'){
+  if(rsNet(nuin.value)){P.rs=1;P.cerca=1;return rsOk();}
   const c=nuNorm(nuin.value);
   if(!NU_RE.test(c)){nuErr('El codi són tres paraules i dos nombres.');sfx('err');return;}
   P.wait=true;P.code=c;nuErr('Cercant la partida...',true);sfx('ok');
@@ -32008,20 +32053,23 @@ async function nuOk(){
   if(NUP!==P)return;P.wait=false;
   try{o=doc&&JSON.parse(doc.d);}catch(e){o=null;}
   if(!o){nuErr('No trob cap partida amb aquest codi.');sfx('err');return;}
-  P.doc=doc;P.o=o;
+  P.doc=doc;P.o=o;return nuTroba(P,c);
+ }
+ if(P.step==='avis'){sfx('ok');nuMostra('nom');return;}
+ const v=nuin.value.replace(/\s+/g,' ').trim().slice(0,10);
+ if(!v){nuErr('Escriu un nom!');sfx('err');return;}
+ tgAgafa(P.o);state=nuState(P.o,v,{c:P.code,r:P.doc.r});nuMarca(state.nuvol);saveRaw();nuTanca();sfx('ok');
+ toLoad(()=>enterWorld(true));
+}
+/* obrir una partida del núvol sense perdre la que hi pugui haver aquí */
+async function nuTroba(P,c){
   const sv=getSave();
   if(sv&&sv.nuvol&&sv.nuvol.c===c){nuTanca();nuContinua(sv);return;}
   if(sv&&sv.nuvol){
    P.wait=true;nuErr('Guardant la partida d\'aquest aparell...',true);const ok=await nuPushSave(sv);if(NUP!==P)return;P.wait=false;
    if(!ok){P.avis='No he pogut pujar els darrers canvis de '+sv.name+'. Si continues, es perdran.';nuMostra('avis');return;}
   }else if(sv){P.avis='Aquí hi ha la partida de '+sv.name+', sense codi. Si continues, s\'esborrarà.';nuMostra('avis');return;}
-  nuMostra('nom');return;
- }
- if(P.step==='avis'){sfx('ok');nuMostra('nom');return;}
- const v=nuin.value.replace(/\s+/g,' ').trim().slice(0,10);
- if(!v){nuErr('Escriu un nom!');sfx('err');return;}
- state=nuState(P.o,v,{c:P.code,r:P.doc.r});nuMarca(state.nuvol);saveRaw();nuTanca();sfx('ok');
- toLoad(()=>enterWorld(true));
+  nuMostra('nom');
 }
 nubox.addEventListener('click',e=>e.stopPropagation());
 $('#nuok').addEventListener('click',e=>{e.stopPropagation();nuOk();});
