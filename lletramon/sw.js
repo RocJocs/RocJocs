@@ -1,5 +1,5 @@
 /* Lletramon: guarda el joc al dispositiu perquè s'obri a l'instant i també sense connexió */
-const V='1eb6b55580',JOC='lletramon-'+V,MUS='lletramon-musica',LLE='lletramon-lletres',MUSICA=["musica/inici-0a206569.mp3", "musica/combat-3a01f29b.mp3"],CODI='joc-83a84b8f44.js',FIXOS=['manifest.webmanifest','icona-32.png','icona-192.png','icona-mobil.png'];
+const V='a275f67fa8',JOC='lletramon-'+V,MUS='lletramon-musica',LLE='lletramon-lletres',MUSICA=["musica/inici-0a206569.mp3", "musica/combat-3a01f29b.mp3"],CODI='joc-68c6b90ef9.js',FIXOS=['manifest.webmanifest','icona-32.png','icona-192.png','icona-mobil.png'];
 const url=p=>new URL(p,self.registration.scope).href;
 const copia=(t,r)=>new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8','X-Marca':r.headers.get('ETag')||''}});
 /* per si algú canvia el joc sense tocar aquest fitxer: es mira si la pàgina de la web és la mateixa */
