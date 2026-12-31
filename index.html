@@ -355,7 +355,7 @@ body.dark #continguts-cg ol>li{border-color:#352c4d}body.dark #continguts-cg .on
   <p class="hola">Hola! Som en Jaume, creador de RocJocs.</p>
   <p>Crec que fer servir videojocs per adquirir coneixements és una mirada cap al futur: quan jugam, aprenem amb curiositat, amb reptes i amb ganes de tornar-hi.</p>
   <p>RocJocs va començar com un projecte de fi de màster i continua creixent. S'hi juga des del navegador, sense instal·lar res.</p>
-  <p><b>Lletramon – Edició TFM és gratuït</b> i obert a tothom. Els pròxims jocs, com Lletramon CG, aniran <b>amb llicència</b>: en farà falta una per poder-hi jugar.</p>
+  <div class="nb"><p><b>Lletramon – Edició TFM és gratuït</b> i obert a tothom.</p><p>Els pròxims jocs, com Lletramon CG, aniran <b>amb llicència</b>: en farà falta una per poder-hi jugar.</p></div>
   <p><b>Ets docent i vols fer servir els jocs a classe?</b> <a href="#contacte">Escriu-me!</a></p>
 </section>
 
@@ -470,6 +470,28 @@ d.querySelector('.tanca').addEventListener('click',t);d.querySelector('.pv-ct').
 d.addEventListener('click',function(e){if(e.target===d)t();});
 d.addEventListener('close',function(){document.documentElement.style.overflow='';});})();
 </script>
+<style>
+/* més aire i lectura més còmoda */
+.how,.sobre,.contact{padding:30px 26px}
+.how h2,.sobre h2,.contact h2{margin-bottom:20px;font-size:23px}
+.how h3{margin:28px 0 16px;padding-top:26px;font-size:18px}
+.how ul{gap:18px}
+.how li,.how.codi p.intro,.how.codi ol,.how.codi ul.nota{font-size:16px;line-height:1.65}
+.how p{margin-top:18px;font-size:15px;line-height:1.65}
+.how.codi ol li,.how.codi ul.nota li{margin-bottom:14px;line-height:1.75}
+#adapta+p{margin:0 0 18px;font-size:16px;line-height:1.75;text-align:left;color:inherit}
+#adapta~ul.nota{gap:12px}
+#adapta~ul.nota li{padding:13px 16px;border:1px solid rgba(20,160,152,.35);border-radius:14px;background:rgba(20,160,152,.1)}
+#adapta~ul.nota li b{display:block;margin-bottom:2px}
+.sobre p{margin-bottom:20px;line-height:1.7}
+.sobre p.hola{margin-bottom:16px;font-size:20px}
+.sobre .nb{max-width:52ch;margin:4px auto 22px;padding:18px 18px;border-radius:16px;background:rgba(20,160,152,.1);border:1px solid rgba(20,160,152,.35)}
+.sobre .nb p{margin-bottom:10px}.sobre .nb p:last-child{margin-bottom:0}
+.contact p{margin-bottom:20px;font-size:16px;line-height:1.65}
+#privacitat li,#continguts li{line-height:1.65}
+#privacitat li+li{margin-top:11px}
+#privacitat h3{margin:30px 0 10px}
+</style>
 <footer>&copy; 2026 RocJocs &middot; <a href="/professorat/" class="pf-peu">Professorat</a> &middot; <a href="/centres/" class="pf-peu">Centres</a> &middot; <button type="button" class="obre-priv">Privacitat</button></footer>
 
 <style>
